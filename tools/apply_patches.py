@@ -1,5 +1,6 @@
 """把 ben_patches.json 的人工核對修正套進 d/ 分片（可重複執行）。"""
-import json,os,sys,glob
+import json,os,sys,glob,re
+AMT=re.compile(r'保額|日額|已繳保費|保費|\d[\d,]*\s*(元|美元)|實支實付|%')
 D=sys.argv[1] if len(sys.argv)>1 else 'd'
 P=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ben_patches.json'),encoding='utf-8'))
 by={}
@@ -27,7 +28,12 @@ for s,items in by.items():
                 nm,_,fc=name.partition('@')
                 if fc and b.get('fc')!=fc: continue
                 if b.get('_pn')==name or b['n']==nm or b.get('_pn')==nm and not fc:
-                    b['_pn']=name; b.update(ch); n+=1
+                    ch2=dict(ch)
+                    # GPT 的標籤格式寫不出「每單位 100,000 元」「最高給付保額」這類金額；新標籤沒有金額時，保留原本的金額寫法
+                    if 'r' in ch2 and not any(AMT.search(t) for t in ch2['r']):
+                        keep=[t for t in b.get('r',[]) if AMT.search(t) and t not in ch2['r']]
+                        if keep: ch2['r']=keep+list(ch2['r'])
+                    b['_pn']=name; b.update(ch2); n+=1
     json.dump(d,open(f,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print('patched',n)
 
