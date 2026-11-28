@@ -24,7 +24,10 @@ def items(t):
             if v == 1 and not out and mm.start() < 600: out = [mm.group(2)]; last = 1
             elif out and last < v <= last + 2: out.append(mm.group(2)); last = v
         if len(out) > len(best): best = out
-    return best if len(best) >= 2 else None
+    if len(best) < 5: return None
+    if any(re.search(r'，|係指|文件|下列|保險費', x) for x in best): return None
+    if sum('障礙' in x for x in best) >= 3: return None
+    return best
 def tags(names):
     s = '、'.join(names); tg = []
     if re.search(r'癌|惡性腫瘤', s): tg.append('癌')
