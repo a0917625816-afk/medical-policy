@@ -10,7 +10,7 @@ def cnum(n):
         a, b = n.split('十', 1)
         return (CN.get(a, 1) if a else 1) * 10 + (CN.get(b, 0) if b else 0)
     return CN.get(n, 0)
-PATS = (r'[（(]([一二三四五六七八九十廿卅]+)[）)]「?([^：:。」]{2,26}?)」?[：:]', r'(?<![\d第])([一二三四五六七八九十廿卅]+)、「?([^：:。」、]{2,26}?)」?[：:]')
+PATS = (r'[（(]([一二三四五六七八九十廿卅]+)[）)]「?([^：:。」]{2,26}?)」?(?:[：:]|係指|是指)', r'(?<![\d第])([一二三四五六七八九十廿卅]+)、「?([^：:。」、]{2,26}?)」?(?:[：:]|係指|是指)')
 def items(t):
     t = t.replace('\n', '').replace(' ', '').replace('\u3000', '')
     m = re.search(r'特定(?:傷病|疾病)」?[，,]?(?:：|係指|是指|指)', t)
@@ -18,15 +18,18 @@ def items(t):
     s = t[m.start():m.start() + 30000]
     best = []
     for pat in PATS:
-        out = []; last = 0
+        runs = []; out = None; last = 0
         for mm in re.finditer(pat, s):
             v = cnum(mm.group(1))
-            if v == 1 and not out and mm.start() < 600: out = [mm.group(2)]; last = 1
-            elif out and last < v <= last + 2: out.append(mm.group(2)); last = v
-        if len(out) > len(best): best = out
+            if v == 1 and mm.start() < 3000 and (out is None or last >= 3):
+                out = [mm.group(2)]; last = 1; runs.append(out)
+            elif out is not None and last < v <= last + 2: out.append(mm.group(2)); last = v
+        allx = [x for r in runs if len(r) >= 3 for x in r]
+        if len(allx) > len(best): best = allx
+    best = [re.sub(r'第\d+頁，?共\d+頁|\x0c', '', x).split('，')[0] for x in best]
     if len(best) < 5: return None
-    if any(re.search(r'，|係指|文件|下列|保險費', x) for x in best): return None
-    if sum('障礙' in x for x in best) >= 3: return None
+    if any(re.search(r'係指|文件|下列|保險費', x) for x in best): return None
+    if sum(x.endswith('障礙') for x in best) >= 3: return None
     return best
 def tags(names):
     s = '、'.join(names); tg = []
@@ -39,7 +42,7 @@ n = 0
 for f in glob.glob(os.path.join(D, '*.json')):
     d = json.load(open(f, encoding='utf-8')); ch = False
     for i, x in d.items():
-        if 'dz' in x: continue
+        if 'dz' in x and 'dzn' not in x: continue
         if not any(re.search(r'特定傷病|特定疾病', b.get('n', '')) and '重大' not in b.get('n', '') for b in x.get('ben', [])): continue
         p = f'clauses/{i}.txt'
         if not os.path.exists(p): continue
