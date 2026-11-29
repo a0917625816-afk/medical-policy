@@ -2314,7 +2314,7 @@ const SIM_COND_KEYS=["nhi","polDays","excl","dayHosp","occ"];
 const SIM_EXCL=[["","無（一般事故）"],["酒駕","酒後駕車（酒測超標）"],["無照","無照駕駛"],["故意","故意行為、犯罪行為"],["自殺","自殺、自殘（含未遂）"],["戰爭","戰爭、內亂、核災"],["藥物","非法施用毒品／藥物"]];
 const SSH={};
 function loadSurg(n){ if(!SSH[n]) SSH[n]=fetch(`s/${n}.json?v=${BUILD}`).then(r=>r.ok?r.text().then(t=>JSON.parse(t.normalize("NFC"))):null).catch(()=>null); return SSH[n]; }
-function cnDig(s){ return String(s||"").replace(/[〇零一二三四五六七八九]/g,c=>"〇零一二三四五六七八九".indexOf(c)<2?"0":String("〇零一二三四五六七八九".indexOf(c)-1)); } // 搜尋時「九九」與「99」視為相同
+function cnDig(s){ return String(s||"").normalize("NFKC").replace(/臺/g,"台").replace(/[〇零一二三四五六七八九]/g,c=>"〇零一二三四五六七八九".indexOf(c)<2?"0":String("〇零一二三四五六七八九".indexOf(c)-1)); } // 搜尋時「九九」與「99」視為相同
 const normS=s=>String(s||"").replace(/[\s（）()「」、，,.．·‧\-－/／]/g,"").toLowerCase();
 let SURG_STD=null; try{ fetch(`s/std.json?v=${typeof BUILD!=="undefined"?BUILD:""}`).then(r=>r.ok?r.text():null).then(t=>{ if(t) SURG_STD=JSON.parse(t.normalize("NFC")); }).catch(()=>{}); }catch(e){}
 const SURG_SYN={"骨折復位":"骨折開放性復位","白內障":"水晶體","盲腸":"闌尾","闌尾炎":"闌尾","子宮肌瘤":"子宮","膝關節置換":"膝關節成形","痔瘡":"痔"};
