@@ -39,6 +39,7 @@ const SP_PAIN={
 const SP_FAC=[["年繳",1,1],["半年繳",0.52,2],["季繳",0.262,4],["月繳",0.088,12]];
 const spCN=t=>{ t=String(t); if(/^\d+$/.test(t)) return +t; const d={零:0,一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9}; let n=0,cur=0; for(const ch of t){ if(ch in d) cur=d[ch]; else if(ch==="十"){ n+=(cur||1)*10; cur=0; } else if(ch==="百"){ n+=(cur||1)*100; cur=0; } } return n+cur; };
 const spMonths=b=>{ const T=[b.d,b.fd,b.n,(b.r||[]).join(" ")].join(" "); const m=T.match(/([0-9]+|[一二三四五六七八九十百兩]+)\s*個月/); if(m){ const v=spCN(m[1]); if(v>=6&&v<=600) return v; } const q=T.match(/([0-9]+|[一二三四五六七八九十百兩]+)\s*期/); if(q&&/分期|每月/.test(T)){ const v=spCN(q[1]); if(v>=6&&v<=600) return v; } return 0; };
+const spYears=b=>{ const T=[(b.r||[]).join(" "),b.d,b.fd,b.n].join(" "); let m=T.match(/最多\s*([0-9]+|[一二三四五六七八九十百兩]+)\s*(次|年|期)/)||T.match(/(?:以|達)\s*([0-9]+|[一二三四五六七八九十百兩]+)\s*(次|年|期)為限/)||T.match(/累計(?:給付)?(?:達)?\s*([0-9]+|[一二三四五六七八九十百兩]+)\s*(次|年|期)/); if(m){ const v=spCN(m[1]); if(v>=2&&v<=60) return v; } return 0; };
 const spMan=n=>{ n=Math.round(+n||0); if(n>=10000){ const w=n/10000; return (w>=100?Math.round(w):+w.toFixed(w>=10?1:2))+"萬"; } return fmtN(n); };
 const spCall=c=>(c.name||"客戶")+(c.s==="女"?" 小姐":" 先生");
 
@@ -55,10 +56,10 @@ async function spData(c,g){
   const all=its.flatMap(x=>x.ben.map(y=>Object.assign({it:x},y)));
   const pick=re=>all.filter(y=>y.A&&re.test(y.f||"")).sort((a,b)=>b.A-a.A)[0];
   const lump=all.filter(y=>y.A&&!/每日|每月|每年|每次/.test(y.f||"")).sort((a,b)=>b.A-a.A)[0];
-  const mon=pick(/每月/), day=pick(/每日/), yr=pick(/每年/); const months=mon?Math.max(0,...all.filter(y=>/每月/.test(y.f||"")).map(y=>spMonths(y.b))):0;
+  const mon=pick(/每月/), day=pick(/每日/), yr=pick(/每年/); const months=mon?Math.max(0,...all.filter(y=>/每月/.test(y.f||"")).map(y=>spMonths(y.b))):0; const years=(!mon&&yr)?Math.max(0,...all.filter(y=>/每年/.test(y.f||"")).map(y=>spYears(y.b))):0;
   const prem=its.reduce((s,x)=>s+(x.prem||0),0), tot=its.reduce((s,x)=>s+(x.prem||0)*(x.yrs||1),0);
   const facts=(main.X.facts||[]).filter(f=>/等待期|免責|保障期間|保證續保|續保/.test(f[0]||"")).slice(0,4);
-  return {c,its,main,cat,lump,mon,day,yr,prem,tot,facts,months};
+  return {c,its,main,cat,lump,mon,day,yr,prem,tot,facts,months,years};
 }
 function limFmtS(v){ return v>=10000?(+(v/10000).toFixed(2))+" 萬元":fmtN(v)+" 元"; }
 const spUnit=f=>f==="每日"?"元／日":f==="每月"?"元／月":f==="每年"?"元／年":f==="每次"?"元／次":"元";
@@ -70,6 +71,7 @@ function spCards(D){ const C=[];
   if(D.mon&&D.months) C.push(["最長領",D.months%12===0?(D.months/12)+"年":D.months+"個月",`共 ${D.months} 個月`]);
   if(D.day) C.push(["住院每天",spMan(D.day.A),"每日給付"]);
   if(D.yr&&C.length<3) C.push(["每年領",spMan(D.yr.A),"每年給付"]);
+  if(!D.mon&&D.yr&&D.years) C.push(["最長領",D.years+"年",`共 ${D.years} 期`]);
   const more=D.its.flatMap(x=>x.ben).filter(y=>y.A).sort((a,b)=>b.A-a.A);
   for(const y of more){ if(C.length>=3) break; const lab=spShort(y.b.cn||y.b.n); if(C.some(z=>z[0]===lab||z[1]===spMan(y.A))) continue; C.push([lab,spMan(y.A),y.f&&y.f!=="一次"?y.f:"給付"]); }
   if(C.length<3&&D.prem>0) C.push(["每天只要",fmtN(Math.round(D.prem/365))+"元","年繳換算"]);
@@ -98,6 +100,14 @@ function spHTML(D,o){
   /* 3 給付保障利益分析 */
   const benRows=D.its.map(x=>`<h3 class="sp-ph">${esc(x.p.name)}${x.cfg?`<small>${esc(x.cfg)}</small>`:""}</h3><table class="sp-t sp-ben"><tr><th>給付內容</th><th class="n">金額</th><th>說明</th></tr>${x.ben.map(y=>`<tr><td><b>${esc(y.b.cn||y.b.n)}</b></td><td class="n sp-a">${y.A!=null?`${fmtN(y.A)}<i>${spUnit(y.f)}</i>`:`<small>${esc((y.b.r||[]).slice(0,2).join("・")||"依條款")}</small>`}</td><td class="sp-d">${esc(y.b.d||y.b.fd||"")}</td></tr>`).join("")}</table>`).join("");
   let sched="";
+  if(!D.mon&&D.yr){ const A=D.yr.A, Y=D.years; const sub=D.yr.b.sub||[]; const mx=(sub.find(x=>/最高總額/.test(x.n))||{}).m;
+    let g=0; if(mx&&Y>1&&mx>Y){ g=(mx-Y)/(Y*(Y-1)/2); if(!(g>0.0005&&g<0.2)) g=0; }
+    if(Y){ const rows=Array.from({length:Y},(_,k)=>Math.round(A*(1+g*k)/100)*100); let cum=0; const mxv=Math.max(...rows);
+      const tr=rows.map((v,k)=>{ cum+=v; return `<tr><td>第 ${k+1} 期（年）</td><td class="n"><b>${fmtN(v)}</b> 元</td><td class="n">約 ${fmtN(Math.round(v/12))} 元</td><td class="n">${fmtN(cum)}</td></tr>`; }).join("");
+      sched=`<h3>分期給付期間（每年一期，共 ${Y} 期）</h3><div class="sp-card sp-sch"><div class="sp-sch-h"><span>每年給付</span><b>${fmtN(rows[0])} 元</b><span>換算每月約</span><b>${fmtN(Math.round(rows[0]/12))} 元</b><span>最多</span><b>${Y} 期</b><span>合計最高</span><b>${spMan(cum)} 元</b></div>
+      <div class="sp-bars">${rows.map((v,k)=>`<div><i style="height:${mxv>rows[0]?Math.round(35+65*(v-rows[0])/(mxv-rows[0])):100}%"></i><small>${k+1}</small></div>`).join("")}</div>
+      <table class="sp-t sp-sch-t"><tr><th>期數</th><th class="n">每期給付</th><th class="n">換算每月</th><th class="n">累計</th></tr>${tr}</table></div>`; }
+    else sched=`<h3>分期給付</h3><div class="sp-card sp-sch"><div class="sp-sch-h"><span>每年給付</span><b>${fmtN(A)} 元</b><span>換算每月約</span><b>${fmtN(Math.round(A/12))} 元</b></div><p class="sp-note">※ 給付期數依條款約定（例如持續符合長照狀態期間逐年給付），詳見給付明細。</p></div>`; }
   if(D.mon&&D.months){ const A=D.mon.A, M=D.months, Y=Math.max(1,Math.round(M/12)); const sub=D.mon.b.sub||[];
     const mx=(sub.find(x=>/最高總額/.test(x.n))||{}).m, gu=(sub.find(x=>/保證總額/.test(x.n))||{}).m;
     let g=0; if(mx&&Y>1){ g=(mx/12-Y)/(Y*(Y-1)/2); if(!(g>0.0005&&g<0.2)) g=0; }
