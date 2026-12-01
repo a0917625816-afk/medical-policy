@@ -36,6 +36,15 @@ const SP_PAIN={
     ["請看護<em>一天兩三千</em>","住院時家人上班走不開，請看護就是一筆開銷。","d","日額給付可以用來支付看護費"],
     ["出院後<em>還要休養</em>","回家休養、回診，收入和開銷都受影響。","l","依條款給付，休養期間也有支持"]]}
 };
+/* 台灣長照實際花費（2026，附來源）；m=每月、o=一次 */
+const SP_COST=[
+  {k:"cost-fw",n:"外籍看護",u:"m",lo:26000,hi:35000,note:"薪資、就業安定費、健保、加班費合計",src:"萬通人力 2026/11；TVBS 2026/03"},
+  {k:"cost-lw",n:"本國看護 24 小時",u:"m",lo:90000,hi:135000,note:"每天約 3,000～4,500 元",src:"萬通人力 2026/11；優照護 2026/01"},
+  {k:"cost-nh",n:"護理之家",u:"m",lo:37000,hi:55000,note:"含住宿、三餐、基本護理；政府住宿補助每年最高 18 萬",src:"21世紀人力 2026；中央社 2026/09"},
+  {k:"cost-dp",n:"尿布與照護耗材",u:"m",lo:2000,hi:5000,note:"紙尿褲、看護墊、藥品耗材",src:"21世紀人力 2026"},
+  {k:"cost-bed",n:"電動照顧床",u:"o",lo:22000,hi:55000,note:"雙／三馬達；長照補助約 1.3～1.8 萬",src:"順康醫療器材"},
+  {k:"cost-wc",n:"輪椅、減壓氣墊床",u:"o",lo:10000,hi:40000,note:"規格差異大；長照補助各約 0.9～1.3 萬",src:"愛長照；新光人壽長照護網"},
+  {k:"cost-hf",n:"居家無障礙改裝",u:"o",lo:20000,hi:80000,note:"扶手、斜坡、浴室止滑；輔具＋無障礙補助每 3 年最高 4 萬",src:"愛長照"}];
 const SP_FAC=[["年繳",1,1],["半年繳",0.52,2],["季繳",0.262,4],["月繳",0.088,12]];
 const spCN=t=>{ t=String(t); if(/^\d+$/.test(t)) return +t; const d={零:0,一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9}; let n=0,cur=0; for(const ch of t){ if(ch in d) cur=d[ch]; else if(ch==="十"){ n+=(cur||1)*10; cur=0; } else if(ch==="百"){ n+=(cur||1)*100; cur=0; } } return n+cur; };
 const spMonths=b=>{ const T=[b.d,b.fd,b.n,(b.r||[]).join(" ")].join(" "); const m=T.match(/([0-9]+|[一二三四五六七八九十百兩]+)\s*個月/); if(m){ const v=spCN(m[1]); if(v>=6&&v<=600) return v; } const q=T.match(/([0-9]+|[一二三四五六七八九十百兩]+)\s*期/); if(q&&/分期|每月/.test(T)){ const v=spCN(q[1]); if(v>=6&&v<=600) return v; } return 0; };
@@ -83,11 +92,13 @@ function spHTML(D,o){
   const who=`<div class="sp-who"><span>被保險人 <b>${esc(spCall(c))}</b></span><span>性別 <b>${c.s==="女"?"女":"男"}</b></span><span>保險年齡 <b>${m.age} 歲</b></span><span>職業類別 <b>第 ${esc(String(c.job||1))} 類</b></span></div>`;
   const cards=spCards(D);
   /* 1 封面 */
-  const p1=`<section class="sp-pg sp-cov"><div class="sp-tag">保險建議書・${esc(SP_CATN[D.cat])}</div>
-    <h1>${esc(nm)}</h1><p class="sp-sub">給 <b>${esc(spCall(c))}</b> 的${esc(SP_CATN[D.cat])}保障計畫</p>
-    <div class="sp-art"><img src="pp/${D.cat}.webp" alt="" onerror="this.parentNode.style.display='none'"></div>
-    <div class="sp-big">${cards.map(x=>`<div><small>${esc(x[0])}</small><b>${esc(x[1])}</b><i>${esc(x[2])}</i></div>`).join("")}</div>
-    <div class="sp-info"><p>👤 被保險人 <b>${esc(spCall(c))}</b>　${m.age} 歲</p>${D.prem>0?`<p>💰 年繳 <b>${fmtN(D.prem)}</b> 元${m.yrs>1?`・繳 ${m.yrs} 年`:""}</p>`:""}${ag||tel?`<p>📞 服務人員 <b>${esc(ag)}</b>　${esc(tel)}</p>`:""}</div>${ft("1")}</section>`;
+  const p1=`<section class="sp-pg mg mg-cov"><i class="mg-rib"></i><div class="mg-frame"></div>
+    <div class="mg-pill">保險建議書・${esc(SP_CATN[D.cat])}</div>
+    <h1 class="mg-h1">${esc(nm)}</h1><div class="mg-rule"><span>❦</span></div>
+    <p class="mg-sub">給 <b>${esc(spCall(c))}</b> 的${esc(SP_CATN[D.cat])}保障計畫</p>
+    <div class="mg-hero"><img src="pp2/cover-${D.cat==="ltc"?"ltc":"all"}.webp" alt="" onerror="this.src='pp2/cover-ltc.webp';this.onerror=()=>this.parentNode.style.display='none'"></div>
+    <div class="mg-cards">${cards.map(x=>`<div><small>${esc(x[0])}</small><b>${esc(x[1])}</b><i>${esc(x[2])}</i></div>`).join("")}</div>
+    <div class="mg-bar"><span>被保險人 <b>${esc(spCall(c))}</b> ${m.age}歲</span>${D.prem>0?`<span>年繳 <b>${fmtN(D.prem)}</b>元${m.yrs>1?`・繳${m.yrs}年`:""}</span>`:""}${ag||tel?`<span>服務人員 <b>${esc(ag)}</b> ${esc(tel)}</span>`:""}</div>${ft("1")}</section>`;
   /* 2 內容提要 */
   const rowsT=D.its.map(x=>`<tr><td>${esc(c.name||"")}</td><td class="sp-pn">${esc(x.p.name)}${x.r===m.r?"":"<small>附約</small>"}</td><td>${esc((x.p.codes||[])[0]||"－")}</td><td>${x.yrs>1?x.yrs+" 年":esc(x.yv||"－")}</td><td>年繳</td><td class="n">${esc(x.cfg||"－")}</td><td class="n"><b>${x.prem>0?fmtN(x.prem)+" 元":"依公司試算"}</b></td></tr>`).join("");
   const fac=SP_FAC.map(([n,f,k])=>{ const per=Math.round(D.prem*f); return `<tr><td>${n}</td><td class="n">${fmtN(per)}</td><td class="n">${fmtN(per*k)}</td></tr>`; }).join("");
@@ -162,11 +173,20 @@ function spHTML(D,o){
   /* 5 痛點 */
   const pn=SP_PAIN[D.cat];
   const fixAmt=k=>k==="m"&&D.mon?`每月 ${spMan(D.mon.A)} 元`:k==="l"&&D.lump?`一次 ${spMan(D.lump.A)} 元`:k==="d"&&D.day?`每天 ${spMan(D.day.A)} 元`:"";
-  const p5=`<section class="sp-pg"><div class="sp-tag">為什麼需要</div><h2>${esc(pn.t)}</h2>
-    <div class="sp-pain-art"><img src="pp/${D.cat}.webp" alt="" onerror="this.parentNode.style.display='none'"></div>
-    <div class="sp-pain">${pn.L.map(([h,d,k,fx])=>{ const a=fixAmt(k); return `<div><h4>😟 ${h}</h4><p>${d}</p><div class="sp-fix">✔ ${a?`<b>${a}</b>・`:""}${fx}</div></div>`; }).join("")}</div>
-    <div class="sp-cta"><div><b>${D.prem>0?`每天 ${fmtN(Math.round(D.prem/365))} 元，`:""}替家人先想好萬一</b><small>下一步：確認健康告知 → 選繳費方式 → 送件</small></div>${ag||tel?`<div class="r"><small>服務人員</small><b>${esc(ag)} ${esc(tel)}</b></div>`:""}</div>${ft("5")}</section>`;
-  return `<div class="sp-doc" id="sp-doc">${p1}${pF1}${pF2}${p3}${p4}${p5}</div>`;
+  const p5=`<section class="sp-pg mg mg-end"><div class="mg-frame"></div><h2 class="mg-h2">${esc(pn.t)}</h2><div class="mg-rule"><span>❦</span></div>
+    <div class="mg-rows">${pn.L.map(([h,d,k,fx],ix)=>{ const a=fixAmt(k); return `<div class="mg-row"><div class="mg-pic"><img src="pp2/pain${ix+1}-${D.cat}.webp" alt="" onerror="this.src='pp2/pain${ix+1}-ltc.webp';this.onerror=()=>this.style.visibility='hidden'"></div><div class="mg-pt"><b>${h}</b><small>${d}</small></div><span class="mg-arr">»</span><div class="mg-fx">${a?`<b>${a}</b>`:""}<span>${fx}</span></div></div>`; }).join("")}</div>
+    <div class="mg-cta"><div class="mg-cta-t">${D.prem>0?`每天 <b>${fmtN(Math.round(D.prem/365))}</b> 元，`:""}替家人先想好萬一</div>${ag||tel?`<div class="mg-cta-p">📞 服務人員 <b>${esc(ag)}</b>　${esc(tel)}</div>`:""}<div class="mg-cta-s">下一步：確認健康告知 → 選繳費方式 → 送件</div></div>${ft("5")}</section>`;
+  /* 6 台灣長照花費 vs 這張保單 */
+  const monB=D.mon?D.mon.A:(D.yr?Math.round(D.yr.A/12):0), lumpB=D.lump?D.lump.A:0;
+  const cMax=Math.max(monB,...SP_COST.filter(x=>x.u==="m").map(x=>x.hi))*1.08, P=v=>Math.round(v/cMax*1000)/10;
+  const cmp=SP_COST.filter(x=>x.u==="m").map(x=>{ const hi=x.hi, ok=monB>=hi, part=monB>=x.lo; return `<div class="cs-cmp"><span class="cs-n">${esc(x.n)}</span><div class="cs-bar"><i class="c" style="left:${P(x.lo)}%;width:${Math.max(1.5,P(hi)-P(x.lo))}%"></i><b class="mk" style="left:${P(monB)}%"></b></div><span class="cs-r ${ok?"ok":part?"mid":"no"}">${!monB?"—":ok?"✔ 夠":part?"約可支應":"差 "+spMan(x.lo-monB)+"起"}</span></div>`; }).join("");
+  const p6=D.cat!=="ltc"?"":`<section class="sp-pg mg mg-cost"><div class="mg-frame"></div><h2 class="mg-h2">長照一個月要花多少？這張保單夠不夠</h2><div class="mg-rule"><span>❦</span></div>
+    <div class="cs-grid">${SP_COST.map(x=>`<div class="cs-it"><div class="cs-img"><img src="pp2/${x.k}.webp" alt="" onerror="this.style.visibility='hidden'"></div><b>${esc(x.n)}</b><div class="cs-p">${x.u==="m"?"每月":"一次"} <em>${spMan(x.lo)}～${spMan(x.hi)}</em></div><small>${esc(x.note)}</small></div>`).join("")}
+      <div class="cs-it cs-me"><b>這張保單</b>${monB?`<div class="cs-p">每月 <em>${spMan(monB)}</em></div>`:""}${lumpB?`<div class="cs-p">一次 <em>${spMan(lumpB)}</em></div>`:""}<small>${D.months?`最多 ${D.months} 個月`:D.years?`最多 ${D.years} 期`:"依條款"}</small></div></div>
+    ${monB?`<h3 class="mg-h3">每月給付 ${spMan(monB)} 元，對照每月照顧花費</h3><div class="cs-cmps">${cmp}</div><p class="cs-leg"><i class="c"></i>每月花費區間　<i class="p"></i>保單每月給付 ${spMan(monB)} 元</p>`:""}
+    ${lumpB?`<p class="cs-one">一次金 <b>${spMan(lumpB)}</b> 元，可先支應電動床、輪椅、氣墊床、無障礙改裝等一次性支出（合計約 ${spMan(SP_COST.filter(x=>x.u==="o").reduce((a,x)=>a+x.lo,0))}～${spMan(SP_COST.filter(x=>x.u==="o").reduce((a,x)=>a+x.hi,0))} 元）。</p>`:""}
+    <p class="cs-src">資料來源：${[...new Set(SP_COST.map(x=>x.src).join("；").split("；"))].join("、")}。金額為市場行情區間，實際依地區、等級與個人狀況而異。</p>${ft("6")}</section>`;
+  return `<div class="sp-doc" id="sp-doc">${p1}${pF1}${pF2}${p3}${p4}${p6}${p5}</div>`;
 }
 
 function spCSS(){ if(document.getElementById("sp-css")) return; const s=document.createElement("style"); s.id="sp-css"; s.textContent=`
@@ -225,6 +245,38 @@ function spCSS(){ if(document.getElementById("sp-css")) return; const s=document
 .pgno{font-style:normal}
 .sp-pg.dense{font-size:15px}.dense h2{font-size:28px;margin:8px 0 10px}.dense .sf-t{font-size:14px;margin:8px 0}.dense .sf-t th,.dense .sf-t td{padding:4px 6px}.dense .sf-d{font-size:12.5px;line-height:1.4}.dense .sp-t{font-size:14px}.dense .sp-t td{padding:5px 6px}.dense .sp-d{font-size:13px}.dense .sp-bars{height:70px}.dense .sp-sch-t td{padding:3px 6px}
 .sp-pg.dense2{font-size:14px}.dense2 h2{font-size:24px;margin:6px 0 8px}.dense2 .sf-t{font-size:12.5px;margin:6px 0}.dense2 .sf-t th,.dense2 .sf-t td{padding:2px 5px}.dense2 .sf-d{font-size:11px;line-height:1.3}.dense2 .sp-t{font-size:12.5px}.dense2 .sp-t td{padding:3px 5px}.dense2 .sp-d{font-size:11.5px;line-height:1.35}.dense2 .sp-bars{height:50px}.dense2 .sp-sch-t td{padding:2px 5px}.dense2 .sp-sch-h b{font-size:19px}
+.mg{--mn:var(--accent-deep,#1f2f57);--mg:#b8913a;--mi:#fbf7ef;background:var(--mi)!important;font-family:"Noto Serif TC","Songti TC",var(--body),serif;color:var(--ink)}
+.sp-pg.mg{display:flex;flex-direction:column;justify-content:center;padding-bottom:70px}.mg>*{flex:none}
+.mg-frame{position:absolute;inset:14px;border:1.5px solid var(--mg);border-radius:4px;pointer-events:none}.mg-frame:after{content:"";position:absolute;inset:5px;border:.5px solid color-mix(in srgb,var(--mg) 60%,transparent)}
+.mg-rib{position:absolute;left:0;top:0;width:170px;height:120px;background:linear-gradient(150deg,var(--mn) 0 48%,var(--mg) 48% 51%,transparent 51%);border-top-left-radius:6px}
+.mg-pill{display:block;width:max-content;margin:26px auto 0;background:var(--mn);color:#fff;border:2px solid var(--mg);border-radius:99px;padding:7px 26px;font-weight:700;font-size:18px;letter-spacing:.08em}
+.mg-h1{text-align:center;color:var(--mn);font-size:40px;text-wrap:balance;line-height:1.3;margin:16px 30px 6px;font-weight:900}.mg-h2{text-align:center;color:var(--mn);font-size:32px;text-wrap:balance;line-height:1.35;margin:22px 30px 4px;font-weight:900}
+.mg-h3{color:var(--mn);font-size:20px;margin:16px 0 8px}
+.mg-rule{display:flex;align-items:center;gap:10px;margin:4px 110px 10px;color:var(--mg)}.mg-rule:before,.mg-rule:after{content:"";flex:1;height:1px;background:var(--mg)}
+.mg-sub{text-align:center;font-size:22px;margin:0 0 14px}.mg-sub b{color:var(--mn)}
+.mg-hero{margin:0 6px;border-radius:6px;overflow:hidden;height:390px}.mg-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.mg-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-46px 18px 18px;position:relative}
+.mg-cards div{background:var(--mi);border:1.5px solid var(--mg);border-radius:8px;text-align:center;padding:12px 6px 10px;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.mg-cards small{display:block;color:var(--mn);font-weight:700;font-size:17px}.mg-cards b{display:block;font-size:46px;line-height:1.15;font-weight:900;background:linear-gradient(180deg,#d8b25a,#9c7424);-webkit-background-clip:text;background-clip:text;color:transparent}.mg-cards i{font-style:normal;font-size:13px;color:var(--muted)}
+.mg-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;background:var(--mn);color:#fff;border:1.5px solid var(--mg);border-radius:6px;padding:10px 14px;font-size:16px;margin:0 6px}.mg-bar b{color:#f3d58a}
+.mg-rows{display:grid;gap:12px;margin-top:8px}.mg-row{display:grid;grid-template-columns:108px 1fr 26px 1fr;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--mg) 55%,transparent);border-radius:8px;padding:8px;background:#fffdf8}
+.mg-pic{width:108px;height:84px;border-radius:6px;overflow:hidden}.mg-pic img{width:100%;height:100%;object-fit:cover}
+.mg-pt b{display:block;font-size:20px;line-height:1.35}.mg-pt b em{font-style:normal;color:var(--mn)}.mg-pt small{display:block;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:2px;font-family:var(--body)}
+.mg-arr{color:var(--mg);font-size:30px;font-weight:900;text-align:center}
+.mg-fx{background:var(--mn);color:#fff;border:1.5px solid var(--mg);border-radius:8px;padding:10px 12px;font-size:16.5px;line-height:1.45;min-height:84px;display:flex;flex-direction:column;justify-content:center}.mg-fx b{color:#f3d58a;font-size:22px}
+.mg-cta{margin-top:16px;background:var(--mn);border:2px solid var(--mg);border-radius:10px;padding:16px 20px;color:#fff;text-align:center}
+.mg-cta-t{font-size:26px;font-weight:900}.mg-cta-t b{font-size:40px;color:#f3d58a}.mg-cta-p{display:inline-block;background:#fffdf8;color:var(--mn);border-radius:99px;padding:6px 22px;margin:10px 0 8px;font-size:20px}.mg-cta-p b{font-size:22px}
+.mg-cta-s{background:linear-gradient(180deg,#e7c877,#c79a3c);color:#2a1f05;border-radius:99px;padding:6px 16px;font-weight:700;font-size:16px;display:inline-block}
+.cs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}.cs-it{border:1px solid color-mix(in srgb,var(--mg) 55%,transparent);border-radius:8px;background:#fffdf8;padding:7px;text-align:center}
+.cs-img{height:104px;border-radius:5px;overflow:hidden;margin-bottom:5px;background:#f1ece2}.cs-img img{width:100%;height:100%;object-fit:cover}
+.cs-it b{display:block;font-size:16px;color:var(--mn)}.cs-p{font-size:13.5px}.cs-p em{font-style:normal;font-weight:900;font-size:18px;color:#9c7424}.cs-it small{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;font-family:var(--body)}
+.cs-me{background:var(--mn);border-color:var(--mg);display:flex;flex-direction:column;justify-content:center}.cs-me b{color:#f3d58a;font-size:20px}.cs-me .cs-p{color:#fff}.cs-me .cs-p em{color:#f3d58a;font-size:24px}.cs-me small{color:#dfe5f3}
+.cs-cmps{display:grid;gap:7px}.cs-cmp{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:10px;font-size:16px}
+.cs-bar{position:relative;height:24px;background:#f1ece2;border-radius:6px;overflow:hidden}.cs-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}.cs-bar i.c{background:linear-gradient(90deg,#e4d3ad,#c9a865)}.cs-bar .mk{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;background:var(--mn);border-radius:2px}
+.cs-r{font-weight:700;text-align:right}.cs-r.ok{color:#23845c}.cs-r.mid{color:#9c7424}.cs-r.no{color:var(--gap,#b94a3e)}
+.cs-leg{font-size:12.5px;color:var(--muted);margin:4px 0 0}.cs-leg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin:0 4px 0 10px;vertical-align:middle}.cs-leg i.c{background:#d9c8a6}.cs-leg i.p{background:var(--mn);width:3px}
+.cs-one{font-size:16px;background:#fffdf8;border-left:4px solid var(--mg);padding:8px 12px;margin:12px 0 0}.cs-one b{color:var(--mn);font-size:20px}
+.cs-src{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.5;font-family:var(--body)}
 .sp-ft{position:absolute;left:50px;right:50px;bottom:20px;display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 @media (max-width:820px){#sp-ov .sp-bar b{display:none}#sp-ov .sp-bar{justify-content:flex-end}}
 @media print{body.sp-printing>*:not(#sp-ov){display:none!important}#sp-ov{position:static;background:#fff;overflow:visible}#sp-ov .sp-bar{display:none}.sp-pg{box-shadow:none;margin:0;border-radius:0;page-break-after:always;transform:none!important}#sp-doc{zoom:1!important}@page{size:A4;margin:0}}
