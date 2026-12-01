@@ -39,6 +39,10 @@ for ln in txt.split('\n'):
       a={'n':nm,'r':r or [],'d':parts[4].strip() if len(parts)>4 else ''}
       if fc: a['fc']=fc
       L=e.setdefault('_add',[]); L[:]=[x for x in L if x['n']!=nm]+[a]; stat['new']+=1
+  elif parts[0]=='NOTE' and len(parts)>=2 and parts[1].strip():
+    e=P.setdefault(cur,{}); e.setdefault('_x',{})['rn']=parts[1].strip()[:80]; stat['note']=stat.get('note',0)+1
+  elif parts[0]=='SRC' and len(parts)>=2 and parts[1].strip().startswith('http'):
+    P.setdefault(cur,{})['_src']=parts[1].strip()
   elif parts[0]=='DEL' and len(parts)>=2:
     e=P.setdefault(cur,{}); L=e.setdefault('_del',[]); nm=parts[1].strip()
     if nm not in L: L.append(nm); stat['del']+=1
