@@ -97,8 +97,17 @@ function spHTML(D,o){
     <p class="sp-note">※ 半年繳、季繳、月繳依一般係數估算，各公司略有不同，以保險公司正式試算為準。月繳首期通常需繳 2 個月。</p></div>`:`<p class="sp-note">這張保單網站沒有費率可試算，請在建檔填入「實繳保費」，這裡就會顯示保費與繳別換算。</p>`}${ft("2")}</section>`;
   /* 3 給付保障利益分析 */
   const benRows=D.its.map(x=>`<h3 class="sp-ph">${esc(x.p.name)}${x.cfg?`<small>${esc(x.cfg)}</small>`:""}</h3><table class="sp-t sp-ben"><tr><th>給付內容</th><th class="n">金額</th><th>說明</th></tr>${x.ben.map(y=>`<tr><td><b>${esc(y.b.cn||y.b.n)}</b></td><td class="n sp-a">${y.A!=null?`${fmtN(y.A)}<i>${spUnit(y.f)}</i>`:`<small>${esc((y.b.r||[]).slice(0,2).join("・")||"依條款")}</small>`}</td><td class="sp-d">${esc(y.b.d||y.b.fd||"")}</td></tr>`).join("")}</table>`).join("");
-  const sched=D.mon&&D.months?`<h3>分期給付期間</h3><div class="sp-card sp-sch"><div class="sp-sch-h"><span>每月給付</span><b>${fmtN(D.mon.A)} 元</b><span>最多</span><b>${D.months} 個月</b><span>合計最高</span><b>${spMan(D.mon.A*D.months)} 元</b></div>
-    <div class="sp-bars">${Array.from({length:Math.min(30,Math.ceil(D.months/12))},(_,k)=>`<div><i style="height:100%"></i><small>第${k+1}年</small></div>`).join("")}</div><p class="sp-note">※ 依目前資料以固定金額計算；若條款約定每年遞增，實際金額依條款附表。</p></div>`:"";
+  let sched="";
+  if(D.mon&&D.months){ const A=D.mon.A, M=D.months, Y=Math.max(1,Math.round(M/12)); const sub=D.mon.b.sub||[];
+    const mx=(sub.find(x=>/最高總額/.test(x.n))||{}).m, gu=(sub.find(x=>/保證總額/.test(x.n))||{}).m;
+    let g=0; if(mx&&Y>1){ g=(mx/12-Y)/(Y*(Y-1)/2); if(!(g>0.0005&&g<0.2)) g=0; }
+    const rows=Array.from({length:Y},(_,k)=>Math.round(A*(1+g*k)/100)*100); let cum=0;
+    const tr=rows.map((v,k)=>{ cum+=v*12; return `<tr><td>累計給付年度 ${k+1}</td><td class="n"><b>${fmtN(v)}</b> 元／月</td><td class="n">${fmtN(v*12)}</td><td class="n">${fmtN(cum)}</td></tr>`; }).join("");
+    const mxv=Math.max(...rows);
+    sched=`<h3>分期給付期間（共 ${M} 個月）</h3><div class="sp-card sp-sch"><div class="sp-sch-h"><span>第 1 年每月</span><b>${fmtN(rows[0])} 元</b>${g?`<span>每年增加</span><b>${fmtN(rows[1]-rows[0])} 元</b>`:""}<span>最多</span><b>${M} 個月</b>${gu?`<span>保證給付</span><b>${gu} 個月</b>`:""}<span>合計最高</span><b>${spMan(cum)} 元</b></div>
+    <div class="sp-bars">${rows.map((v,k)=>`<div><i style="height:${mxv>rows[0]?Math.round(35+65*(v-rows[0])/(mxv-rows[0])):100}%"></i><small>${k+1}</small></div>`).join("")}</div>
+    <table class="sp-t sp-sch-t"><tr><th>年度</th><th class="n">每月給付</th><th class="n">當年合計</th><th class="n">累計</th></tr>${tr}</table>
+    ${gu?`<p class="sp-note">※ 保證給付 ${gu} 個月：開始給付後不論被保險人生存與否，至少給付到第 ${gu} 個月（依條款）。</p>`:""}${g?"":`<p class="sp-note">※ 依目前資料以固定金額計算；若條款約定每年遞增，實際金額依條款附表。</p>`}</div>`; }
   const p3=`<section class="sp-pg sp-long"><div class="sp-tag">給付明細</div><h2>給付保障利益分析</h2>${who}<div class="sp-card">${benRows}</div>${sched}<div><p class="sp-note">※ 金額依目前保額／計劃試算；「依條款」項目依實際手術、費用或程度給付。最終給付以保單條款與實際理賠為準。</p></div>${ft("3")}</section>`;
   /* 4 理賠怎麼領 */
   const steps=[];
@@ -164,7 +173,7 @@ function spCSS(){ if(document.getElementById("sp-css")) return; const s=document
 .sp-cta{margin-top:18px;background:linear-gradient(135deg,#2f4fa8,#5577d0);color:#fff;border-radius:22px;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 6px 0 #22397a}
 .sp-cta b{font-size:21px}.sp-cta small{display:block;opacity:.9;font-size:14px}.sp-cta .r{text-align:right}
 .sp-sch-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:16px}.sp-sch-h b{font-size:24px;color:#e3622f;margin-right:10px}
-.sp-bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin:12px 0 4px}.sp-bars div{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}.sp-bars i{display:block;width:100%;background:linear-gradient(180deg,#6f8fe0,#2f4fa8);border-radius:6px 6px 0 0;max-height:70px}.sp-bars small{font-size:10px;color:#7a7484;white-space:nowrap}
+.sp-bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin:12px 0 4px}.sp-bars div{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}.sp-bars i{display:block;width:100%;background:linear-gradient(180deg,#6f8fe0,#2f4fa8);border-radius:6px 6px 0 0;max-height:70px}.sp-sch-t{margin-top:10px;font-size:15px}.sp-sch-t td{padding:5px 8px}.sp-bars small{font-size:10px;color:#7a7484;white-space:nowrap}
 .sp-ft{position:absolute;left:50px;right:50px;bottom:20px;display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#9a93a3;border-top:1px solid #eadfcd;padding-top:8px}
 @media (max-width:820px){#sp-ov .sp-bar b{display:none}#sp-ov .sp-bar{justify-content:flex-end}}
 @media print{body.sp-printing>*:not(#sp-ov){display:none!important}#sp-ov{position:static;background:#fff;overflow:visible}#sp-ov .sp-bar{display:none}.sp-pg{box-shadow:none;margin:0;border-radius:0;page-break-after:always;transform:none!important}#sp-doc{zoom:1!important}@page{size:A4;margin:0}}
