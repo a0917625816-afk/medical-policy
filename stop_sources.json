@@ -47,9 +47,9 @@
   {
    "co": "205",
    "name": "凱基",
-   "type": "list_unk",
-   "url": "https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/footer/corp/publicinfo/piinsurance-products/date_pd1.pdf",
-   "note": "核准/備查日期表，非銷售狀態"
+   "type": "current",
+   "url": "https://www.kgilife.com.tw/zh-tw/footer/corp/publicinfo/piinsurance-products/202412-insurance-products-clause",
+   "note": "2026-12-01 巡查：資訊公開→各項保險商品→契約條款（HTML 表，人壽/年金、健康/傷害/團險/微型、投資型三頁籤共 346 筆，只有名稱無代號）；網站現售 309 名稱中 305 筆相符。原 date_pd1.pdf 為核准日期表"
   },
   {
    "co": "205",
@@ -61,16 +61,23 @@
   {
    "co": "264",
    "name": "全球",
-   "type": "current",
+   "type": "list_unk",
    "url": "https://www.transglobe.com.tw/product-overall.html",
-   "note": "商品總覽（動態頁）"
+   "note": "2026-12-01 巡查：商品總覽為行銷頁（約 50 筆、分頁），不完整；附加/批註條款下載專區僅約 15 筆。資訊公開→保險商品→契約條款 PDF（opendata-4-1-1~9，見下一筆）較完整但部分字型無 ToUnicode、名稱跨行，未判定"
+  },
+  {
+   "co": "264",
+   "name": "全球",
+   "type": "list_unk",
+   "url": "https://www.transglobe.com.tw/about-opendata.html",
+   "note": "資訊公開→保險商品→契約條款 9 份 PDF（opendata-4-1-1 人壽主約～4-1-9 其他商品，檔名含更新日，會換版）；PDF 有加密（空密碼）可在頁內解，但部分字型缺 ToUnicode，名稱常跨行，比對不可靠"
   },
   {
    "co": "211",
-   "name": "三商美邦",
-   "type": "list_unk",
-   "url": "https://www.mli.com.tw/sites/mliportal/about/info-publication&selectInfo=4",
-   "note": "資訊公開，需點選"
+   "name": "玉山（原三商美邦）",
+   "type": "current",
+   "url": "https://www.esunlife.com.tw/aes/service/good/rule/now.aspx",
+   "note": "2026-12-01 巡查：mli.com.tw 已導向 esunlife.com.tw（三商美邦更名玉山人壽）。資訊公開→保險商品→契約條款 PDF 只連到此「現售商品條款」HTML 清單（約 230 筆，含險種代號），可用；stop.aspx 需業務員登入，不可用"
   },
   {
    "co": "216",
@@ -91,7 +98,7 @@
    "name": "保誠",
    "type": "list_unk",
    "url": "https://www.pcalife.com.tw/content/dam/prudential-aem-lbu/pcalt/zh_TW/public-info/pdd_info5-1.pdf",
-   "note": "核准/備查日期表"
+   "note": "2026-12-01 巡查：「商品名稱、文號及條款」PDF（55 頁，可在頁內解析文字）；含 91 年舊團險，非純現售清單；網站現售 213 名稱全部在列，無差異"
   },
   {
    "co": "261",
@@ -103,9 +110,9 @@
   {
    "co": "257",
    "name": "友邦",
-   "type": "list_unk",
+   "type": "current",
    "url": "https://www.aia.com.tw/zh-tw/help-and-support/important-info/clauses",
-   "note": "條款目錄，未分狀態"
+   "note": "2026-12-01 巡查：保險商品契約條款（含三天審閱期），個人保險表列銷售通路（直效/業務/銀保/保經代/網投）＋團體保險，應為現售清單；網站現售 76 名稱中 72 筆相符"
   },
   {
    "co": "217",
