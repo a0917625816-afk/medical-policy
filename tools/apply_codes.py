@@ -15,3 +15,7 @@ for i,c,u in A:
   P[i][7]=' '.join(x.upper() for x in cs); seen.add(i); n+=1
 json.dump(P,open(PJ,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print('補上',n,'不合格',bad)
+
+# 更新資料檔版本號（內容沒變就不用重新下載）
+import subprocess as _sp, os as _os
+_sp.run(["python3",_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),"stamp.py")])

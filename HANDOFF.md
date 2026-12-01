@@ -47,3 +47,9 @@
 - AI 辨識：localStorage "snap-api" 設定中繼站網址後會 POST {prompt,images}；尚未開通（付費，要使用者確認）。目前用「複製辨識指令→貼到 ChatGPT→貼回結果」替代。
 - 測試用：SNAP_LOAD(json) 直接載入辨識結果；SNAP_MATCH(row) 看比對候選。
 - 接手若要改拍照系統，請改 snap.js，不要動 index.html 的 rv 函式。
+
+## 效能（2026/12/01）
+- 大型常數 CAR／PROJ／TRAVEL 搬到 data/big.js，非阻塞載入（window.BIGP），開機等它與 policies.json 都好才 boot。頂層用到這三個常數的程式要包在 BIGP.then 裡。
+- 資料檔版本改用內容雜湊（const HV），由 tools/stamp.py 產生；build_dz.py、apply_codes.py 結尾會自動跑。手動改資料或 snap.js 後也要跑一次 python3 tools/stamp.py。
+- sw.js 離線快取：有版本號的資料直接用快取；網頁本身先連網。
+- 圖示改 ic/*.webp；Google 字型改成不阻擋畫面。

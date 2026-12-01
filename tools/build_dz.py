@@ -51,3 +51,7 @@ for f in glob.glob(os.path.join(D, '*.json')):
         x['dz'] = tags(nm); x['dzn'] = nm; ch = True; n += 1
     if ch: json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('dz added', n)
+
+# 更新資料檔版本號（內容沒變就不用重新下載）
+import subprocess as _sp, os as _os
+_sp.run(["python3",_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),"stamp.py")])
