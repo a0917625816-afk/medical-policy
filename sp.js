@@ -226,4 +226,23 @@ window.spDlg=function(c){
     const g=dlg.querySelector("#sp-g").value; dlg.close(); await spOpen(c,g,o); });
   dlg.showModal(); };
 window.SP_TEST=spOpen;
+/* 商品頁（長照）入口：用試算區的年齡、性別、保額、年期產生建議書 */
+window.spQuick=function(p){
+  const q=id=>document.getElementById(id); const sx=document.querySelector('#quote .q-sex [aria-pressed="true"]');
+  const ysS=document.querySelector('#quote .q-static'); const y=q("q-y")?q("q-y").value:(ysS&&/年|歲/.test(ysS.textContent)?ysS.textContent.trim():"");
+  const base={s:sx?sx.dataset.s:"男",age:q("q-a")?+q("q-a").value||30:30,amt:q("q-v")?+q("q-v").value||0:0,y,plan:q("q-p")?q("q-p").value:""};
+  let dlg=document.getElementById("sp-dlg"); if(!dlg){ dlg=document.createElement("dialog"); dlg.id="sp-dlg"; dlg.className="rep-dlg"; document.body.appendChild(dlg); }
+  const ag=propAgent();
+  dlg.innerHTML=`<form method="dialog" class="rep-form"><h3>產生長照建議書</h3><p class="fine" style="margin:0">條件：${esc(base.s)}・${base.age} 歲${base.amt?`・保額 ${fmtN(base.amt)}`:""}${base.plan?`・${esc(base.plan)}`:""}${base.y?`・${esc(base.y)}`:""}（要改請先調整上面的試算）</p>
+    <label><span>客戶姓名</span><input type="text" id="sp-nm" placeholder="例如 黃大明"></label>
+    <label><span>職業類別</span><select id="sp-job">${[1,2,3,4,5,6].map(j=>`<option value="${j}">第 ${j} 類</option>`).join("")}</select></label>
+    <label><span>業務員姓名</span><input type="text" id="sp-ag" value="${esc(ag.name||"")}"></label>
+    <label><span>聯絡電話／LINE</span><input type="text" id="sp-tel" value="${esc(ag.tel||"")}"></label>
+    <div class="actions"><button type="button" class="btn" id="sp-go">產生</button><button type="button" class="btn ghost" id="sp-cx">取消</button></div></form>`;
+  dlg.querySelector("#sp-cx").addEventListener("click",()=>dlg.close());
+  dlg.querySelector("#sp-go").addEventListener("click",async()=>{ const o={ag:dlg.querySelector("#sp-ag").value.trim(),tel:dlg.querySelector("#sp-tel").value.trim()};
+    try{ const old=propAgent(); localStorage.setItem(PROP_KEY,JSON.stringify(Object.assign(old,{name:o.ag,tel:o.tel}))); }catch(e){}
+    const c={id:"sp-tmp",name:dlg.querySelector("#sp-nm").value.trim()||"客戶",s:base.s,age:base.age,job:+dlg.querySelector("#sp-job").value||1,rows:[{i:p.i,g:"g0",amt:base.amt,y:base.y,plan:base.plan}]};
+    dlg.close(); await spOpen(c,"g0",o); });
+  dlg.showModal(); };
 })();
