@@ -103,9 +103,9 @@
   {
    "co": "261",
    "name": "元大",
-   "type": "list_unk",
-   "url": "https://www.yuantalife.com.tw/products/features/",
-   "note": "2026-11-25 巡查：此頁為「特色專區」，非完整現售清單，不可用來判定；需另找完整商品清單"
+   "type": "current",
+   "url": "https://www.yuantalife.com.tw/about/overview/detail?cateId=6074DDA6-6B7E-4093-97E3-43F5B9AD89BB&id=42BCCFE8-6B65-4F3B-BE30-A2D3F6AB9D02",
+   "note": "2026-12-04 巡查：資訊公開→保險商品→契約條款（壽險/傷害/健康/年金/投資型/團體險，154 筆，檔名含險種代號）；網站現售 99 名稱全部相符。原 products/features 為特色專區不可用"
   },
   {
    "co": "257",
@@ -117,9 +117,9 @@
   {
    "co": "217",
    "name": "宏泰",
-   "type": "list_unk",
-   "url": "https://www.hontai.com.tw/18pages/info",
-   "note": "資訊公開入口，未驗證"
+   "type": "current",
+   "url": "https://www.hontai.com.tw/18pages/_upload/files/5-2_契約條款.pdf",
+   "note": "2026-12-04 巡查：資訊公開（https://www.hontai.com.tw/18pages/info）→「5-2 契約條款」PDF（5 頁，含險種代號，含團險/批註），停售中商品標「(暫停銷售)」＝可直接判 stop；網站現售 130 名稱中 125 筆相符。PDF 可用頁內解析（DecompressionStream＋ToUnicode）讀出文字。另 5-1 為商品名稱與文號 PDF"
   },
   {
    "co": "218",
@@ -131,16 +131,16 @@
   {
    "co": "221",
    "name": "第一金",
-   "type": "list_unk",
-   "url": "https://www.firstlife.com.tw/FirstWeb/file/DOCUMENT/10423",
-   "note": "核准/備查日期表"
+   "type": "current",
+   "url": "https://www.firstlife.com.tw/FirstWeb/information/detail_1312.html",
+   "note": "2026-12-04 巡查：資訊公開→保險商品→契約條款，主約 detail_1312.html、附約/批註條款 detail_1313.html（HTML 連結清單，無代號）；網站現售 73 名稱中 71 筆相符。核准/備查日期表為 file/DOCUMENT/11395（原 10423 已換版）"
   },
   {
    "co": "222",
    "name": "合作金庫",
    "type": "list_unk",
-   "url": "https://my.tcb-life.com.tw/api/assets/b6e70b59-b408-4ba9-951f-ac0399719e10/JV_Info_1_20260102.pdf",
-   "note": "核准/備查日期表，檔名會換版"
+   "url": "https://my.tcb-life.com.tw/api/assets/b6e70b59-b408-4ba9-951f-ac0399719e10/JV_Info_1_20261111.pdf",
+   "note": "2026-12-04 巡查：資訊公開（https://my.tcb-life.com.tw/public-info）→保險商品→「1、商品名稱與核准、核備或備查日期及文號」PDF（9 頁，檔名含日期會換版，本次 20261111）可頁內解析；無停售註記、無契約條款清單；網站現售 55 名稱全部在列，無差異"
   },
   {
    "co": "201",
@@ -173,9 +173,9 @@
   {
    "co": "267",
    "name": "法國巴黎",
-   "type": "list_unk",
-   "url": "https://life.cardif.com.tw/documents/418719/461728/VIE_Info_1.pdf/a7b1fe95-cfbb-4cec-a4dc-c618ff9ee336?t=1794385872296",
-   "note": "核准/備查日期表"
+   "type": "current",
+   "url": "https://life.cardif.com.tw/a321",
+   "note": "2026-12-04 巡查：保戶服務→條款審閱專區（HTML，投資型/人壽/傷害/健康/其他，無代號）＝現售條款；網站現售 50 名稱全部相符（官網用異體字「褔企滿貸」）。原 VIE_Info_1.pdf 為核准日期表"
   },
   {
    "co": "220",

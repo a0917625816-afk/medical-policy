@@ -2244,5 +2244,57 @@
   "src": "友邦官網「保險商品契約條款」清單（個人＋團體，列銷售通路）未列（https://www.aia.com.tw/zh-tw/help-and-support/important-info/clauses），無次要來源佐證",
   "name": "友邦人壽欣友相傳美元利率變動型終身壽險",
   "upd": "2026-12-01"
+ },
+ "id:217311RZ1A00821A11Z10000003": {
+  "st": "stop",
+  "e": "",
+  "nd": 1,
+  "src": "宏泰官網資訊公開 5-2 契約條款清單標「暫停銷售」（HSD）；停售日官網未載：https://www.hontai.com.tw/18pages/_upload/files/5-2_契約條款.pdf",
+  "name": "宏泰人壽醫吉讚醫療健康保險附約",
+  "upd": "2026-12-04"
+ },
+ "id:217291RZ1A00121A11Z10000008": {
+  "st": "stop",
+  "e": "",
+  "nd": 1,
+  "src": "宏泰官網資訊公開 5-2 契約條款清單標「暫停銷售」（ICPA）；停售日官網未載：https://www.hontai.com.tw/18pages/_upload/files/5-2_契約條款.pdf",
+  "name": "宏泰人壽天然災害傷害保險附約",
+  "upd": "2026-12-04"
+ },
+ "id:217131MZ1B00121A11Z10000008": {
+  "st": "stop",
+  "e": "",
+  "nd": 1,
+  "src": "宏泰官網資訊公開 5-2 契約條款清單標「暫停銷售」（ITL）；停售日官網未載：https://www.hontai.com.tw/18pages/_upload/files/5-2_契約條款.pdf",
+  "name": "宏泰人壽一年定期壽險(不分紅保單)",
+  "upd": "2026-12-04"
+ },
+ "id:217311AZ1A00121A11Z10000004": {
+  "st": "check",
+  "e": "",
+  "src": "宏泰官網 5-2 契約條款清單未列（只列 114/02/24 起的「海外突發疾病醫療健康保險附約」新版），無次要來源佐證：https://www.hontai.com.tw/18pages/_upload/files/5-2_契約條款.pdf",
+  "name": "宏泰人壽海外突發疾病健康保險附加條款",
+  "upd": "2026-12-04"
+ },
+ "id:217311AZ1A00221A11Z10000002": {
+  "st": "check",
+  "e": "",
+  "src": "宏泰官網 5-2 契約條款清單未列（只列 114/02/24 起的「海外突發疾病醫療健康保險附約」新版），無次要來源佐證：https://www.hontai.com.tw/18pages/_upload/files/5-2_契約條款.pdf",
+  "name": "宏泰人壽e起遨遊海外突發疾病健康保險附加條款",
+  "upd": "2026-12-04"
+ },
+ "id:221211AZ1A00121A11Z10000038": {
+  "st": "check",
+  "e": "",
+  "src": "第一金官網資訊公開「契約條款」清單未列，無次要來源佐證：https://www.firstlife.com.tw/FirstWeb/information/detail_1312.html（主約）、detail_1313.html（附約）",
+  "name": "第一金人壽首年度增額給付傷害保險附加條款",
+  "upd": "2026-12-04"
+ },
+ "id:221131MA2AILB23A11Z10000002": {
+  "st": "check",
+  "e": "",
+  "src": "第一金官網資訊公開「契約條款」清單未列，無次要來源佐證：https://www.firstlife.com.tw/FirstWeb/information/detail_1312.html（主約）、detail_1313.html（附約）",
+  "name": "第一金人壽雙台利利率變動型終身壽險",
+  "upd": "2026-12-04"
  }
 }
