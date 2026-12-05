@@ -18,6 +18,7 @@ s=re.sub(r'data/big\.js\?h=\w+','data/big.js?h='+h8('data/big.js'),s)
 s=re.sub(r'policies\.json\?v=\w+" as="fetch"','policies.json?v='+h8('policies.json')+'" as="fetch"',s)
 s=re.sub(r'snap\.js\?b=\w+','snap.js?b='+h8('snap.js'),s)
 s=re.sub(r'sp\.js\?b=\w+','sp.js?b='+h8('sp.js'),s)
+s=re.sub(r'asset\.js\?b=\w+','asset.js?b='+h8('asset.js'),s)
 HV={'p':h8('policies.json')}
 for d in ['d','r','s','f']:
   for f in glob.glob(d+'/*.json'): HV[f[:-5]]=h8(f)
