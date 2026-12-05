@@ -183,4 +183,26 @@ function wire(d){
   };
   d.onchange=e=>{ const el=e.target; if(el.dataset&&el.dataset.bf==="m"){ readForm(d); draw(); } };
 }
+
+/* 範例客戶：保單、附約、資產、受益人都有，給業務練習與展示 */
+window.mcDemo=function(){ if(typeof KC==="undefined") return; const ex=KC.find(c=>c.id==="demo-all"); if(ex){ if(typeof KCUR!=="undefined") KCUR=ex.id; if(typeof toast==="function") toast("範例客戶已經在列表裡了"); const el=document.querySelector('[data-mcid="demo-all"]'); el&&el.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  const c={id:"demo-all",name:"範例・王大明",s:"男",age:45,bd:"70/05/20",rows:[
+    {i:4880,g:"dgA",plan:"給付期間20年",amt:50000,y:"20年期"},
+    {i:4741,g:"dgA",plan:"計劃六"},
+    {i:4861,g:"dgA",plan:"給付期間10年",amt:20000,y:"20年期"},
+    {i:2700,g:"dgB",plan:"計劃10",y:"20年期"},
+    {i:2336,g:"dgC",amt:100000},
+    {i:9277,g:"dgD",amt:1000000},
+    {i:9241,g:"dgD",plan:"3萬",amt:30000}],
+   assets:[
+    {name:"全球人壽88美傳富利率變動型美元終身壽險（範例）",co:"全球人壽",cur:"美元",pr:2.25,dr:4.2,dym:"115 年 12 月",eff:"111/09/06",yrs:20,prem:45483,sa:1000000,age:41,sex:"男",st:"繳清",own:"範例・王大明",ins:"範例・王大明",lv:true,
+     cv:[{t:1,v:30500},{t:3,v:118000},{t:5,v:131000},{t:10,v:150000}],
+     ben:{death:[{n:"範例・王太太",r:"配偶",m:"比例",v:"50"},{n:"範例・王小寶",r:"子女",m:"比例",v:"50"}],mat:[{n:"範例・王大明",r:"本人",m:"均分",v:""}],live:[{n:"範例・王大明",r:"本人",m:"均分",v:""}]}},
+    {name:"台灣人壽豐富美利美元利率變動型終身壽險（範例）",co:"台灣人壽",cur:"美元",pr:2.5,dr:4.05,dym:"115 年 12 月",eff:"111/04/29",yrs:6,prem:3450,sa:50000,age:40,sex:"男",st:"正常",own:"範例・王大明",ins:"範例・王大明",lv:true,
+     cv:[{t:1,v:1500},{t:3,v:8800},{t:6,v:19600},{t:10,v:22300}],
+     ben:{death:[{n:"範例・王太太",r:"配偶",m:"順位",v:"1"},{n:"範例・王小寶",r:"子女",m:"順位",v:"2"}],mat:[{n:"範例・王大明",r:"本人",m:"均分",v:""}],live:[{n:"範例・王大明",r:"本人",m:"均分",v:""}]}},
+    {name:"台幣增額終身壽險（範例・未填解約金表）",co:"範例人壽",cur:"台幣",pr:2,dr:"",eff:"114/05/19",yrs:20,prem:120000,sa:3000000,age:44,sex:"男",st:"正常",own:"範例・王大明",ins:"範例・王小寶",lv:false,cv:[],
+     ben:{death:[{n:"範例・王大明",r:"父母",m:"均分",v:""},{n:"範例・王太太",r:"父母",m:"均分",v:""}],mat:[{n:"範例・王小寶",r:"本人",m:"均分",v:""}],live:[{n:"範例・王小寶",r:"本人",m:"均分",v:""}]}}]};
+  KC.unshift(c); if(typeof KCUR!=="undefined") KCUR=c.id; save(); if(typeof renderClients==="function") renderClients(); if(typeof toast==="function") toast("✓ 已加入範例客戶「範例・王大明」，可以點理賠試算、建檔修改、資產看看"); };
+document.addEventListener("click",e=>{ if(e.target.closest("#mc-demo")) window.mcDemo(); });
 })();
