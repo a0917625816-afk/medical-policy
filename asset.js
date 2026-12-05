@@ -71,7 +71,7 @@ if(!document.getElementById("as-css")){ const st=document.createElement("style")
 .as-note{font-size:12px;color:var(--muted);line-height:1.6}
 .as-sugg{border:1px solid var(--line);border-radius:10px;background:var(--surface);max-height:220px;overflow:auto}.as-sugg button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}.as-sugg button:first-child{border-top:0}.as-sugg small{color:var(--muted)}
 .as-w>*,#as-print{min-width:0}
-.cv-h{margin:14px 0 6px;font-size:16px;border-bottom:2px solid var(--line);padding-bottom:4px}.cv-pol{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:6px;background:var(--bg)}.cv-pol b{font-size:14.5px}.cv-pol small{display:block;color:var(--muted);font-size:12px}.cv-pp{white-space:nowrap;font-size:13px}.cv-ben{display:grid;gap:2px}.as-sum small+small{display:block}
+.cv-h{margin:14px 0 6px;font-size:16px;border-bottom:2px solid var(--line);padding-bottom:4px}.cv-pol{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:6px;background:var(--bg)}.cv-pol b{font-size:14.5px}.cv-pol small{display:block;color:var(--muted);font-size:12px}.cv-pp{white-space:nowrap;font-size:13px}.cv-ben{display:grid;gap:2px}.cv-cov .cv-zero b{color:#c0503c;font-size:14px}.cv-det{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-top:6px;background:var(--bg)}.cv-det summary{cursor:pointer;font-weight:800;font-size:14px}.cv-it{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);padding:5px 0;font-size:13px}.cv-it small{display:block;color:var(--muted);font-size:11.5px;font-weight:400}.cv-it b{text-align:right;white-space:nowrap}.as-sum small+small{display:block}
 @media (max-width:599px){.as-w{padding:14px}.as-sum{grid-template-columns:1fr 1fr}.as-sum div{padding:8px 10px}.as-sum b{font-size:16px}.cv-pol{flex-wrap:wrap}.as-tb{min-width:0;font-size:12px}.as-tb th,.as-tb td{padding:6px 5px}.as-tb th{font-size:11px}.as-ben{grid-template-columns:1fr 1fr;border-bottom:1px dashed var(--line);padding-bottom:6px}.as-ben .as-x{justify-self:end;grid-column:1/-1;font-size:13px}.as-ben .as-x::after{content:" 刪除"}}
 `; document.head.appendChild(st); }
 
@@ -211,15 +211,31 @@ function drawCV(){ const d=dlg(); const c=C; const rows=c.rows||[];
    <div class="as-sum"><div><small>基本資料</small><b>${E(c.age||"—")} 歲・${E(c.s||"")}性</b>${c.bd?`<small>生日 ${E(c.bd)}</small>`:""}</div><div><small>醫療／壽險保單</small><b>${med.length} 張</b></div><div><small>產險／車險</small><b>${prp.length+cars.length} 張</b></div><div><small>儲蓄險</small><b>${A.length} 張</b></div><div><small>保單年繳保費合計</small><b id="cv-tot">計算中…</b></div></div>
    <div class="as-act"><button type="button" class="btn sm" data-cv-go="calc">理賠試算</button><button type="button" class="btn ghost sm" data-cv-go="key">建檔修改</button><button type="button" class="btn ghost sm" data-cv-go="asset">💰 資產編輯</button></div>
    <div id="cv-print">
+   <h4 class="cv-h">🛡 保障總覽</h4><div id="cv-cover"><p class="as-note">計算中…</p></div>
    <h4 class="cv-h">🩺 醫療／壽險保單</h4>${med.length?med.map(([r,k])=>polRowHTML(r,k)).join(""):'<p class="as-note">沒有醫療保單。</p>'}
    <h4 class="cv-h">🏠 產險／車險</h4>${prp.length?prp.map(([r,k])=>polRowHTML(r,k)).join(""):""}${cars.map(x=>`<div class="cv-pol"><div><b>${E(x.name||"車險")}</b><small>${x.kind==="car"?"汽車":"機車"}</small></div><div class="cv-pp">${x.prem?`<b>${F(x.prem)}</b> 元`:""}</div></div>`).join("")}${!prp.length&&!cars.length?'<p class="as-note">沒有產險或車險。</p>':""}
    <h4 class="cv-h">💰 儲蓄險（含受益人）</h4>${A.length?`<div class="as-sum"><div><small>累積已繳（台幣）</small><b>NT$ ${FW(tp)}</b></div><div><small>今年解約金・預定</small><b>NT$ ${FW(tg)}</b></div><div><small>今年解約金・宣告</small><b style="color:#3d5fb8">NT$ ${FW(td)}</b></div></div>${assetHTML}`:'<p class="as-note">還沒有儲蓄險，按上面「💰 資產編輯」新增。</p>'}
    </div><datalist id="as-names2">${names().map(n=>`<option value="${E(n)}">`).join("")}</datalist>
    <p class="as-note">受益人直接在這裡填，改完自動儲存。保費依費率表試算，有填「實繳保費」的以實繳為準。</p></div>`;
-  wireCV(d); fillPrem(c,d); }
+  wireCV(d); fillPrem(c,d); fillCover(c,d); }
+
+const COVK=[["day","住院日額","每天"],["misc","實支・住院雜費","每次上限"],["surgMax","手術（最高）","每次"],["cancer","癌症一次金",""],["major","重大傷病一次金",""],["disab","失能一次金",""],["ltc","長照","每月"],["death","身故",""],["accDeath","意外身故",""],["accDisab","意外失能（最高）",""],["accReal","意外醫療實支","每次"]];
+const COVG={hosp:"住院",surg:"手術",cancer:"癌症",major:"重大傷病",disab:"失能",ltc:"長照",death:"身故",acc:"意外",opd:"門診"};
+async function fillCover(c,d){ const box=d.querySelector("#cv-cover"); if(!box) return; if(!(c.rows||[]).length||typeof bundleCalc!=="function"){ box.innerHTML='<p class="as-note">沒有保單資料。</p>'; return; }
+  try{ const who={s:c.s,age:c.age,bd:c.bd||"",job:c.job||""};
+    const item=r=>r.proj!=null?{cust:"pj",custObj:(typeof projCust==="function"&&projCust(r,c.age,c.s))||{_ben:[]}}:r.cust?{cust:r.cust.id||"c",custObj:r.cust}:{i:r.i,plan:r.plan||"",amt:r.amt||0,y:r.y||"",d:r.d||"",pa:r.pa||0};
+    const o=await bundleCalc({items:c.rows.map(item)},who); const M=o.M||{};
+    const tiles=COVK.map(([k,n,u])=>{ const v=+M[k]||0; return `<div class="${v?"":"cv-zero"}"><small>${n}${u?`（${u}）`:""}</small><b>${v?F(v)+" 元":"沒有"}</b></div>`; }).join("");
+    const its=M.items||{}; const det=Object.keys(its).filter(k=>(its[k]||[]).length).map(k=>`<details class="cv-det"><summary>${COVG[k]||k}（${its[k].length} 項）</summary>${its[k].map(x=>`<div class="cv-it"><span>${E(x.n)}<small>${E(x.pol)}</small></span><b>${x.A!=null?F(x.A)+" 元":"依條款"}${x.f?`<small>${E(x.f)}</small>`:""}</b></div>`).join("")}</details>`).join("");
+    box.innerHTML=`<div class="as-sum cv-cov">${tiles}</div>${det}<p class="as-note">依網站整理的條款與目前保額加總（同類型多張保單相加），實際以保單條款為準；「沒有」代表目前保單裡沒有這類給付，可以當缺口參考。</p>`;
+    (o.comps||[]).forEach((cp,k)=>{ const cell=d.querySelector(`[data-cvp="${k}"]`); if(cell&&cp&&cp.prem>0&&/無法|計算中/.test(cell.textContent)) cell.innerHTML=`<b>${F(cp.prem)}</b> 元`; });
+  }catch(e){ box.innerHTML='<p class="as-note">保障計算失敗，請重新整理後再試。</p>'; console.error(e); } }
 async function fillPrem(c,d){ let tot=0, miss=0; const rows=c.rows||[];
   for(let k=0;k<rows.length;k++){ const r=rows[k]; const cell=d.querySelector(`[data-cvp="${k}"]`); let v=+r.pa||0;
-    if(!v&&r.i!=null&&typeof P!=="undefined"&&P[r.i]&&typeof mineSt==="function"){ try{ const p=P[r.i], n=Math.floor(p.i/200); const X=p.hd?(await loadShard(n)||{})[p.i]:null; const R=p.hr?((await loadRate(n))||{})[p.i]:null; if(X||R){ const o=mineSt(p,X||{ben:[]},R,{s:c.s,age:c.age,plan:r.plan||"",amt:r.amt||0,y:r.y||""}); v=(o&&o.st&&o.st.prem)||0; } }catch(e){} }
+    if(!v&&r.i!=null&&typeof P!=="undefined"&&P[r.i]&&typeof mineSt==="function"){ try{ const p=P[r.i], n=Math.floor(p.i/200); const X=p.hd?(await loadShard(n)||{})[p.i]:null; const R=p.hr?((await loadRate(n))||{})[p.i]:null; if(X||R){ const o=mineSt(p,X||{ben:[]},R,{s:c.s,age:c.age,plan:r.plan||"",amt:r.amt||0,y:r.y||""}); v=(o&&o.st&&o.st.prem)||0; }
+      if(!v&&typeof loadFx==="function"){ const fj=await loadFx(n); const fx=fj&&fj[p.i]; const Q=fx&&fx.Q; if(Q&&Q.prem){ const job=String((Q.jobs&&Q.jobs[0])||0); const tab=(c.s==="女"&&Q.fem?Q.fem:Q.prem)[job]||{}; const pl=(Q.plans&&Q.plans.length)?(Q.plans.includes(r.plan)?r.plan:(Q.plans.includes("10萬")?"10萬":Q.plans[0])):""; const a=tab[pl]; if(a!=null){ const kk=Math.max(0,c.age-30); let vv=Array.isArray(a)?a[Math.min(kk,a.length-1)]:a; if(!pl&&Q.amt){ const base=fx.u===10000?Q.amt*10000:Q.amt; vv=r.amt?vv*r.amt/base:vv; } v=vv||0; } } }
+      if(!v&&R&&R.o&&typeof occPrem==="function"){ try{ v=occPrem(R.o,{amt:r.amt||0,plan:r.plan||"",age:c.age,unit:0,job:c.job||1,plans:(X&&X.plans)||[]})||0; }catch(e){} }
+      }catch(e){} }
     if(cell) cell.innerHTML=v>0?`<b>${F(v)}</b> 元`:'<span class="as-note">無法自動算</span>'; if(v>0) tot+=v; else miss++; }
   (c.cars||[]).forEach(x=>{ if(x.prem) tot+=x.prem; });
   const t=d.querySelector("#cv-tot"); if(t) t.innerHTML=tot?`NT$ ${F(tot)}${miss?`<small>另 ${miss} 張無法自動算</small>`:""}`:"—"; }
@@ -239,8 +255,8 @@ function wireCV(d){
 let BACK="list";
 
 /* 範例客戶：保單、附約、資產、受益人都有，給業務練習與展示 */
-window.mcDemo=function(){ if(typeof KC==="undefined") return; const ex=KC.find(c=>c.id==="demo-all"); if(ex&&(ex.demoV||0)<3){ KC=KC.filter(c=>c.id!=="demo-all"); } else if(ex){ if(typeof KCUR!=="undefined") KCUR=ex.id; if(typeof toast==="function") toast("範例客戶已經在列表裡了"); const el=document.querySelector('[data-mcid="demo-all"]'); el&&el.scrollIntoView({behavior:"smooth",block:"center"}); return; }
-  const c={id:"demo-all",demoV:3,name:"範例・王大明",s:"男",age:45,bd:"70/05/20",rows:[
+window.mcDemo=function(){ if(typeof KC==="undefined") return; const ex=KC.find(c=>c.id==="demo-all"); if(ex&&(ex.demoV||0)<4){ KC=KC.filter(c=>c.id!=="demo-all"); } else if(ex){ if(typeof KCUR!=="undefined") KCUR=ex.id; if(typeof toast==="function") toast("範例客戶已經在列表裡了"); const el=document.querySelector('[data-mcid="demo-all"]'); el&&el.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  const c={id:"demo-all",demoV:4,name:"範例・王大明",s:"男",age:45,bd:"70/05/20",rows:[
     {i:4880,g:"dgA",plan:"給付期間20年",amt:50000,y:"20年期"},
     {i:4741,g:"dgA",plan:"計劃六"},
     {i:4861,g:"dgA",plan:"給付期間10年",amt:20000,y:"20年期"},
@@ -248,7 +264,7 @@ window.mcDemo=function(){ if(typeof KC==="undefined") return; const ex=KC.find(c
     {i:2336,g:"dgC",amt:100000},
     {i:9277,g:"dgD",amt:1000000},
     {i:9241,g:"dgD",plan:"3萬",amt:30000},
-    {i:5564,g:"dgF",plan:"甲型",amt:1000000}],
+    {i:8137,g:"dgF",amt:1000000,pa:1200}],
    assets:[
     {name:"全球人壽88美傳富利率變動型美元終身壽險（範例）",co:"全球人壽",cur:"美元",pr:2.25,dr:4.2,dym:"115 年 12 月",eff:"111/09/06",yrs:20,paid:3,prem:45483,sa:1000000,age:41,sex:"男",st:"繳清",own:"範例・王大明",ins:"範例・王大明",lv:true,
      cv:[{t:1,v:30500},{t:3,v:118000},{t:5,v:131000},{t:10,v:150000}],
