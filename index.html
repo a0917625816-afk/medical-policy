@@ -19,6 +19,9 @@ html.mpg-on #mpGate{display:flex;visibility:visible}
   function ok(){try{return localStorage.getItem(K)===H||sessionStorage.getItem(K)===H}catch(e){return false}}
   var m=(location.hash||'').match(/^#pass=([A-Za-z0-9]{24,48})$/);
   if(m){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+  /* 多裝置同步：從百寶箱進來時順便換一把同步鑰匙（30 天），收藏與設定會跟著帳號走 */
+  var P=m?fetch('https://cashflowtw.com/api/pass/'+m[1]+'?sync=1',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}):null;
+  if(P)P.then(function(j){if(j&&j.st){try{localStorage.setItem('bsync-tok',j.st)}catch(x){}try{dispatchEvent(new Event('bsync-token'))}catch(x){}}});
   if(ok())return;
   d.classList.add('mpg-wait');
   function build(){
@@ -35,11 +38,12 @@ html.mpg-on #mpGate{display:flex;visibility:visible}
     setTimeout(function(){i.focus()},50);
   }
   function show(){d.classList.remove('mpg-wait');d.classList.add('mpg-on');if(document.body)build();else document.addEventListener('DOMContentLoaded',build)}
-  if(m){fetch('https://cashflowtw.com/api/pass/'+m[1],{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(P){P.then(function(j){
       if(j&&j.ok){try{sessionStorage.setItem(K,H)}catch(x){}d.classList.remove('mpg-wait')}else show()}).catch(show)}
   else show();
 })();
 </script>
+<script async src="https://cashflowtw.com/bao/sync.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="全台健康保險與傷害保險商品大全：收錄保發中心登錄的一萬多張保單，含已停售舊保單、所有條款版本、保單代號、白話解讀與台灣現況說明。">
 <style>[hidden]{display:none!important}body{margin:0;font-size:14px}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.sv-rt{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;background:#e6f0fb;color:#2b5c8f;font-size:.82em;font-weight:700}
