@@ -2,6 +2,44 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
+<style id="mpGateCss">html.mpg-wait body>*,html.mpg-on body>*:not(#mpGate){visibility:hidden}
+#mpGate{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:#FFF6E8;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+html.mpg-on #mpGate{display:flex;visibility:visible}
+#mpGate form{width:min(100%,360px);padding:30px 26px;border-radius:18px;background:#fff;border:1.5px solid #EAD9BB;box-shadow:0 18px 50px rgba(120,80,30,.18);text-align:center}
+#mpGate h2{margin:0 0 6px;font-size:22px;color:#4A3826}#mpGate p{margin:0 0 16px;font-size:14px;color:#8A755C}
+#mpGate input{width:100%;box-sizing:border-box;padding:12px;font-size:22px;letter-spacing:6px;text-align:center;border:2px solid #EAD9BB;border-radius:12px;color:#4A3826}
+#mpGate input:focus{outline:none;border-color:#D9824A}
+#mpGate button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:12px;background:#D9824A;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+#mpGate .er{min-height:20px;margin-top:10px;font-size:14px;color:#B4463A}</style>
+<script>
+/* 門口密碼（不是資安防護，只是不讓路人直接進來）：密碼的 SHA-256 填在 H。
+   從業務百寶箱進來會帶 #pass=通行證，向 cashflowtw.com 確認有效就直接放行。 */
+(function(){
+  var H='9af15b336e6a9619928537df30b2e6a2376569fcf9d7e773eccede65606529a0',K='mp-gate',d=document.documentElement;
+  function ok(){try{return localStorage.getItem(K)===H||sessionStorage.getItem(K)===H}catch(e){return false}}
+  var m=(location.hash||'').match(/^#pass=([A-Za-z0-9]{24,48})$/);
+  if(m){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+  if(ok())return;
+  d.classList.add('mpg-wait');
+  function build(){
+    if(document.getElementById('mpGate'))return;
+    var g=document.createElement('div');g.id='mpGate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
+    g.innerHTML='<form><h2>醫療險保單大全</h2><p>請輸入密碼</p><input type="password" inputmode="numeric" autocomplete="current-password" aria-label="密碼"><button type="submit">進入</button><div class="er" aria-live="polite"></div></form>';
+    document.body.appendChild(g);
+    var f=g.querySelector('form'),i=g.querySelector('input'),er=g.querySelector('.er');
+    f.addEventListener('submit',function(e){e.preventDefault();
+      crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value.trim())).then(function(b){
+        var h=Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('');
+        if(h===H){try{localStorage.setItem(K,H)}catch(x){}d.classList.remove('mpg-on');g.remove()}else{er.textContent='密碼不正確，請再試一次';i.select()}
+      })});
+    setTimeout(function(){i.focus()},50);
+  }
+  function show(){d.classList.remove('mpg-wait');d.classList.add('mpg-on');if(document.body)build();else document.addEventListener('DOMContentLoaded',build)}
+  if(m){fetch('https://cashflowtw.com/api/pass/'+m[1],{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(j&&j.ok){try{sessionStorage.setItem(K,H)}catch(x){}d.classList.remove('mpg-wait')}else show()}).catch(show)}
+  else show();
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="全台健康保險與傷害保險商品大全：收錄保發中心登錄的一萬多張保單，含已停售舊保單、所有條款版本、保單代號、白話解讀與台灣現況說明。">
 <style>[hidden]{display:none!important}body{margin:0;font-size:14px}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.sv-rt{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;background:#e6f0fb;color:#2b5c8f;font-size:.82em;font-weight:700}
