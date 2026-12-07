@@ -188,12 +188,55 @@ function spHTML(D,o){
     ${monB?`<h3 class="mg-h3">每月給付 ${spMan(monB)} 元，對照每月照顧花費</h3><div class="cs-cmps">${cmp}</div><p class="cs-leg"><i class="c"></i>每月花費區間　<i class="p"></i>保單每月給付 ${spMan(monB)} 元</p>`:""}
     ${lumpB?`<p class="cs-one">一次金 <b>${spMan(lumpB)}</b> 元，可先支應電動床、輪椅、氣墊床、無障礙改裝等一次性支出（合計約 ${spMan(SP_COST.filter(x=>x.u==="o").reduce((a,x)=>a+x.lo,0))}～${spMan(SP_COST.filter(x=>x.u==="o").reduce((a,x)=>a+x.hi,0))} 元）。</p>`:""}
     <p class="cs-src">資料來源：${[...new Set(SP_COST.map(x=>x.src).join("；").split("；"))].join("、")}。金額為市場行情區間，實際依地區、等級與個人狀況而異。</p>${ft("6")}</section>`;
-  return `<div class="sp-doc" id="sp-doc">${p1}${pF1}${pF2}${p3}${p4}${p6}${p5}</div>`;
+  /* 7 啟動條件、8 巴氏量表與 CDR（長照／失能類） */
+  const btxt=JSON.stringify(D.its.map(x=>[x.X.ben||[],x.X.facts||[]]));
+  const isLtc=D.its.some(x=>x.p.type===7)||/長期照(顧|護)狀態|巴氏|CDR|臨床失智/.test(btxt), isDis=D.its.some(x=>x.p.type===8)||/失能等級|失能程度/.test(btxt);
+  const waitD=(()=>{ const m=btxt.match(/(等待期間?|免責期間?)[^0-9一二三四五六七八九十]{0,12}([0-9]+|[一二三四五六七八九十百]+)\s*日/); return m?m[2]+" 日":""; })();
+  const ADL=[["🍚","進食","需要別人幫忙才能取用食物，或穿脫進食輔具"],["🛏️","移位","需要別人幫忙才能從床移到椅子或輪椅"],["🚽","如廁","上廁所時需要別人幫忙保持平衡、整理衣物或使用衛生紙"],["🛁","沐浴","需要別人幫忙才能完成盆浴或淋浴"],["🦯","平地行動","有人扶或用輔具仍無法行動，且需要別人幫忙操作輪椅"],["👕","更衣","需要別人完全協助才能穿脫衣褲鞋襪（含義肢、支架）"]];
+  const p7=D.cat!=="ltc"?"":`<section class="sp-pg sp-long"><div class="sp-tag">啟動條件</div><h2>什麼情況可以開始領？</h2>
+    <div class="tg-flow">${[["1","生病或意外","中風、失智、重大事故等"],["2","專科醫師診斷","復健科、神經科、精神科或相關專科"],["3",isLtc?"符合長照狀態":"符合失能等級",isLtc?"持續 90 天以上（終身無法治癒者免等）":"依條款失能程度表判定"],["4","送件申請",isLtc?"診斷書＋巴氏量表／CDR 等評估":"診斷書＋失能診斷書"],["5","開始給付",isLtc?"分期給付每年覆查一次":"依失能等級給付"]].map(x=>`<div class="tg-st"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('<i class="tg-ar">➜</i>')}</div>
+    ${isLtc?`<h3>「長期照顧狀態」二選一，符合其中一項即可</h3><div class="tg-two">
+      <div class="tg-card"><div class="tg-ch"><em>A</em><b>生理功能障礙</b><small>以下 6 項日常生活活動，有 <u>3 項以上</u>無法自己完成</small></div>
+        <div class="tg-adl">${ADL.map(a=>`<div><span>${a[0]}</span><b>${a[1]}</b><small>${a[2]}</small></div>`).join("")}</div>
+        <p class="tg-n">由專科醫師依「巴氏量表」等評估工具判定，且持續 90 天以上。</p></div>
+      <div class="tg-or">或</div>
+      <div class="tg-card"><div class="tg-ch"><em>B</em><b>認知功能障礙</b><small>經診斷為失智，且臨床失智評估量表 <u>CDR ≥ 2 分（中度以上）</u></small></div>
+        <ul class="tg-ul"><li>失智範圍依條款附表的疾病代碼（如阿茲海默症、血管性失智等）</li><li>CDR 看的是整體分數，不是各分項加總</li><li>由專科醫師判定，持續 90 天以上</li></ul>
+        <div class="tg-cdr"><span>0 正常</span><span>0.5 可疑</span><span>1 輕度</span><span class="on">2 中度</span><span class="on">3 重度</span></div></div></div>`:""}
+    ${isDis&&isLtc?`<div class="tg-card tg-dis" style="margin-top:10px"><b>另含失能給付：</b>經醫師診斷遺留永久性失能，依條款「失能程度表」第 1～11 級判定（等級越小越嚴重），給付等級範圍與金額以條款附表為準。</div>`:""}${isDis&&!isLtc?`<h3>失能扶助：依「失能程度表」等級給付</h3><div class="tg-card tg-dis"><p>經醫師診斷，身體遺留永久性失能，且符合條款附表的失能等級（第 1～11 級，等級越小越嚴重）。常見例子：</p>
+      <div class="tg-dl">${[["第 1 級","雙目失明；中樞神經或胸腹部臟器機能極度障害，終身需人扶助"],["第 2～3 級","中樞神經或臟器遺存顯著障害，終身只能從事輕便工作或無法工作"],["第 4～6 級","雙手或雙腳部分喪失機能、嚴重聽力或言語機能障害等"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
+      <p class="tg-n">實際給付的等級範圍（例如只給付 1～6 級、或 1～11 級）與金額，以本張條款附表為準。</p></div>`:""}
+    <h3>要注意的地方</h3><ul class="tg-ul tg-note">
+      ${waitD?`<li><b>等待期 ${esc(waitD)}</b>：投保後這段期間內發生的疾病，不在給付範圍（意外不受此限，詳見條款）。</li>`:`<li><b>等待期</b>：多數長照／失能保單對「疾病」設有等待期（常見 30 日），以條款為準。</li>`}
+      ${isLtc?`<li><b>90 天持續期</b>：要確認長照狀態持續 90 天以上，才符合給付條件。</li><li><b>每年覆查</b>：分期給付期間，每年要重新附診斷證明與評估量表；長照狀態解除就暫停給付，再符合時可恢復。</li>`:""}
+      <li><b>診斷文件</b>：須由醫院的專科醫師開立，且為最近一個月內的診斷證明與評估量表。</li>
+      <li>政府長照 2.0 的「長照等級（CMS 第 2～8 級）」是申請政府服務用，和保險的理賠條件不同，不能直接拿來申請保險金。</li></ul>
+    ${ft("7")}</section>`;
+  const BI=[["進食",[[10,"自己吃，能用餐具"],[5,"需要別人幫忙夾菜、切食物"],[0,"需要別人餵"]],1],["移位（床↔輪椅）",[[15,"可獨立完成"],[10,"需少量協助或提醒"],[5,"能坐起，但需別人幫忙移位"],[0,"完全需要協助"]],1],["個人衛生",[[5,"可自己洗臉、刷牙、梳頭"],[0,"需要協助"]],0],["如廁",[[10,"可自己上廁所、整理衣物"],[5,"需協助保持平衡或整理衣物"],[0,"完全需要協助"]],1],["洗澡",[[5,"可自己完成盆浴或淋浴"],[0,"需要協助"]],1],["平地走動",[[15,"可獨立走 50 公尺以上"],[10,"需扶持或輔具可走 50 公尺"],[5,"不能走，但可自己操作輪椅"],[0,"需要別人推輪椅"]],1],["上下樓梯",[[10,"可自己上下樓梯"],[5,"需要扶持或監督"],[0,"無法上下樓梯"]],0],["穿脫衣褲鞋襪",[[10,"可自己穿脫"],[5,"需協助，但可自己完成一半以上"],[0,"需要別人完全協助"]],1],["大便控制",[[10,"不會失禁"],[5,"偶爾失禁"],[0,"失禁或需灌腸"]],0],["小便控制",[[10,"不會失禁"],[5,"偶爾失禁"],[0,"失禁或需導尿"]],0]];
+  const p8=(D.cat!=="ltc"||!isLtc)?"":`<section class="sp-pg sp-long"><div class="sp-tag">評估量表</div><h2>巴氏量表（Barthel Index）怎麼看</h2>
+    <p class="tg-lead">醫師用來評估「日常生活能自理到什麼程度」的量表，共 10 項、滿分 100 分，分數越低代表越需要別人照顧。<span class="tg-hl">標示 ★ 的項目</span>就是長照險判定「生理功能障礙」看的 6 項。</p>
+    <table class="tg-bi"><tr><th>項目</th><th>評分標準</th></tr>${BI.map(([n,L,k])=>`<tr class="${k?"k":""}"><td>${k?"★ ":""}${n}<small>滿分 ${L[0][0]}</small></td><td>${L.map(([v,t])=>`<span class="tg-sc"><b>${v}</b>${t}</span>`).join("")}</td></tr>`).join("")}</table>
+    <div class="tg-scale">${[["0～20","完全依賴","#c0503c"],["21～60","嚴重依賴","#d9822b"],["61～90","中度依賴","#d9b13b"],["91～99","輕度依賴","#7fae5a"],["100","可以獨立","#2e8b57"]].map(x=>`<div style="--c:${x[2]}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
+    <p class="tg-n">⚠️ 保險理賠不是只看總分，而是看上面 ★ 的 6 項中，是否有 3 項以上無法自己完成。例如總分 60 分但只有 2 項無法自理，仍可能不符合。</p>
+    <h3>臨床失智評估量表（CDR）</h3><div class="tg-cdr2">${[["0","正常","記憶與生活功能正常"],["0.5","可疑／極輕度","偶爾健忘，生活大致正常"],["1","輕度","近期記憶明顯變差，複雜事務需要幫忙"],["2","中度","只記得很熟的事，時間地點常搞錯，需要別人協助日常生活"],["3","重度","嚴重記憶喪失，生活完全需要別人照顧"]].map(x=>`<div class="${+x[0]>=2?"on":""}"><b>CDR ${x[0]}</b><em>${x[1]}</em><small>${x[2]}</small></div>`).join("")}</div>
+    <p class="tg-n">長照險的「認知功能障礙」一般要求 CDR 達 2 分（中度）以上，且有失智診斷。量表由醫院專科醫師評估開立。</p>
+    ${ft("8")}</section>`;
+  return `<div class="sp-doc" id="sp-doc">${p1}${pF1}${pF2}${p3}${p4}${p7}${p8}${p6}${p5}</div>`;
 }
 
 function spCSS(){ if(document.getElementById("sp-css")) return; const s=document.createElement("style"); s.id="sp-css"; s.textContent=`
 #sp-ov{position:fixed;inset:0;z-index:9000;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
 .sp-pg *{box-sizing:border-box}
+.tg-flow{display:flex;align-items:stretch;gap:4px;margin:6px 0 14px}.tg-st{flex:1;background:var(--soft,#f6ecdc);border-radius:12px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;gap:2px}.tg-st span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent,#c98a1c);color:#fff;font-weight:800;font-size:13px;margin:0 auto}.tg-st b{font-size:14px}.tg-st small{font-size:11.5px;line-height:1.35;color:var(--muted,#8a7d6b)}.tg-ar{align-self:center;color:var(--muted,#8a7d6b);font-style:normal}
+.tg-two{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start}.tg-or{align-self:center;font-weight:800;color:var(--accent,#c98a1c)}.tg-card{border:1.5px solid var(--line,#ead9bf);border-radius:14px;padding:10px 12px;background:#fff}.tg-ch{display:flex;flex-direction:column;margin-bottom:6px}.tg-ch em{font-style:normal;font-weight:900;color:#fff;background:var(--accent,#c98a1c);border-radius:8px;width:26px;text-align:center}.tg-ch b{font-size:17px}.tg-ch small{font-size:13px}.tg-ch u{text-decoration:none;color:#c0503c;font-weight:800}
+.tg-adl{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tg-adl div{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:4px;background:var(--soft,#f6ecdc);border-radius:10px;padding:5px 6px}.tg-adl span{grid-row:1/3;font-size:22px;align-self:center}.tg-adl b{font-size:14px}.tg-adl small{font-size:11px;line-height:1.35}
+.tg-ul{margin:4px 0;padding-left:20px;font-size:14px}.tg-ul li{margin:3px 0}.tg-n{font-size:13px;color:var(--muted,#8a7d6b);margin:6px 0}.tg-lead{font-size:15px}.tg-hl{background:#fff0c2;font-weight:700;padding:0 4px}
+.tg-cdr{display:flex;gap:4px;margin-top:8px}.tg-cdr span{flex:1;text-align:center;font-size:12px;padding:5px 2px;border-radius:8px;background:#eee}.tg-cdr span.on{background:#c0503c;color:#fff;font-weight:700}
+.tg-dl div{display:grid;grid-template-columns:90px 1fr;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line,#ead9bf);font-size:14px}.tg-dl b{color:#c0503c}
+.tg-bi{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.tg-bi th{background:var(--soft,#f6ecdc);padding:5px;text-align:left}.tg-bi td{border-bottom:1px solid var(--line,#ead9bf);padding:5px;vertical-align:top}.tg-bi td:first-child{width:130px;font-weight:700}.tg-bi td small{display:block;font-weight:400;color:var(--muted,#8a7d6b);font-size:11px}.tg-bi tr.k td:first-child{color:#c0503c}.tg-bi tr.k{background:#fffaf0}.tg-sc{display:inline-block;margin:1px 8px 1px 0}.tg-sc b{display:inline-block;min-width:24px;text-align:center;background:var(--accent,#c98a1c);color:#fff;border-radius:6px;margin-right:4px;font-size:12px}
+.tg-scale{display:flex;gap:4px;margin:8px 0}.tg-scale div{flex:1;border-top:6px solid var(--c);text-align:center;padding-top:3px}.tg-scale b{display:block;font-size:14px}.tg-scale span{font-size:12px}
+.tg-cdr2{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.tg-cdr2 div{background:var(--soft,#f6ecdc);border-radius:10px;padding:6px;display:flex;flex-direction:column}.tg-cdr2 div.on{background:#fbe3dd;outline:2px solid #c0503c}.tg-cdr2 b{font-size:14px}.tg-cdr2 em{font-style:normal;font-weight:700;font-size:13px}.tg-cdr2 small{font-size:11px;line-height:1.35}
+
 #sp-ov .sp-bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
 #sp-ov .sp-bar b{flex:1;font-size:1.05rem;color:var(--ink)}
 .sp-doc{padding:16px 0 40px;font-family:var(--body),var(--body);color:var(--ink)}
