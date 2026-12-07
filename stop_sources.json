@@ -7,7 +7,7 @@
    "name": "國泰",
    "type": "current",
    "url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
-   "note": "資訊公開→保險商品頁內「契約條款」各類清單（主約/附約/意外/團險，連結檔名即險種代號）＝現售條款；2026-11-28 巡查：網站現售 245 名稱中 235 筆相符，可用。另「保險商品及文號」為 PDF"
+   "note": "資訊公開→保險商品頁內「契約條款」各類清單（主約/附約/意外/團險，連結檔名即險種代號）＝現售條款；2026-11-28 巡查：網站現售 245 名稱中 235 筆相符，可用。另「保險商品及文號」為 PDF；2026-12-07 複查：另有 life-caring 類（如第一雙盈 WDD）也要一起讀"
   },
   {
    "co": "209",
@@ -20,8 +20,8 @@
    "co": "206",
    "name": "南山",
    "type": "current",
-   "url": "https://www.nanshanlife.com.tw/nanshanlife/portal-api/File/948",
-   "note": "2026-11-28 巡查：948 為成本分析 PDF。契約條款 PDF：File/918（個人壽險暨健康險主約，僅約 35 筆）、File/917（團體險）；附約／傷害險不在其中，清單不完整，未判定"
+   "url": "https://www.nanshanlife.com.tw/nanshanlife/portal-api/File/915",
+   "note": "2026-12-07 巡查：資訊公開「契約條款」PDF 為 File/915（個人健康）、916（投資型）、917（團體）、918（個人壽險暨健康險）、919（個人傷害）、920（旅平）、921~924（其他/年金），合計約 320 筆；但缺一般壽險/儲蓄險清單。另「資訊公開說明文件」File/925、936、944、947（資料日期 2026/11/27）含各類現售商品名稱，可補比對壽險。PDF 可用頁內解析。原 948 為成本分析 PDF"
   },
   {
    "co": "206",
@@ -33,9 +33,9 @@
   {
    "co": "208",
    "name": "新光",
-   "type": "list_unk",
-   "url": "https://www.skl.com.tw/65732b6f14.html",
-   "note": "2026-11-28 巡查：入口可開；保險商品→契約條款為 PDF（sklife_resource/leap_do/dataOpenInfo/product/29_Product_contract_terms.pdf，15頁，115年11月），字型無 ToUnicode，瀏覽器內無法解析文字"
+   "type": "current",
+   "url": "https://www.skl.com.tw/sklife_resource/leap_do/dataOpenInfo/product/29_Product_contract_terms.pdf",
+   "note": "2026-12-07 巡查：資訊公開（https://www.skl.com.tw/65732b6f14.html）→保險商品→契約條款 PDF（15頁，115年12月，約 600 行）。字型 ToUnicode 藏在物件串流(ObjStm)內，頁內解壓後可正常解析（先前判斷「無 ToUnicode」有誤）。網站已停售的 388 張新光商品只有 2 張同名出現在清單中＝應為現售清單，可用"
   },
   {
    "co": "202",
