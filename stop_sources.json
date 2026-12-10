@@ -84,14 +84,14 @@
    "name": "遠雄",
    "type": "current",
    "url": "https://www.fglife.com.tw/initGoodsTermsO.html",
-   "note": "保單條款專區－現售（2026-11-25 巡查可用，同上操作）"
+   "note": "2026-12-10 巡查：類別下拉 #sel（1~7、GROUP）用 jQuery 觸發 change；每類有「主約」「附約」表格＋「附加批註」清單（ul li>p，非表格，先前漏讀），共約 266 筆；團險名稱尾端附險種代號如「(GTL-01)」需去除再比對。網站現售 213 名稱全部相符"
   },
   {
    "co": "216",
    "name": "遠雄",
    "type": "stopped",
    "url": "https://www.fglife.com.tw/initGoodsTermsC.html",
-   "note": "保單條款專區－停售（2026-11-25 巡查可用；類別下拉 #sel 1~7/GROUP＋主約/附約切換）"
+   "note": "2026-12-10 巡查可用：同樣用 #sel 切換，共約 803 筆，名稱不含「遠雄人壽」字首、尾端附代號（如「(BAA)」或「(ISGH)3」）"
   },
   {
    "co": "203",
@@ -126,7 +126,7 @@
    "name": "安聯",
    "type": "current",
    "url": "https://es.allianz.com.tw/customer/companyInfo/publicInfo/open-0414.aspx",
-   "note": "公司現行銷售商品（契約條款清單，2026-11-25 巡查可用、完整）"
+   "note": "公司現行銷售商品（契約條款清單，2026-12-10 複查可用，234 筆）"
   },
   {
    "co": "221",
@@ -147,7 +147,7 @@
    "name": "臺銀",
    "type": "stopped",
    "url": "https://www.twfhclife.com.tw/%E5%95%86%E5%93%81%E5%B0%88%E5%8D%80/%E5%81%9C%E5%94%AE%E5%95%86%E5%93%81/",
-   "note": "停售商品公告（文字公告，有停售日；2026-11-25 巡查可用）"
+   "note": "停售商品公告（文字公告，有停售日；2026-12-10 巡查可用，最新一則 115/12/01 新松柏長青 JF）"
   },
   {
    "co": "256",
@@ -182,7 +182,7 @@
    "name": "中華郵政",
    "type": "current",
    "url": "https://www.post.gov.tw/post/internet/Insurance/index.jsp?ID=4010104",
-   "note": "現售"
+   "note": "現售商品櫥窗（共 17 種，分 2 頁，第 2 頁含附約；2026-12-10 巡查可用）"
   },
   {
    "co": "220",
