@@ -19,6 +19,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: 品質把關（費率檢查）
+        run: python3 tools/qa_rates.py --gate
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
