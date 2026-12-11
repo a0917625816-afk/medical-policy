@@ -32,9 +32,9 @@ window.startPeople=async function(opts){
     d.innerHTML=`<div class="say"></div><div class="sh"></div><img alt=""><div class="nm"></div>`;
     d.querySelector(".nm").textContent=p.nm; d.querySelector("img").alt=p.nm;
     d.onclick=()=>opts.open&&opts.open(p.k); st.appendChild(d);
-    const pre=["a","b","k"].map(s=>{ const im=new Image(); im.src=`c_${p.c}_${s}.png`; return im; });
-    const o={p,d,img:d.querySelector("img"),say:d.querySelector(".say"),at:p.home,x:N[p.home][0],y:N[p.home][1],frame:p.homeFr||"a",flip:!!p.flipHome,lane:[-1.1,1.1,-.5,.5,-1.6,1.6,0,-.8,.8,1.3][i%10]};
-    draw(o); return o; });
+    const pre=["a","b","k"].concat(p.seat?["s1","s2"]:[]).map(s=>{ const im=new Image(); im.src=`c_${p.c}_${s}.png`; return im; });
+    const o={p,d,img:d.querySelector("img"),say:d.querySelector(".say"),at:p.home,x:N[p.home][0],y:(p.seat&&L.sit&&L.sit[p.home])||N[p.home][1],frame:(p.seat&&L.sit&&L.sit[p.home])?"s1":(p.homeFr||"a"),flip:!!p.flipHome,lane:[-1.1,1.1,-.5,.5,-1.6,1.6,0,-.8,.8,1.3][i%10]};
+    if(o.frame==="s1") d.classList.add("sit"); draw(o); return o; });
 
   function draw(o){ o.d.style.left=o.x+"%"; o.d.style.top=o.y+"%"; o.d.style.zIndex=1001+Math.round(o.y*10);
     const src=`c_${o.p.c}_${o.frame}.png`; if(!o.img.src.endsWith(src)) o.img.src=src; o.d.classList.toggle("flip",o.flip); }
@@ -64,9 +64,16 @@ window.startPeople=async function(opts){
     await sleep(rnd(1000,22000));
     while(true){
       // 在座位上工作
-      o.frame=o.p.homeFr||"a"; o.flip=!!o.p.flipHome; draw(o); o.d.classList.add("work");
+      const sitY=o.p.seat&&L.sit&&L.sit[o.p.home];
+      o.frame=sitY?"s1":(o.p.homeFr||"a"); o.flip=!!o.p.flipHome; if(sitY) o.y=sitY; draw(o); o.d.classList.add("work"); o.d.classList.toggle("sit",!!sitY);
       if(Math.random()<.5) talk(o,opts.say&&opts.say(o.p.k),3500);
-      await sleep(rnd(o.p.workMin||9000,o.p.workMax||20000));
+      const wEnd=performance.now()+rnd(o.p.workMin||9000,o.p.workMax||20000);
+      if(sitY){ // 坐著打字：一陣子打字、一陣子停下來看螢幕
+        while(performance.now()<wEnd){ const burst=performance.now()+rnd(1500,4000);
+          while(performance.now()<burst&&performance.now()<wEnd){ o.frame=o.frame==="s1"?"s2":"s1"; draw(o); await sleep(rnd(170,260)); }
+          o.frame="s2"; draw(o); await sleep(rnd(800,2600)); }
+        o.frame="a"; o.y=N[o.p.home][1]; draw(o); o.d.classList.remove("sit"); await sleep(400); // 站起來
+      } else await sleep(wEnd-performance.now());
       o.d.classList.remove("work");
       // 出去辦事
       // 同時出去辦事的人不超過 4 位，其他人繼續坐著工作
