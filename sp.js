@@ -45,6 +45,16 @@ const SP_COST=[
   {k:"cost-bed",n:"電動照顧床",u:"o",lo:22000,hi:55000,note:"雙／三馬達；長照補助約 1.3～1.8 萬",src:"順康醫療器材"},
   {k:"cost-wc",n:"輪椅、減壓氣墊床",u:"o",lo:10000,hi:40000,note:"規格差異大；長照補助各約 0.9～1.3 萬",src:"愛長照；新光人壽長照護網"},
   {k:"cost-hf",n:"居家無障礙改裝",u:"o",lo:20000,hi:80000,note:"扶手、斜坡、浴室止滑；輔具＋無障礙補助每 3 年最高 4 萬",src:"愛長照"}];
+/* 重大傷病／重大疾病實際花費（附來源）；m=每月、o=一次，hi=null 表示「以上」 */
+const SP_COST_MAJ=[
+  {n:"塗藥心臟支架",u:"o",lo:57000,hi:67000,note:"每支的自付差額；心導管常需放 1～3 支",src:"台中慈濟醫院自付差額公告 2025/06"},
+  {n:"人工心臟瓣膜",u:"o",lo:139000,hi:430000,note:"自付差額或自費，依瓣膜種類與醫院而異",src:"台中慈濟醫院自付差額公告 2025/06；中央社 2025/03"},
+  {n:"癌症自費新藥",u:"o",lo:1000000,hi:null,note:"約 2 成乳癌病人自費超過 100 萬元",src:"中央社 2025/03"},
+  {n:"中風後每月新增支出",u:"m",lo:30000,hi:50000,note:"近 5 成家庭每月多 3 萬以上，近 2 成多 5 萬以上（看護、復健、交通）",src:"元氣網 急性腦中風照護經驗調查 2026/08"},
+  {n:"中風後每月收入減少",u:"m",lo:30000,hi:50000,note:"超過 5 成家庭每月少 3 萬以上，約 1/4 少 5 萬以上",src:"元氣網 急性腦中風照護經驗調查 2026/08"},
+  {n:"本國看護 24 小時",u:"m",lo:90000,hi:135000,note:"住院或出院後照顧，每天約 3,000～4,500 元",src:"萬通人力 2026/11；優照護 2026/01"}];
+const SP_NHI30=["需積極或長期治療之癌症","遺傳性凝血因子缺乏","嚴重溶血性及再生不良性貧血","慢性腎衰竭（尿毒症）需定期透析","需終身治療之全身性自體免疫症候群","慢性精神病","先天性新陳代謝異常疾病","先天性畸形及染色體異常","燒燙傷","接受器官移植","小兒麻痺、腦性麻痺之併發症","重大創傷","呼吸衰竭需長期使用呼吸器","嚴重營養不良","減壓病或空氣栓塞症","重症肌無力症","先天性免疫不全症","脊髓損傷或病變之併發症","職業病","急性腦血管疾病","多發性硬化症","先天性肌肉萎縮症","外皮之先天畸形","漢生病","肝硬化症","早產兒之併發症","砷中毒（烏腳病）","運動神經元疾病","庫賈氏病","罕見疾病"];
+const SP_MAJ7={"急性心肌梗塞":["❤️","發病 90 天後，心臟超音波顯示左心室功能下降（射出分率 ≤50%），並符合典型胸痛、心電圖、心肌酵素等條件"],"冠狀動脈繞道手術":["🫀","因心肌缺氧造成心絞痛或心衰竭，實際接受開胸繞道手術（心導管、放支架不算）"],"末期腎病變":["🩸","腎功能慢性、不可逆的衰竭，已開始長期定期洗腎"],"腦中風後障礙":["🧠","中風 6 個月後，經專科醫師判定仍有永久障礙，例如一肢肌力 ≤2 分或生活無法自理"],"癌症":["🎗️","病理確診的惡性腫瘤；原位癌、第一期等早期癌症通常屬「輕度」，重度給付不含"],"癱瘓":["♿","兩肢以上的關節機能永久喪失，持續 6 個月無法復原"],"重大器官移植":["🏥","心、肺、肝、胰、腎異體移植，或造血幹細胞移植"]};
 const SP_FAC=[["年繳",1,1],["半年繳",0.52,2],["季繳",0.262,4],["月繳",0.088,12]];
 const spCN=t=>{ t=String(t); if(/^\d+$/.test(t)) return +t; const d={零:0,一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9}; let n=0,cur=0; for(const ch of t){ if(ch in d) cur=d[ch]; else if(ch==="十"){ n+=(cur||1)*10; cur=0; } else if(ch==="百"){ n+=(cur||1)*100; cur=0; } } return n+cur; };
 const spMonths=b=>{ const T=[b.d,b.fd,b.n,(b.r||[]).join(" ")].join(" "); const m=T.match(/([0-9]+|[一二三四五六七八九十百兩]+)\s*個月/); if(m){ const v=spCN(m[1]); if(v>=6&&v<=600) return v; } const q=T.match(/([0-9]+|[一二三四五六七八九十百兩]+)\s*期/); if(q&&/分期|每月/.test(T)){ const v=spCN(q[1]); if(v>=6&&v<=600) return v; } return 0; };
@@ -70,7 +80,9 @@ async function spData(c,g){
   const facts=(main.X.facts||[]).filter(f=>/等待期|免責|保障期間|保證續保|續保/.test(f[0]||"")).slice(0,4);
   let estN=false; let months2=months, years2=years;
   if(mon&&!months2){ months2=120; estN=true; } if(!mon&&yr&&!years2){ years2=10; estN=true; }
-  return {c,its,main,cat,lump,mon,day,yr,prem,tot,facts,months:months2,years:years2,estN};
+  if(!window.__spT){ try{ window.__spT=await fetch("sp_terms.json?v="+(window.BUILD||"")).then(r=>r.json()); }catch(e){ window.__spT={}; } }
+  const terms=Object.assign({},...its.slice().reverse().map(x=>window.__spT[x.p.i]||{}));
+  return {c,its,main,cat,lump,mon,day,yr,prem,tot,facts,months:months2,years:years2,estN,terms};
 }
 function limFmtS(v){ return v>=10000?(+(v/10000).toFixed(2))+" 萬元":fmtN(v)+" 元"; }
 const spUnit=f=>f==="每日"?"元／日":f==="每月"?"元／月":f==="每年"?"元／年":f==="每次"?"元／次":"元";
@@ -170,7 +182,7 @@ function spHTML(D,o){
     <div class="sp-steps">${steps.slice(0,5).map(s=>`<div><span class="sp-no">${s[0]}</span><small>${s[1]}</small><p>${s[2]}</p></div>`).join("")}</div>
     <h3>可以領多少</h3><div class="sp-grid">${top.map(y=>`<div class="sp-gc"><small>${esc(y.b.cn||y.b.n)}</small><b>${fmtN(y.A)}</b><i>${spUnit(y.f)}</i></div>`).join("")||`<p class="sp-note">這張保單的給付依條款計算，請見給付明細。</p>`}</div>
     ${D.facts.length?`<div class="sp-facts">${D.facts.map(f=>`<span><b>${esc(f[0])}</b>${esc(String(f[1]).slice(0,30))}</span>`).join("")}</div>`:""}
-    <h3>申請理賠要準備</h3><div class="sp-docs">${(D.cat==="ltc"?[["📝","理賠申請書","保險公司官網或業務員提供"],["🩺","診斷證明書","載明符合長照狀態（生理功能 ADLs 或認知功能 CDR 評估）"],["📋","專科醫師評估資料","例如巴氏量表、CDR 評估報告"],["🪪","身分證明文件","被保險人與受益人"],["🏦","存摺封面影本","理賠金匯入帳戶"],["🔁","定期複查","分期給付期間，保險公司會定期確認仍在長照狀態"]]:[["📝","理賠申請書","保險公司官網或業務員提供"],["🩺","診斷證明書","載明病名、治療或住院期間"],["🧾","醫療費用收據","實支實付項目需要"],["🪪","身分證明文件","被保險人與受益人"],["🏦","存摺封面影本","理賠金匯入帳戶"],["⏰","申請時效","知道理賠事由起 2 年內申請"]]).map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div>
+    <h3>申請理賠要準備</h3><div class="sp-docs">${(D.cat==="major"?[["📝","理賠申請書","保險公司官網或業務員提供"],["🩺","診斷證明書","載明病名與確診日期"],(D.terms||{}).nhi?["🪪","重大傷病證明正本","由醫院向健保署申請核定"]:["🔬","病理或檢查報告","例如病理切片、心臟超音波、洗腎紀錄"],["🪪","身分證明文件","被保險人與受益人"],["🏦","存摺封面影本","理賠金匯入帳戶"],["⏰","申請時效","知道理賠事由起 2 年內申請"]]:D.cat==="ltc"?[["📝","理賠申請書","保險公司官網或業務員提供"],["🩺","診斷證明書","載明符合長照狀態（生理功能 ADLs 或認知功能 CDR 評估）"],["📋","專科醫師評估資料","例如巴氏量表、CDR 評估報告"],["🪪","身分證明文件","被保險人與受益人"],["🏦","存摺封面影本","理賠金匯入帳戶"],["🔁","定期複查","分期給付期間，保險公司會定期確認仍在長照狀態"]]:[["📝","理賠申請書","保險公司官網或業務員提供"],["🩺","診斷證明書","載明病名、治療或住院期間"],["🧾","醫療費用收據","實支實付項目需要"],["🪪","身分證明文件","被保險人與受益人"],["🏦","存摺封面影本","理賠金匯入帳戶"],["⏰","申請時效","知道理賠事由起 2 年內申請"]]).map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div>
     <p class="sp-note">※ 實際應備文件以保險公司理賠規定為準。</p>${ft("4")}</section>`;
   /* 5 痛點 */
   const pn=SP_PAIN[D.cat];
@@ -191,24 +203,25 @@ function spHTML(D,o){
   /* 7 啟動條件、8 巴氏量表與 CDR（長照／失能類） */
   const btxt=JSON.stringify(D.its.map(x=>[x.X.ben||[],x.X.facts||[]]));
   const isLtc=D.its.some(x=>x.p.type===7)||/長期照(顧|護)狀態|巴氏|CDR|臨床失智/.test(btxt), isDis=D.its.some(x=>x.p.type===8)||/失能等級|失能程度/.test(btxt);
-  const waitD=(()=>{ const m=btxt.match(/(等待期間?|免責期間?)[^0-9一二三四五六七八九十]{0,12}([0-9]+|[一二三四五六七八九十百]+)\s*日/); return m?m[2]+" 日":""; })();
+  const T=D.terms||{}, adlN=T.adl||3, adlOwn=!!T.adl, cdrN=T.cdr||2, contTxt=T.cont?T.cont+" 天":T.contM?T.contM+" 個月":"", cdrTxt=cdrN>=3?"CDR ≥ 3 分（重度）":"CDR ≥ 2 分（中度以上）";
+  const waitD=T.wait?T.wait+" 日":(()=>{ const m=btxt.match(/(等待期間?|免責期間?)[^0-9一二三四五六七八九十]{0,12}([0-9]+|[一二三四五六七八九十百]+)\s*日/); return m?m[2]+" 日":""; })();
   const ADL=[["🍚","進食","需要別人幫忙才能取用食物，或穿脫進食輔具"],["🛏️","移位","需要別人幫忙才能從床移到椅子或輪椅"],["🚽","如廁","上廁所時需要別人幫忙保持平衡、整理衣物或使用衛生紙"],["🛁","沐浴","需要別人幫忙才能完成盆浴或淋浴"],["🦯","平地行動","有人扶或用輔具仍無法行動，且需要別人幫忙操作輪椅"],["👕","更衣","需要別人完全協助才能穿脫衣褲鞋襪（含義肢、支架）"]];
   const p7=D.cat!=="ltc"?"":`<section class="sp-pg sp-long"><div class="sp-tag">啟動條件</div><h2>什麼情況可以開始領？</h2>
-    <div class="tg-flow">${[["1","生病或意外","中風、失智、重大事故等"],["2","專科醫師診斷","復健科、神經科、精神科或相關專科"],["3",isLtc?"符合長照狀態":"符合失能等級",isLtc?"持續 90 天以上（終身無法治癒者免等）":"依條款失能程度表判定"],["4","送件申請",isLtc?"診斷書＋巴氏量表／CDR 等評估":"診斷書＋失能診斷書"],["5","開始給付",isLtc?"分期給付每年覆查一次":"依失能等級給付"]].map(x=>`<div class="tg-st"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('<i class="tg-ar">➜</i>')}</div>
+    <div class="tg-flow">${[["1","生病或意外","中風、失智、重大事故等"],["2","專科醫師診斷","復健科、神經科、精神科或相關專科"],["3",isLtc?"符合長照狀態":"符合失能等級",isLtc?(contTxt?`持續 ${contTxt}以上`:"持續期間依條款規定"):"依條款失能程度表判定"],["4","送件申請",isLtc?"診斷書＋巴氏量表／CDR 等評估":"診斷書＋失能診斷書"],["5","開始給付",isLtc?"分期給付每年覆查一次":"依失能等級給付"]].map(x=>`<div class="tg-st"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('<i class="tg-ar">➜</i>')}</div>
     ${isLtc?`<h3>「長期照顧狀態」二選一，符合其中一項即可</h3><div class="tg-two">
-      <div class="tg-card"><div class="tg-ch"><em>A</em><b>生理功能障礙</b><small>以下 6 項日常生活活動，有 <u>3 項以上</u>無法自己完成</small></div>
+      <div class="tg-card"><div class="tg-ch"><em>A</em><b>生理功能障礙</b><small>以下 6 項日常生活活動，有 <u>${adlN} 項以上</u>無法自己完成${adlOwn?"":"（以本張條款為準）"}</small></div>
         <div class="tg-adl">${ADL.map(a=>`<div><span>${a[0]}</span><b>${a[1]}</b><small>${a[2]}</small></div>`).join("")}</div>
-        <p class="tg-n">由專科醫師依「巴氏量表」等評估工具判定，且持續 90 天以上。</p></div>
+        <p class="tg-n">由專科醫師依「巴氏量表」等評估工具判定${contTxt?`，且持續 ${contTxt}以上`:"，持續期間依條款規定"}。</p></div>
       <div class="tg-or">或</div>
-      <div class="tg-card"><div class="tg-ch"><em>B</em><b>認知功能障礙</b><small>經診斷為失智，且臨床失智評估量表 <u>CDR ≥ 2 分（中度以上）</u></small></div>
-        <ul class="tg-ul"><li>失智範圍依條款附表的疾病代碼（如阿茲海默症、血管性失智等）</li><li>CDR 看的是整體分數，不是各分項加總</li><li>由專科醫師判定，持續 90 天以上</li></ul>
-        <div class="tg-cdr"><span>0 正常</span><span>0.5 可疑</span><span>1 輕度</span><span class="on">2 中度</span><span class="on">3 重度</span></div></div></div>`:""}
+      <div class="tg-card"><div class="tg-ch"><em>B</em><b>認知功能障礙</b><small>經診斷為失智，且臨床失智評估量表 <u>${cdrTxt}</u></small></div>
+        <ul class="tg-ul"><li>失智範圍依條款附表的疾病代碼（如阿茲海默症、血管性失智等）</li><li>CDR 看的是整體分數，不是各分項加總</li><li>由專科醫師判定${contTxt?`，持續 ${contTxt}以上`:""}</li></ul>
+        <div class="tg-cdr"><span>0 正常</span><span>0.5 可疑</span><span>1 輕度</span><span class="${cdrN<=2?"on":""}">2 中度</span><span class="on">3 重度</span></div></div></div>`:""}
     ${isDis&&isLtc?`<div class="tg-card tg-dis" style="margin-top:10px"><b>另含失能給付：</b>經醫師診斷遺留永久性失能，依條款「失能程度表」第 1～11 級判定（等級越小越嚴重），給付等級範圍與金額以條款附表為準。</div>`:""}${isDis&&!isLtc?`<h3>失能扶助：依「失能程度表」等級給付</h3><div class="tg-card tg-dis"><p>經醫師診斷，身體遺留永久性失能，且符合條款附表的失能等級（第 1～11 級，等級越小越嚴重）。常見例子：</p>
       <div class="tg-dl">${[["第 1 級","雙目失明；中樞神經或胸腹部臟器機能極度障害，終身需人扶助"],["第 2～3 級","中樞神經或臟器遺存顯著障害，終身只能從事輕便工作或無法工作"],["第 4～6 級","雙手或雙腳部分喪失機能、嚴重聽力或言語機能障害等"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
       <p class="tg-n">實際給付的等級範圍（例如只給付 1～6 級、或 1～11 級）與金額，以本張條款附表為準。</p></div>`:""}
     <h3>要注意的地方</h3><ul class="tg-ul tg-note">
       ${waitD?`<li><b>等待期 ${esc(waitD)}</b>：投保後這段期間內發生的疾病，不在給付範圍（意外不受此限，詳見條款）。</li>`:`<li><b>等待期</b>：多數長照／失能保單對「疾病」設有等待期（常見 30 日），以條款為準。</li>`}
-      ${isLtc?`<li><b>90 天持續期</b>：要確認長照狀態持續 90 天以上，才符合給付條件。</li><li><b>每年覆查</b>：分期給付期間，每年要重新附診斷證明與評估量表；長照狀態解除就暫停給付，再符合時可恢復。</li>`:""}
+      ${isLtc?`<li><b>持續期</b>：${contTxt?`要確認長照狀態持續 ${contTxt}以上，才符合給付條件。`:"本張條款要求長照狀態持續一段期間才給付，天數以條款為準。"}</li><li><b>每年覆查</b>：分期給付期間，每年要重新附診斷證明與評估量表；長照狀態解除就暫停給付，再符合時可恢復。</li>`:""}
       <li><b>診斷文件</b>：須由醫院的專科醫師開立，且為最近一個月內的診斷證明與評估量表。</li>
       <li>政府長照 2.0 的「長照等級（CMS 第 2～8 級）」是申請政府服務用，和保險的理賠條件不同，不能直接拿來申請保險金。</li></ul>
     ${ft("7")}</section>`;
@@ -217,11 +230,36 @@ function spHTML(D,o){
     <p class="tg-lead">醫師用來評估「日常生活能自理到什麼程度」的量表，共 10 項、滿分 100 分，分數越低代表越需要別人照顧。<span class="tg-hl">標示 ★ 的項目</span>就是長照險判定「生理功能障礙」看的 6 項。</p>
     <table class="tg-bi"><tr><th>項目</th><th>評分標準</th></tr>${BI.map(([n,L,k])=>`<tr class="${k?"k":""}"><td>${k?"★ ":""}${n}<small>滿分 ${L[0][0]}</small></td><td>${L.map(([v,t])=>`<span class="tg-sc"><b>${v}</b>${t}</span>`).join("")}</td></tr>`).join("")}</table>
     <div class="tg-scale">${[["0～20","完全依賴","#c0503c"],["21～60","嚴重依賴","#d9822b"],["61～90","中度依賴","#d9b13b"],["91～99","輕度依賴","#7fae5a"],["100","可以獨立","#2e8b57"]].map(x=>`<div style="--c:${x[2]}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
-    <p class="tg-n">⚠️ 保險理賠不是只看總分，而是看上面 ★ 的 6 項中，是否有 3 項以上無法自己完成。例如總分 60 分但只有 2 項無法自理，仍可能不符合。</p>
-    <h3>臨床失智評估量表（CDR）</h3><div class="tg-cdr2">${[["0","正常","記憶與生活功能正常"],["0.5","可疑／極輕度","偶爾健忘，生活大致正常"],["1","輕度","近期記憶明顯變差，複雜事務需要幫忙"],["2","中度","只記得很熟的事，時間地點常搞錯，需要別人協助日常生活"],["3","重度","嚴重記憶喪失，生活完全需要別人照顧"]].map(x=>`<div class="${+x[0]>=2?"on":""}"><b>CDR ${x[0]}</b><em>${x[1]}</em><small>${x[2]}</small></div>`).join("")}</div>
-    <p class="tg-n">長照險的「認知功能障礙」一般要求 CDR 達 2 分（中度）以上，且有失智診斷。量表由醫院專科醫師評估開立。</p>
+    <p class="tg-n">⚠️ 保險理賠不是只看總分，而是看上面 ★ 的 6 項中，是否有 ${adlN} 項以上無法自己完成。例如總分 60 分但只有 ${adlN-1} 項無法自理，仍可能不符合。</p>
+    <h3>臨床失智評估量表（CDR）</h3><div class="tg-cdr2">${[["0","正常","記憶與生活功能正常"],["0.5","可疑／極輕度","偶爾健忘，生活大致正常"],["1","輕度","近期記憶明顯變差，複雜事務需要幫忙"],["2","中度","只記得很熟的事，時間地點常搞錯，需要別人協助日常生活"],["3","重度","嚴重記憶喪失，生活完全需要別人照顧"]].map(x=>`<div class="${+x[0]>=cdrN?"on":""}"><b>CDR ${x[0]}</b><em>${x[1]}</em><small>${x[2]}</small></div>`).join("")}</div>
+    <p class="tg-n">這張保單的「認知功能障礙」要求 ${cdrTxt}，且有失智診斷。量表由醫院專科醫師評估開立。</p>
     ${ft("8")}</section>`;
-  return `<div class="sp-doc" id="sp-doc">${p1}${pF1}${pF2}${p3}${p4}${p7}${p8}${p6}${p5}</div>`;
+  /* 重大傷病／重大疾病：啟動條件、30 類範圍、花費對照 */
+  const isMaj=D.cat==="major", nhi=!!T.nhi, majL=T.maj||[], exL=T.ex||[];
+  const majKind=nhi?"重大傷病":majL.length?"重大疾病":T.sp?"特定傷病":"重大傷病／重大疾病";
+  const p7m=!isMaj?"":`<section class="sp-pg sp-long"><div class="sp-tag">啟動條件</div><h2>什麼情況可以領？</h2>
+    <div class="tg-flow">${(nhi?[["1","生病或意外","癌症、中風、洗腎、重大創傷等"],["2","醫師診斷","健保特約醫院確診"],["3","申請健保證明","醫院向健保署申請「重大傷病證明」"],["4","送件申請","診斷書＋重大傷病證明"],["5","一次給付",lumpB?`領 ${spMan(lumpB)} 元`:"依條款給付"]]:[["1","生病","心臟病、中風、癌症、腎臟病等"],["2","專科醫師診斷","病理、檢查報告確認"],["3","符合條款定義",majL.length?"條款列的疾病與程度":"依條款所列項目"],["4","送件申請","診斷書＋檢查報告"],["5","一次給付",lumpB?`領 ${spMan(lumpB)} 元`:"依條款給付"]]).map(x=>`<div class="tg-st"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('<i class="tg-ar">➜</i>')}</div>
+    ${nhi?`<h3>這張保單看的是「健保重大傷病證明」</h3><div class="tg-card"><p style="margin:0">只要經醫師診斷、並由<b>健保署核定</b>屬於「全民健康保險重大傷病範圍」（目前共 30 類，見下一頁），就符合給付條件，不用另外符合保險公司自訂的疾病定義。</p>
+      ${exL.length?`<p class="tg-n" style="margin-top:6px">⚠️ 本張條款<b>不保</b>的項目：${exL.map(esc).join("、")}</p>`:`<p class="tg-n" style="margin-top:6px">⚠️ 很多重大傷病險會排除先天性疾病、職業病、早產兒併發症等項目，排除範圍以本張條款為準。</p>`}</div>`
+    :majL.length?`<h3>條款列出的${majL.length}項重大疾病（符合其中一項即可）</h3><div class="tg-maj">${majL.map(k=>{ const v=SP_MAJ7[k]||["•",""]; return `<div><span>${v[0]}</span><b>${esc(k)}</b><small>${esc(v[1])}</small></div>`; }).join("")}</div><p class="tg-n">以上為常見的判定標準摘要（重度）；本張條款若分「輕度／重度」給付比例不同，實際定義以條款為準。</p>`
+    :`<div class="tg-card"><p style="margin:0">這張保單依條款所列的${T.sp?` ${T.sp} 項`:""}特定傷病給付，每一項都有條款自己的定義與程度要求，以條款附表為準。</p></div>`}
+    <h3>要注意的地方</h3><ul class="tg-ul tg-note">
+      ${waitD?`<li><b>等待期 ${esc(waitD)}</b>：投保後這段期間內確診的疾病不給付（意外不受此限）。</li>`:`<li><b>等待期</b>：疾病通常設有等待期（常見 30 或 90 日），以條款為準；意外不受此限。</li>`}
+      ${nhi?`<li><b>投保前已經有</b>重大傷病證明，或投保時正在申請的，保險公司不給付。</li><li><b>慢性精神病</b>須由精神科專科醫師開立診斷書。</li><li>健保證明的「有效期限」是健保免部分負擔用的，一次金領過就不受影響。</li>`:`<li><b>程度要求</b>：例如中風要 6 個月後仍有障礙、心肌梗塞要發病 90 天後檢查，不是一確診就能領。</li><li><b>早期癌症</b>（原位癌、部分第一期）多半屬輕度，重度給付不含。</li>`}
+      <li>多數重大傷病／重大疾病保單是<b>一次給付</b>，領完後契約通常就終止（以條款為準）。</li></ul>
+    ${ft("7")}</section>`;
+  const p8m=(!isMaj||!nhi)?"":`<section class="sp-pg sp-long"><div class="sp-tag">保障範圍</div><h2>健保重大傷病範圍 30 類</h2>
+    <p class="tg-lead">由健保署核定、發給「重大傷病證明」的 30 類疾病。${exL.length?`<span class="tg-hl">灰色劃線</span>是本張條款不保的項目。`:"排除項目以本張條款為準。"}</p>
+    <div class="tg-30">${SP_NHI30.map((n,k)=>{ const x=exL.some(e=>n.includes(e.replace(/之|症$/g,"").slice(0,5))); return `<div class="${x?"x":""}"><span>${k+1}</span>${esc(n)}</div>`; }).join("")}</div>
+    <p class="cs-src">資料來源：衛生福利部「全民健康保險重大傷病範圍」（2025 年 1 月起適用）。各類有詳細的疾病代碼與條件，以健保署核定為準。</p>
+    ${ft("8")}</section>`;
+  const mLo=SP_COST_MAJ.filter(x=>x.u==="m"&&!/看護/.test(x.n)).reduce((a,x)=>a+x.lo,0), mHi=SP_COST_MAJ.filter(x=>x.u==="m"&&!/看護/.test(x.n)).reduce((a,x)=>a+x.hi,0);
+  const p6m=!isMaj?"":`<section class="sp-pg mg mg-cost"><div class="mg-frame"></div><h2 class="mg-h2">重病一場要花多少？這張保單夠不夠</h2><div class="mg-rule"><span>❦</span></div>
+    <div class="cs-grid">${SP_COST_MAJ.map(x=>`<div class="cs-it"><b>${esc(x.n)}</b><div class="cs-p">${x.u==="m"?"每月":"一次"} <em>${spMan(x.lo)}${x.hi?"～"+spMan(x.hi):" 以上"}</em></div><small>${esc(x.note)}</small></div>`).join("")}
+      <div class="cs-it cs-me"><b>這張保單</b>${lumpB?`<div class="cs-p">一次 <em>${spMan(lumpB)}</em></div>`:`<div class="cs-p">依條款給付</div>`}<small>${esc(majKind)}確診後給付</small></div></div>
+    ${lumpB?`<p class="cs-one">中風這類重病，很多家庭每月<b>多花 3～5 萬、又少賺 3～5 萬</b>，合計每月缺口約 ${spMan(mLo)}～${spMan(mHi)} 元。這張保單一次給付 <b>${spMan(lumpB)}</b> 元，大約可以撐 <b>${Math.max(1,Math.floor(lumpB/mHi))}～${Math.max(1,Math.floor(lumpB/mLo))} 個月</b>；也可以先拿來付支架、瓣膜或自費新藥。</p>`:""}
+    <p class="cs-src">資料來源：${[...new Set(SP_COST_MAJ.map(x=>x.src).join("；").split("；"))].join("、")}。金額為市場行情或調查區間，實際依醫院、病情與個人狀況而異。</p>${ft("6")}</section>`;
+  return `<div class="sp-doc" id="sp-doc">${p1}${pF1}${pF2}${p3}${p4}${p7}${p8}${p7m}${p8m}${p6}${p6m}${p5}</div>`;
 }
 
 function spCSS(){ if(document.getElementById("sp-css")) return; const s=document.createElement("style"); s.id="sp-css"; s.textContent=`
@@ -231,6 +269,8 @@ function spCSS(){ if(document.getElementById("sp-css")) return; const s=document
 .tg-two{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start}.tg-or{align-self:center;font-weight:800;color:var(--accent,#c98a1c)}.tg-card{border:1.5px solid var(--line,#ead9bf);border-radius:14px;padding:10px 12px;background:#fff}.tg-ch{display:flex;flex-direction:column;margin-bottom:6px}.tg-ch em{font-style:normal;font-weight:900;color:#fff;background:var(--accent,#c98a1c);border-radius:8px;width:26px;text-align:center}.tg-ch b{font-size:17px}.tg-ch small{font-size:13px}.tg-ch u{text-decoration:none;color:#c0503c;font-weight:800}
 .tg-adl{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tg-adl div{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:4px;background:var(--soft,#f6ecdc);border-radius:10px;padding:5px 6px}.tg-adl span{grid-row:1/3;font-size:22px;align-self:center}.tg-adl b{font-size:14px}.tg-adl small{font-size:11px;line-height:1.35}
 .tg-ul{margin:4px 0;padding-left:20px;font-size:14px}.tg-ul li{margin:3px 0}.tg-n{font-size:13px;color:var(--muted,#8a7d6b);margin:6px 0}.tg-lead{font-size:15px}.tg-hl{background:#fff0c2;font-weight:700;padding:0 4px}
+.tg-maj{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tg-maj div{display:grid;grid-template-columns:30px 1fr;column-gap:6px;background:var(--soft,#f6ecdc);border-radius:10px;padding:6px 8px}.tg-maj span{grid-row:1/3;font-size:22px;align-self:center}.tg-maj b{font-size:14px}.tg-maj small{font-size:12px;color:var(--muted,#8a7d6b)}
+.tg-30{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:8px 0}.tg-30 div{font-size:13.5px;padding:4px 6px;border-bottom:1px dashed var(--line,#ead9bf)}.tg-30 span{display:inline-block;min-width:24px;font-weight:800;color:var(--accent,#c98a1c)}.tg-30 div.x{color:#aaa;text-decoration:line-through}
 .tg-cdr{display:flex;gap:4px;margin-top:8px}.tg-cdr span{flex:1;text-align:center;font-size:12px;padding:5px 2px;border-radius:8px;background:#eee}.tg-cdr span.on{background:#c0503c;color:#fff;font-weight:700}
 .tg-dl div{display:grid;grid-template-columns:90px 1fr;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line,#ead9bf);font-size:14px}.tg-dl b{color:#c0503c}
 .tg-bi{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.tg-bi th{background:var(--soft,#f6ecdc);padding:5px;text-align:left}.tg-bi td{border-bottom:1px solid var(--line,#ead9bf);padding:5px;vertical-align:top}.tg-bi td:first-child{width:130px;font-weight:700}.tg-bi td small{display:block;font-weight:400;color:var(--muted,#8a7d6b);font-size:11px}.tg-bi tr.k td:first-child{color:#c0503c}.tg-bi tr.k{background:#fffaf0}.tg-sc{display:inline-block;margin:1px 8px 1px 0}.tg-sc b{display:inline-block;min-width:24px;text-align:center;background:var(--accent,#c98a1c);color:#fff;border-radius:6px;margin-right:4px;font-size:12px}
@@ -367,6 +407,7 @@ window.spDlg=function(c){
     const g=dlg.querySelector("#sp-g").value; dlg.close(); await spOpen(c,g,o); });
   dlg.showModal(); };
 window.SP_TEST=spOpen;
+window.spCatName=t=>SP_CATN[SP_CAT[t]||"hosp"];
 /* 商品頁（長照）入口：用試算區的年齡、性別、保額、年期產生建議書 */
 window.spQuick=function(p){
   const q=id=>document.getElementById(id); const sx=document.querySelector('#quote .q-sex [aria-pressed="true"]');
@@ -374,7 +415,7 @@ window.spQuick=function(p){
   const base={s:sx?sx.dataset.s:"男",age:q("q-a")?+q("q-a").value||30:30,amt:q("q-v")?+q("q-v").value||0:0,y,plan:q("q-p")?q("q-p").value:""};
   let dlg=document.getElementById("sp-dlg"); if(!dlg){ dlg=document.createElement("dialog"); dlg.id="sp-dlg"; dlg.className="rep-dlg"; document.body.appendChild(dlg); }
   const ag=propAgent();
-  dlg.innerHTML=`<form method="dialog" class="rep-form"><h3>產生長照建議書</h3><p class="fine" style="margin:0">條件：${esc(base.s)}・${base.age} 歲${base.amt?`・保額 ${fmtN(base.amt)}`:""}${base.plan?`・${esc(base.plan)}`:""}${base.y?`・${esc(base.y)}`:""}（要改請先調整上面的試算）</p>
+  dlg.innerHTML=`<form method="dialog" class="rep-form"><h3>產生${esc(SP_CATN[SP_CAT[p.type]||"hosp"])}建議書</h3><p class="fine" style="margin:0">條件：${esc(base.s)}・${base.age} 歲${base.amt?`・保額 ${fmtN(base.amt)}`:""}${base.plan?`・${esc(base.plan)}`:""}${base.y?`・${esc(base.y)}`:""}（要改請先調整上面的試算）</p>
     <label><span>客戶姓名</span><input type="text" id="sp-nm" placeholder="例如 黃大明"></label>
     <label><span>職業類別</span><select id="sp-job">${[1,2,3,4,5,6].map(j=>`<option value="${j}">第 ${j} 類</option>`).join("")}</select></label>
     <label><span>業務員姓名</span><input type="text" id="sp-ag" value="${esc(ag.name||"")}"></label>
