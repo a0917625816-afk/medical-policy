@@ -782,7 +782,8 @@
     "qa",
     "lounge",
     "door"
-   ]
+   ],
+   "seat": 1
   },
   {
    "k": "eng",
@@ -811,7 +812,8 @@
     "archive",
     "pantry",
     "ceo"
-   ]
+   ],
+   "seat": 1
   },
   {
    "k": "verify",
@@ -825,7 +827,8 @@
     "ceo",
     "meeting",
     "pantry"
-   ]
+   ],
+   "seat": 1
   },
   {
    "k": "reception",
@@ -840,7 +843,8 @@
     "meeting"
    ],
    "workMin": 12000,
-   "workMax": 24000
+   "workMax": 24000,
+   "seat": 1
   },
   {
    "k": "qa",
@@ -869,7 +873,8 @@
     "board",
     "ceo",
     "pantry"
-   ]
+   ],
+   "seat": 1
   },
   {
    "k": "sav",
@@ -883,7 +888,8 @@
     "pantry",
     "lounge",
     "ceo"
-   ]
+   ],
+   "seat": 1
   }
  ],
  "occPoly": [
