@@ -21,6 +21,7 @@ html,body{margin:0;min-height:100%;font-family:"Noto Sans TC","PingFang TC","Mic
 /* 熱點 */
 .hs{position:absolute;border-radius:1.4cqw;cursor:pointer;outline:none;transition:background .2s,box-shadow .2s}
 .hs:hover,.hs:focus-visible,.hs.on{background:rgba(255,236,150,.16);box-shadow:0 0 0 .25cqw rgba(255,214,80,.9),0 0 2cqw rgba(255,214,80,.6)}
+.badge,.bub{z-index:150}
 .badge{animation:pulseb 2.4s infinite;position:absolute;transform:translate(-50%,-100%);background:var(--accent);color:#fff;font-weight:900;font-size:1.05cqw;padding:.15cqw .6cqw;border-radius:1cqw;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}
 .badge.red{background:#e5533d}.badge.green{background:#1f9d63}.badge.blue{background:#2f7bea}
 .dot{position:absolute;width:1.1cqw;height:1.1cqw;border-radius:50%;background:#ffd23f;transform:translate(-50%,-50%);box-shadow:0 0 0 0 rgba(255,210,63,.8);animation:pulse 2s infinite;pointer-events:none}
@@ -45,7 +46,7 @@ html,body{margin:0;min-height:100%;font-family:"Noto Sans TC","PingFang TC","Mic
 .lampglow{position:absolute;width:5cqw;height:5cqw;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.75),rgba(255,214,120,0) 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity 1s;pointer-events:none}
 .night .lampglow{opacity:1;animation:flick 4s ease-in-out infinite}
 /* 面板 */
-#panel{position:fixed;right:12px;top:12px;bottom:12px;width:min(390px,calc(100vw - 24px));background:var(--card);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:16px 16px 20px;overflow:auto;transform:translateX(115%);transition:transform .28s;z-index:20}
+#panel{position:fixed;right:12px;top:12px;bottom:12px;width:min(390px,calc(100vw - 24px));background:var(--card);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:16px 16px 20px;overflow:auto;transform:translateX(115%);transition:transform .28s;z-index:300}
 #panel.on{transform:none}
 #panel h2{margin:0;font-size:20px}#panel .role{color:var(--muted);font-size:13px;margin:2px 0 8px}
 #panel .x{position:absolute;right:10px;top:10px;border:0;background:#f1ecfa;border-radius:12px;width:36px;height:36px;font-size:18px;cursor:pointer}
@@ -54,6 +55,20 @@ html,body{margin:0;min-height:100%;font-family:"Noto Sans TC","PingFang TC","Mic
 .tk{border:1px solid var(--line);border-radius:12px;padding:7px 10px;margin:5px 0;font-size:12.5px;line-height:1.45}.tk small{display:block;color:var(--muted)}
 .pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:#efe9ff;color:var(--accent);margin-right:3px}
 .legend{color:#c9c6e8;font-size:12px;text-align:center;padding:8px 10px 14px}
+/* 走動的員工 */
+.wk{position:absolute;height:12.5%;transform:translate(-50%,-100%);cursor:pointer;will-change:left,top}
+.wk img{height:100%;display:block;transform-origin:50% 100%;filter:drop-shadow(0 .25cqw .3cqw rgba(0,0,0,.25))}
+.wk.flip img{transform:scaleX(-1)}
+.wk.go img{animation:bob .42s ease-in-out infinite}
+.wk.flip.go img{animation:bobf .42s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4%) rotate(-2deg)}}
+@keyframes bobf{50%{transform:scaleX(-1) translateY(-4%) rotate(-2deg)}}
+.wk .sh{position:absolute;left:50%;bottom:-.3cqw;width:60%;height:.9cqw;margin-left:-30%;border-radius:50%;background:rgba(40,30,60,.22);filter:blur(.15cqw);z-index:-1}
+.wk .nm{position:absolute;left:50%;bottom:-1.7cqw;transform:translateX(-50%);background:rgba(47,42,74,.85);color:#fff;font-size:.8cqw;font-weight:700;padding:.1cqw .5cqw;border-radius:.6cqw;white-space:nowrap}
+.wk .say{position:absolute;left:50%;top:-.4cqw;transform:translate(-50%,-100%);background:#fff;color:var(--ink);font-size:1cqw;font-weight:700;padding:.4cqw .8cqw;border-radius:1cqw;box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.25);white-space:nowrap;opacity:0;transition:opacity .3s}
+.wk .say.on{opacity:1}
+.wk:hover img{filter:drop-shadow(0 0 .5cqw rgba(255,214,80,1))}
+.night .wk img{filter:brightness(.8) drop-shadow(0 .25cqw .3cqw rgba(0,0,0,.25))}
 @media (max-width:760px){.stage{width:max(170vw,calc((100svh - 190px)*1.7778));max-width:none}.top h1{font-size:15px}.chip b{font-size:14px}#panel{top:auto;height:66vh;transform:translateY(110%)}#panel.on{transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -65,8 +80,7 @@ html,body{margin:0;min-height:100%;font-family:"Noto Sans TC","PingFang TC","Mic
   <button class="tbtn" id="night">🌙 夜晚</button>
 </div>
 <div class="scroller"><div class="stage" id="stage">
-  <img class="bg" src="bg.jpg" alt="醫療險保單大全 AI 虛擬辦公室">
-  <div class="cover">🏢 醫療險保單大全・AI 公司</div>
+  <img class="bg" src="bg2.jpg" alt="醫療險保單大全 AI 虛擬辦公室">
 </div></div>
 <div class="legend">點員工或區域看他在忙什麼・數字都是即時資料・手機可左右滑動</div>
 <aside id="panel" aria-hidden="true"><button class="x" id="px" aria-label="關閉">✕</button><div id="pc"></div></aside>
@@ -84,27 +98,27 @@ const chip=(t,v,a)=>$("chips").insertAdjacentHTML("beforeend",`<div class="chip$
 chip("工單總數",fmt(tickets.length)); chip("待覆核",fmt(byStage("待覆核").length),1); chip("待採集",fmt(byStage("待採集").length)); chip("缺來源",fmt(byStage("缺來源").length)); chip("更新",E(TK.updated||"—"));
 
 /* 工作看板即時數字（疊在圖上看板的 6 欄） */
-[["缺來源",42.1],["待採集",46.1],["已採集",49.75],["已整理",53.25],["已驗收",56.75],["已上線",60.4]].forEach(([s,x])=>add("bcol",{left:x+"%"},`<b>${fmt(byStage(s).length)}</b><small>張</small>`));
+[["缺來源",42.1],["待採集",46.0],["已採集",49.6],["已整理",53.2],["已驗收",56.8],["已上線",60.3]].forEach(([s,x])=>add("bcol",{left:x+"%"},`<b>${fmt(byStage(s).length)}</b><small>張</small>`));
 add("qa",{},`<b>${(QA.items||[]).length}</b><small>待覆核</small>`);
 
 /* 員工與區域：位置以圖片百分比表示 [left,top,width,height]，badge 位置 [x,y] */
 const ROLE={
- ceo:{t:"CEO 執行長",r:"Claude・統籌全公司・每天",box:[44,40,12,19],b:[53.5,57],duty:["定優先順序、派工、處理例外","最後把關：決定能不能上線","每週週報、每月月報","「待你決定」清單：花錢、收費、法規一律先問老闆"],list:()=>tickets.slice(0,12),cnt:()=>tickets.length,say:()=>`今天工單 ${fmt(tickets.length)} 張，優先處理待覆核！`},
- board:{t:"工作看板",r:"全公司工單流程",box:[39,32.5,24.5,20],duty:["缺來源 → 待覆核 → 待採集 → 已採集 → 已整理 → 已驗收 → 已上線","每張商品一張工單，做完一站交給下一站"],list:()=>[],stages:1},
- scout:{t:"新商品偵察員",r:"資料管線部・每天（排程）",box:[22.5,70,10,20],b:[31.2,84.5],duty:["每天比對保發中心有沒有新上市商品","發現新商品就開工單：待採集"],list:()=>[],cnt:()=>0,say:()=>"今天還沒發現新商品 🔭"},
- stop:{t:"停售巡查員",r:"資料管線部・每 3 天（排程）",box:[32.5,70,9.5,20],b:[40.5,84.5],duty:["比對各保險公司官網的現售／停售清單","更新網站的停售狀態","最近一次："+stopHead],list:()=>[],say:()=>"最近一次巡查："+stopHead.slice(0,14)},
- clause:{t:"條款整理員",r:"資料管線部・GPT 雙分頁互相比對",box:[42,70,9.5,20],b:[50.2,84.5],duty:["讀條款，整理給付項目與算法","兩個分頁結果一致才交給驗收"],list:()=>needOf("給付"),cnt:()=>needOf("給付").length,say:()=>`還有 ${fmt(needOf("給付").length)} 張要整理給付 📄`},
- rate:{t:"費率整理員",r:"資料管線部・每週一驗證碼時段後",box:[51.6,70,9.5,20],b:[60.0,84.5],duty:["把保發中心費率表整理成網站格式","年齡、性別、計劃、年期、保費"],list:()=>needOf("費率"),cnt:()=>needOf("費率").length,say:()=>`待補費率 ${fmt(needOf("費率").length)} 張 🧮`},
- sav:{t:"儲蓄險專員",r:"資料管線部・每月 10 日前",box:[61.2,70,9.5,20],b:[69.5,84.5],duty:["每月更新宣告利率","新儲蓄險建好解約金試算"],list:()=>[],say:()=>"本月宣告利率準備更新 🐷"},
- verify:{t:"資料驗收員",r:"資料管線部・Claude 強模型",box:[70.8,70,9.5,20],b:[79.2,84.5],duty:["抽查原文、核對數字","沒通過驗收的一律不上線"],list:()=>byStage("待覆核"),cnt:()=>byStage("待覆核").length,cls:"red",say:()=>`待覆核 ${byStage("待覆核").length} 張，下週一對照原表 ✅`},
- qa:{t:"品質把關部",r:"品質稽核員・每次上線前＋每天",box:[16.5,37.5,20,30],b:[26,52],duty:["每次上線前自動檢查費率（不合理就擋下）","每日健檢：網站、試算、PDF","每月抽查 50 張出準確率報告"],list:()=>(QA.items||[]).map(o=>({name:o.name,stage:"待覆核",log:[{msg:(o.issues||[]).map(x=>x[0]).join("、")}]})),cnt:()=>(QA.items||[]).length,cls:"red",say:()=>"今天上線前檢查：通過 ✔"},
- eng:{t:"工程部",r:"網站工程師・上線管理員",box:[68.5,38,22,27],b:[74,47],duty:["網頁、手機版、建議書與 PDF","理賠試算邏輯與測試","推送上線、確認部署成功、可一鍵退回"],list:()=>[],say:()=>"按下上線前一定先跑測試 🚀"},
- reception:{t:"接待／客服助理",r:"營運商業部（收費後啟動）",box:[2,8,20,38],b:[11,26],duty:["會員帳號與權限","常見問題、使用教學、錯誤回報窗口"],list:()=>[],say:()=>"歡迎光臨醫療險保單大全！"},
- meeting:{t:"會議室",r:"每週週報在這裡開",box:[22.5,7,25,27],duty:[`工單總數 ${fmt(tickets.length)} 張`,`待覆核 ${byStage("待覆核").length} 張・待採集 ${fmt(byStage("待採集").length)} 張・缺來源 ${byStage("缺來源").length} 張`,"週報每週一提供給老闆"],list:()=>[],say:()=>"本週重點：補費率、覆核可疑費率"},
- pantry:{t:"茶水間",r:"咖啡、點心、交流",box:[48.5,7,21,27],duty:["咖啡機、冰箱、吧台","大家的充電角落"],list:()=>[],say:()=>"今天的咖啡特別香 ☕"},
- lounge:{t:"休息區",r:"沙發、書櫃、綠植牆",box:[75,13,25,29],duty:["午休與充電的地方"],list:()=>[],say:()=>"休息一下，等等繼續衝！"},
- honor:{t:"榮譽牆",r:"里程碑",box:[0,57,18.5,37],duty:["健康險收錄 11,214 張（保發中心幾乎全收）","給付內容完整度 91.7%","上線前自動品質把關已啟用","下一個里程碑：現售保單費率 60%"],list:()=>[]},
- archive:{t:"檔案室",r:"條款與費率原文",box:[84,60,16,34],duty:["條款全文 10,061 份","費率表依公司分檔保存","保發中心原始編號都有紀錄"],list:()=>[]}
+ ceo:{t:"CEO 執行長",r:"Claude・統籌全公司・每天",box:[38,50,27,19],b:[56,55],duty:["定優先順序、派工、處理例外","最後把關：決定能不能上線","每週週報、每月月報","「待你決定」清單：花錢、收費、法規一律先問老闆"],list:()=>tickets.slice(0,12),cnt:()=>tickets.length,say:()=>`今天工單 ${fmt(tickets.length)} 張，優先處理待覆核！`},
+ board:{t:"工作看板",r:"全公司工單流程",box:[39,34,24,18],duty:["缺來源 → 待覆核 → 待採集 → 已採集 → 已整理 → 已驗收 → 已上線","每張商品一張工單，做完一站交給下一站"],list:()=>[],stages:1},
+ scout:{t:"新商品偵察員",r:"資料管線部・每天（排程）",box:[22.5,71,9.5,22],b:[31,76],duty:["每天比對保發中心有沒有新上市商品","發現新商品就開工單：待採集"],list:()=>[],cnt:()=>0,say:()=>"今天還沒發現新商品 🔭"},
+ stop:{t:"停售巡查員",r:"資料管線部・每 3 天（排程）",box:[32.3,71,9.5,22],b:[40.8,76],duty:["比對各保險公司官網的現售／停售清單","更新網站的停售狀態","最近一次："+stopHead],list:()=>[],say:()=>"最近一次巡查："+stopHead.slice(0,14)},
+ clause:{t:"條款整理員",r:"資料管線部・GPT 雙分頁互相比對",box:[42,71,9.5,22],b:[50.5,76],duty:["讀條款，整理給付項目與算法","兩個分頁結果一致才交給驗收"],list:()=>needOf("給付"),cnt:()=>needOf("給付").length,say:()=>`還有 ${fmt(needOf("給付").length)} 張要整理給付 📄`},
+ rate:{t:"費率整理員",r:"資料管線部・每週一驗證碼時段後",box:[51.8,71,9.5,22],b:[60.3,76],duty:["把保發中心費率表整理成網站格式","年齡、性別、計劃、年期、保費"],list:()=>needOf("費率"),cnt:()=>needOf("費率").length,say:()=>`待補費率 ${fmt(needOf("費率").length)} 張 🧮`},
+ sav:{t:"儲蓄險專員",r:"資料管線部・每月 10 日前",box:[61.5,71,9.5,22],b:[70,76],duty:["每月更新宣告利率","新儲蓄險建好解約金試算"],list:()=>[],say:()=>"本月宣告利率準備更新 🐷"},
+ verify:{t:"資料驗收員",r:"資料管線部・Claude 強模型",box:[71.2,71,9.5,22],b:[79.7,76],duty:["抽查原文、核對數字","沒通過驗收的一律不上線"],list:()=>byStage("待覆核"),cnt:()=>byStage("待覆核").length,cls:"red",say:()=>`待覆核 ${byStage("待覆核").length} 張，下週一對照原表 ✅`},
+ qa:{t:"品質把關部",r:"品質稽核員・每次上線前＋每天",box:[16.5,37,19.5,31],b:[27,52],duty:["每次上線前自動檢查費率（不合理就擋下）","每日健檢：網站、試算、PDF","每月抽查 50 張出準確率報告"],list:()=>(QA.items||[]).map(o=>({name:o.name,stage:"待覆核",log:[{msg:(o.issues||[]).map(x=>x[0]).join("、")}]})),cnt:()=>(QA.items||[]).length,cls:"red",say:()=>"今天上線前檢查：通過 ✔"},
+ eng:{t:"工程部",r:"網站工程師・上線管理員",box:[69,39,22,29],b:[75,48],duty:["網頁、手機版、建議書與 PDF","理賠試算邏輯與測試","推送上線、確認部署成功、可一鍵退回"],list:()=>[],say:()=>"按下上線前一定先跑測試 🚀"},
+ reception:{t:"接待／客服助理",r:"營運商業部（收費後啟動）",box:[0,22,22,26],b:[12,30],duty:["會員帳號與權限","常見問題、使用教學、錯誤回報窗口"],list:()=>[],say:()=>"歡迎光臨醫療險保單大全！"},
+ meeting:{t:"會議室",r:"每週週報在這裡開",box:[22,6,25,29],duty:[`工單總數 ${fmt(tickets.length)} 張`,`待覆核 ${byStage("待覆核").length} 張・待採集 ${fmt(byStage("待採集").length)} 張・缺來源 ${byStage("缺來源").length} 張`,"週報每週一提供給老闆"],list:()=>[],say:()=>"本週重點：補費率、覆核可疑費率"},
+ pantry:{t:"茶水間",r:"咖啡、點心、交流",box:[48,6,22,27],duty:["咖啡機、冰箱、吧台","大家的充電角落"],list:()=>[],say:()=>"今天的咖啡特別香 ☕"},
+ lounge:{t:"休息區",r:"沙發、書櫃、綠植牆",box:[74,15,26,28],duty:["午休與充電的地方"],list:()=>[],say:()=>"休息一下，等等繼續衝！"},
+ honor:{t:"榮譽牆",r:"里程碑",box:[0,60,18,33],duty:["健康險收錄 11,214 張（保發中心幾乎全收）","給付內容完整度 91.7%","上線前自動品質把關已啟用","下一個里程碑：現售保單費率 60%"],list:()=>[]},
+ archive:{t:"檔案室",r:"條款與費率原文",box:[84,63,16,30],duty:["條款全文 10,061 份","費率表依公司分檔保存","保發中心原始編號都有紀錄"],list:()=>[]}
 };
 function open(k){ const R=ROLE[k]; if(!R) return; document.querySelectorAll(".hs").forEach(h=>h.classList.toggle("on",h.dataset.k===k)); const L=R.list(); const sc={}; L.forEach(t=>sc[t.stage]=(sc[t.stage]||0)+1);
   const stagesHTML=R.stages?`<div class="kv">${(TK.stages||[]).map(s=>`<div>${E(s)}<b>${fmt(byStage(s).length)}</b></div>`).join("")}</div>`:"";
@@ -121,15 +135,37 @@ order.forEach(k=>{ const R=ROLE[k],[l,t,w,h]=R.box; const d=add("hs",{left:l+"%"
 
 
 /* 動畫：咖啡蒸氣、螢幕閃爍、火箭、吊燈 */
-[[54.2,17],[54.9,16.5],[59.4,21.5]].forEach(([x,y],i)=>add("steam",{left:x+"%",top:y+"%",animationDelay:(i*.8)+"s"}));
-[[34,12.5,8,9],[17,43,6.5,12],[70.5,42.5,10,10],[39.5,35,23.5,17]].forEach(([l,t,w,h],i)=>add("glow",{left:l+"%",top:t+"%",width:w+"%",height:h+"%",animationDelay:(i*.9)+"s"}));
-[[30.5,4.5],[39.5,4.5],[48.5,2.5],[64.5,10],[66.5,10],[78.5,4],[80.5,4],[60.8,52.5],[83.2,23],[97.5,26]].forEach(([x,y])=>add("lampglow",{left:x+"%",top:y+"%"}));
+[[53.2,19.5],[54,19],[61.6,23]].forEach(([x,y],i)=>add("steam",{left:x+"%",top:y+"%",animationDelay:(i*.8)+"s"}));
+[[33,12.5,8.5,9],[16.8,38.5,18.5,19],[70.5,42,10.5,9.5],[40,35,22.5,17]].forEach(([l,t,w,h],i)=>add("glow",{left:l+"%",top:t+"%",width:w+"%",height:h+"%",animationDelay:(i*.9)+"s"}));
+[[30.3,4.5],[40,3],[48.6,2.5],[62.6,2.5],[64.6,10.5],[66.6,10.5],[79,2.5],[82.6,23],[97.6,26.5],[60.6,53.5]].forEach(([x,y])=>add("lampglow",{left:x+"%",top:y+"%"}));
 
 /* 對話泡泡：輪流講真實進度 */
-const talkers=["ceo","rate","verify","clause","qa","stop","eng","reception","pantry","meeting","sav","scout","lounge"];
+const talkers=["qa","reception","pantry","meeting","sav","scout","lounge"];
 const bubs=talkers.map(k=>{ const R=ROLE[k],[l,t,w,h]=R.box; return {k,el:add("bub",{left:(l+w/2)+"%",top:(t+h*.18)+"%"},E(R.say?R.say():R.t))}; });
-let bi=0; const cycle=()=>{ bubs.forEach(b=>b.el.classList.remove("on")); const b=bubs[bi%bubs.length], b2=bubs[(bi+5)%bubs.length]; b.el.classList.add("on"); b2.el.classList.add("on"); bi++; };
+let bi=0; const cycle=()=>{ bubs.forEach(b=>b.el.classList.remove("on")); const b=bubs[bi%bubs.length], b2=bubs[(bi+3)%bubs.length]; b.el.classList.add("on"); b2.el.classList.add("on"); bi++; };
 cycle(); setInterval(cycle,3500);
+
+/* 走動的員工：腳的位置 [x%,y%]，數字後面有字的點會停下來講話 */
+const WALK=[
+ {k:"ceo",img:"p1.png",nm:"CEO",sp:5.5,path:[[51,71,"巡視一下各部門"],[64,68],[68,62],[75,69,"工程部，今天上線順利嗎？"],[68,62],[64,68],[51,71],[36,70,"品質把關有擋下什麼嗎？"]]},
+ {k:"clause",img:"p2.png",nm:"條款整理員",sp:4.5,path:[[50,96,()=>ROLE.clause.say()],[58,96.5],[79,93],[81,84,"去檔案室拿條款原文"],[79,93],[58,96.5]]},
+ {k:"rate",img:"p4.png",nm:"費率整理員",sp:5,path:[[44,71,()=>ROLE.rate.say()],[64,70],[66,62],[66,46],[68,39],[62,34,"先補杯咖啡再算費率 ☕"],[68,39],[66,46],[66,62],[64,70]]},
+ {k:"verify",img:"p6.png",nm:"資料驗收員",sp:4.2,path:[[54,72,()=>ROLE.verify.say()],[42,72],[31,71,"和品質把關對一下數字"],[42,72]]},
+ {k:"eng",img:"p3.png",nm:"工程師",sp:5,path:[[77,70,"按下上線前一定先跑測試 🚀"],[68,63],[66,46],[69,39],[61,35,"咖啡時間 ☕"],[69,39],[76,41],[80,44,"在休息區想想新功能"],[76,41],[69,39],[66,46],[68,63]]},
+ {k:"stop",img:"p5.png",nm:"停售巡查員",sp:4.6,path:[[22,93,"收到停售公告 📦"],[28,97],[44,97],[46,96.5,()=>ROLE.stop.say()],[44,97],[28,97]]},
+];
+const wks=WALK.map((w,i)=>{ const d=document.createElement("div"); d.className="wk"; d.innerHTML=`<div class="say"></div><div class="sh"></div><img src="${w.img}" alt="${E(w.nm)}"><div class="nm">${E(w.nm)}</div>`; d.onclick=()=>open(w.k); st.appendChild(d);
+  const o={w,d,say:d.querySelector(".say"),seg:Math.floor(Math.random()*w.path.length),t:0,wait:i*700,x:w.path[0][0],y:w.path[0][1]}; return o; });
+const AR=()=>st.clientWidth/st.clientHeight; let last=performance.now();
+const step=now=>{ const dt=Math.min(.1,(now-last)/1000); last=now;
+  wks.forEach(o=>{ const P=o.w.path, a=P[o.seg%P.length], b=P[(o.seg+1)%P.length];
+    if(o.wait>0){ o.wait-=dt*1000; o.d.classList.remove("go"); if(o.wait<=0) o.say.classList.remove("on"); }
+    else{ const dx=(b[0]-a[0])*AR(), dy=b[1]-a[1], L=Math.hypot(dx,dy)||1; o.t+=o.w.sp*dt/L; o.d.classList.add("go"); if(Math.abs(dx)>.3) o.d.classList.toggle("flip",dx<0);
+      if(o.t>=1){ o.t=0; o.seg=(o.seg+1)%P.length; const c=P[o.seg]; if(c[2]){ o.say.textContent=typeof c[2]==="function"?c[2]():c[2]; o.say.classList.add("on"); o.wait=3800; } } }
+    const A=P[o.seg%P.length], B=P[(o.seg+1)%P.length]; o.x=A[0]+(B[0]-A[0])*o.t; o.y=A[1]+(B[1]-A[1])*o.t;
+    o.d.style.left=o.x+"%"; o.d.style.top=o.y+"%"; o.d.style.zIndex=10+Math.round(o.y); });
+  requestAnimationFrame(step); };
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches) requestAnimationFrame(step); else wks.forEach(o=>{ o.d.style.left=o.x+"%"; o.d.style.top=o.y+"%"; });
 
 /* 夜晚模式 */
 const nb=$("night"), setN=n=>{ document.body.classList.toggle("night",n); nb.textContent=n?"☀️ 白天":"🌙 夜晚"; };
