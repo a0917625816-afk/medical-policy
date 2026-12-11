@@ -150,8 +150,8 @@ art(-21.6,-2,0xffd166,Math.PI/2); art(-21.6,2,0x8ecae6,Math.PI/2); plant(-20.6,-
 /* 工作看板繪製 */
 function drawBoard(g,w,h){ g.fillStyle="#fffdf8"; g.fillRect(0,0,w,h); g.fillStyle="#3b3550"; g.font=`900 ${h*.09}px sans-serif`; g.textBaseline="top"; g.fillText("工作看板",w*.02,h*.03);
   const cols=stages.length?stages:["缺來源","待覆核","待採集","已採集","已整理","已驗收","已上線"]; const cw=w*.96/cols.length; const colc=["#a0a7b8","#e5673f","#3d8bfd","#7b5cff","#f39c12","#2e9e6b","#16a085"];
-  cols.forEach((s,i)=>{ const x=w*.02+i*cw; g.fillStyle=colc[i%colc.length]; g.fillRect(x+4,h*.17,cw-8,h*.13); g.fillStyle="#fff"; g.font=`900 ${h*.075}px sans-serif`; g.textAlign="center"; g.fillText(s,x+cw/2,h*.19);
-    const n=byStage(s).length; g.fillStyle="#3b3550"; g.font=`900 ${h*.16}px sans-serif`; g.fillText(n.toLocaleString(),x+cw/2,h*.36);
+  cols.forEach((s,i)=>{ const x=w*.02+i*cw; g.fillStyle=colc[i%colc.length]; g.fillRect(x+4,h*.17,cw-8,h*.13); g.fillStyle="#fff"; g.font=`900 ${Math.min(h*.075,(cw-10)/(s.length*1.05))}px sans-serif`; g.textAlign="center"; g.fillText(s,x+cw/2,h*.2);
+    const n=byStage(s).length, ns=n.toLocaleString(); g.fillStyle="#3b3550"; g.font=`900 ${Math.min(h*.14,(cw-12)/(ns.length*.62))}px sans-serif`; g.fillText(ns,x+cw/2,h*.38);
     for(let k=0;k<Math.min(6,Math.ceil(n/60));k++){ g.fillStyle=["#fff3b0","#d7ecff","#ffd6e0"][k%3]; g.fillRect(x+10,h*.6+k*h*.06,cw-20,h*.045); } g.textAlign="left"; }); }
 
 /* 標籤 */
@@ -183,7 +183,7 @@ const ROLE={
 function openKey(k){ const R0=ROLE[k]; if(!R0) return; const L=R0.list(); const st={}; L.forEach(t=>st[t.stage]=(st[t.stage]||0)+1);
   $("pc").innerHTML=`<h2>${E(R0.t)}</h2><div class="role">${E(R0.r)}${R0.freq?"・"+E(R0.freq):""}</div>
    <div class="sec">負責什麼</div>${R0.duty.map(d=>`<div class="tk">${E(d)}</div>`).join("")}
-   ${L.length?`<div class="sec">手上工單（${L.length.toLocaleString()} 張）</div><div class="kv">${Object.entries(st).slice(0,6).map(([s,n])=>`<div>${E(s)}<b>${n.toLocaleString()}</b></div>`).join("")}</div>
+   ${L.length?`<div class="sec">${k==="ceo"?"優先處理":"手上工單"}（${L.length.toLocaleString()} 張）</div><div class="kv">${Object.entries(st).slice(0,6).map(([s,n])=>`<div>${E(s)}<b>${n.toLocaleString()}</b></div>`).join("")}</div>
    ${L.slice(0,12).map(t=>`<div class="tk">${E(t.name)}<small>${t.type?`<span class="pill">${E(t.type)}</span>`:""}<span class="pill">${E(t.stage)}</span>${(t.log&&t.log.length)?E(t.log[t.log.length-1].msg).slice(0,80):""}</small></div>`).join("")}${L.length>12?`<div class="tk"><small>還有 ${(L.length-12).toLocaleString()} 張…</small></div>`:""}`:""}`;
   $("panel").classList.add("on"); }
 $("px").onclick=()=>$("panel").classList.remove("on");
