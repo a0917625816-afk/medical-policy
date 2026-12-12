@@ -369,13 +369,14 @@ function spCSS(){ if(document.getElementById("sp-css")) return; const s=document
 
 async function spPdf(name,btn){ const t0=btn.textContent; btn.disabled=true; btn.textContent="產生中…";
   try{ await propLoadH2P(); const {jsPDF}=window.jspdf; const pdf=new jsPDF({unit:"mm",format:"a4",orientation:"portrait"}); let first=true;
-    for(const pg of document.querySelectorAll("#sp-doc .sp-pg")){ const off=document.createElement("div"); off.style.cssText="position:fixed;left:-10000px;top:0;width:794px"; const cl=pg.cloneNode(true); cl.style.transform="none"; cl.style.zoom="1"; cl.style.margin="0"; cl.style.boxShadow="none"; off.appendChild(cl); document.body.appendChild(off);
+    const PGS=[...document.querySelectorAll("#sp-doc .sp-pg")]; let pi=0;
+    for(const pg of PGS){ pi++; btn.textContent=`產生中 ${pi}/${PGS.length}`; await new Promise(r=>setTimeout(r,30)); const off=document.createElement("div"); off.style.cssText="position:fixed;left:-10000px;top:0;width:794px"; const cl=pg.cloneNode(true); cl.style.transform="none"; cl.style.zoom="1"; cl.style.margin="0"; cl.style.boxShadow="none"; off.appendChild(cl); document.body.appendChild(off);
       try{ const cv=await html2canvas(cl,{scale:2,useCORS:true,backgroundColor:getComputedStyle(document.documentElement).getPropertyValue("--surface").trim()||"#fff",logging:false}); const pagePx=Math.round(cv.width*297/210);
         for(let y=0;y<cv.height-4;y+=pagePx){ const h=Math.min(pagePx,cv.height-y); const sc=document.createElement("canvas"); sc.width=cv.width; sc.height=pagePx; const x=sc.getContext("2d"); x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--surface").trim()||"#fff"; x.fillRect(0,0,sc.width,sc.height); x.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
-          if(!first) pdf.addPage(); first=false; pdf.addImage(sc.toDataURL("image/jpeg",0.9),"JPEG",0,0,210,297); } }
+          if(!first) pdf.addPage(); first=false; pdf.addImage(sc.toDataURL("image/jpeg",0.88),"JPEG",0,0,210,297); sc.width=sc.height=0; } cv.width=cv.height=0; }
       finally{ off.remove(); } }
-    pdf.save(`${name}_建議書.pdf`); }
-  catch(e){ console.error(e); alert("下載 PDF 失敗，請改用列印。"); }
+    await (window.pdfSave?pdfSave(pdf,`${name}_建議書.pdf`):pdf.save(`${name}_建議書.pdf`)); }
+  catch(e){ console.error(e); alert("下載 PDF 失敗（"+(e&&e.message||e)+"），請改用列印。"); }
   finally{ btn.disabled=false; btn.textContent=t0; } }
 
 async function spOpen(c,g,o){ spCSS(); const D=await spData(c,g); if(!D){ toast("這張保單沒有資料庫商品，無法產生建議書"); return; }
