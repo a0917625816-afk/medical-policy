@@ -77,11 +77,12 @@ if(!document.getElementById("as-css")){ const st=document.createElement("style")
 
 /* ---- 對話框 ---- */
 let C=null, VIEW="list", EDIT=null, TB={sel:"all",cur:"twd",span:"near"};
-function dlg(){ let d=document.getElementById("as-dlg"); if(!d){ d=document.createElement("dialog"); d.id="as-dlg"; d.className="as-dlg"; document.body.appendChild(d); d.addEventListener("close",()=>{ if(typeof renderClients==="function") try{renderClients();}catch(e){} }); } return d; }
+let TGT=null; /* 客戶頁內嵌模式：畫在頁面裡，不開視窗 */
+function dlg(){ if(TGT) return TGT; let d=document.getElementById("as-dlg"); if(!d){ d=document.createElement("dialog"); d.id="as-dlg"; d.className="as-dlg"; document.body.appendChild(d); d.addEventListener("close",()=>{ if(typeof renderClients==="function") try{renderClients();}catch(e){} }); } return d; }
 function save(){ if(typeof kcSave==="function") kcSave(); }
 const twd=(p,v)=>v*(FX[p.cur]||1);
 
-window.assetDlg=function(c){ BACK="list"; C=c; if(!C.assets) C.assets=[]; VIEW="list"; EDIT=null; draw(); const d=dlg(); if(!d.open) d.showModal(); if(typeof savLoad==="function") savLoad().catch(()=>{}); };
+window.assetDlg=function(c){ TGT=null; BACK="list"; C=c; if(!C.assets) C.assets=[]; VIEW="list"; EDIT=null; draw(); const d=dlg(); if(d.tagName==="DIALOG"&&!d.open) d.showModal(); if(typeof savLoad==="function") savLoad().catch(()=>{}); };
 /* 保單檢視／保險存摺用：儲蓄險解約金＋受益人表 */
 window.assetBookHTML=function(c){ const A=(c&&c.assets)||[]; if(!A.length) return ""; let tp=0,tg=0,td=0;
   const one=(x,L)=>`${E(x.n)}<small>（${E(x.r||"")}${x.m==="比例"&&x.v?"・"+E(x.v)+"%":x.m==="順位"&&x.v?"・第 "+E(x.v)+" 順位":x.m==="均分"&&L.length>1?"・均分":""}）</small>`;
@@ -93,6 +94,9 @@ window.assetBookHTML=function(c){ const A=(c&&c.assets)||[]; if(!A.length) retur
   return `<section class="asb"><h4>💰 儲蓄險・今年解約金與受益人</h4><table class="asb-t"><thead><tr><th>商品</th><th>年繳</th><th>累積已繳</th><th>今年解約金<br>（預定利率）</th><th>今年解約金<br>（宣告利率）</th><th>保本年度</th><th>受益人</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計（換算台幣）</td><td></td><td>NT$ ${FW(tp)}</td><td>NT$ ${FW(tg)}</td><td class="dv">NT$ ${FW(td)}</td><td colspan="2"></td></tr></tfoot></table><p class="asb-n">預定利率解約金為保單保證；宣告利率解約金依目前宣告利率推算，非保證。標「估算」的保單沒有填解約金表，由保費與利率推估。實際以保險公司資料為準。</p></section>`; };
 window.assetDeathSA=function(c){ const me=String((c&&c.name)||"").trim(); return ((c&&c.assets)||[]).reduce((t,p)=>{ const ins=String(p.ins||"").trim(); if(ins&&ins!==me&&!/本人/.test(ins)) return t;
   let v=N(p.sa); if(/繳清/.test(p.st||"")){ const yr=polYearNow(p), x=calc(p,yr).rows[yr-1]; v=x?Math.max(x.G,x.D):0; } return t+twd(p,v); },0); };
+window.clientViewIn=function(el,c){ TGT=el; C=c; if(!C.assets) C.assets=[]; VIEW="cv"; drawCV(); if(typeof savLoad==="function") savLoad().catch(()=>{}); };
+window.assetIn=function(el,c){ TGT=el; BACK="list"; C=c; if(!C.assets) C.assets=[]; VIEW="list"; EDIT=null; draw(); if(typeof savLoad==="function") savLoad().catch(()=>{}); };
+window.asTargetOff=function(){ TGT=null; };
 window.assetSummary=function(c){ const A=(c&&c.assets)||[]; if(!A.length) return ""; let tg=0,td=0; A.forEach(p=>{ const t=polYearNow(p); const x=calc(p,t).rows[t-1]; if(x){ tg+=twd(p,x.G); td+=twd(p,x.D); } }); return `儲蓄險 ${A.length} 張・今年解約金約 NT$ ${FW(td)}`; };
 
 function draw(){ const d=dlg(); d.innerHTML=`<div class="as-w">${VIEW==="edit"?formHTML():VIEW==="table"?tableHTML():listHTML()}</div>`; wire(d); }
@@ -171,7 +175,7 @@ function printTb(){ const el=document.getElementById("as-print"); if(!el) return
 
 function wire(d){
   d.onclick=e=>{ const t=e.target.closest("button"); if(!t) return; const ds=t.dataset;
-    if("asClose" in ds){ d.close(); return; }
+    if("asClose" in ds){ d.close&&d.close(); return; }
     if("asNew" in ds){ EDIT={i:null,p:blank()}; VIEW="edit"; draw(); setTimeout(()=>{ const n=$q(d,"#as-name"); n&&n.focus(); },50); return; }
     if(ds.asEd!=null){ EDIT={i:+ds.asEd,p:JSON.parse(JSON.stringify(C.assets[+ds.asEd]))}; ["death","mat","live"].forEach(b=>{ EDIT.p.ben=EDIT.p.ben||{}; EDIT.p.ben[b]=EDIT.p.ben[b]||[]; }); EDIT.p.cv=EDIT.p.cv||[]; [1,3,5,10,20].forEach(t=>{ if(!EDIT.p.cv.some(x=>N(x.t)===t)) EDIT.p.cv.push({t,v:""}); }); EDIT.p.cv.sort((a,b)=>N(a.t)-N(b.t)); VIEW="edit"; draw(); return; }
     if(ds.asDel!=null){ const p=C.assets[+ds.asDel]; if(confirm(`確定刪除「${p.name||"這張儲蓄險"}」？`)){ C.assets.splice(+ds.asDel,1); save(); draw(); } return; }
@@ -206,7 +210,7 @@ function polRowHTML(r,k){ const p=(typeof P!=="undefined")&&r.i!=null?P[r.i]:nul
   else nm="（資料庫找不到）";
   const meta=[r.plan,r.amt?F(r.amt)+" 元":"",r.y].filter(Boolean).join("・");
   return `<div class="cv-pol"><div><b>${E(nm)}</b><small>${E(co)}${ty?`・${E(ty)}`:""}${meta?`・${E(meta)}`:""}</small></div><div class="cv-pp" data-cvp="${k}">${r.pa>0?`<b>${F(r.pa)}</b> 元`:'<span class="as-note">計算中…</span>'}</div></div>`; }
-window.clientView=function(c){ C=c; if(!C.assets) C.assets=[]; const d=dlg(); VIEW="cv"; drawCV(); if(!d.open) d.showModal(); if(typeof savLoad==="function") savLoad().catch(()=>{}); };
+window.clientView=function(c){ TGT=null; C=c; if(!C.assets) C.assets=[]; const d=dlg(); VIEW="cv"; drawCV(); if(d.tagName==="DIALOG"&&!d.open) d.showModal(); if(typeof savLoad==="function") savLoad().catch(()=>{}); };
 function drawCV(){ const d=dlg(); const c=C; const rows=c.rows||[];
   const isProp=r=>r.proj!=null||(r.i!=null&&typeof P!=="undefined"&&P[r.i]&&P[r.i].prop)||(r.cust&&r.cust.prop);
   const med=[],prp=[]; rows.forEach((r,k)=>(isProp(r)?prp:med).push([r,k]));
@@ -251,6 +255,10 @@ function renderCover(c,d,o){ const box=d.querySelector("#cv-cover"); if(!box||!o
     return `<div class="${cls}"><small>${n}${u?`（${u}）`:""}</small><b>${v?F(v)+" 元":"沒有"}</b>${sub}</div>`; }).join("");
   const its=M.items||{}; const det=Object.keys(its).filter(k=>(its[k]||[]).length).map(k=>`<details class="cv-det"><summary>${COVG[k]||k}（${its[k].length} 項）</summary>${its[k].map(x=>`<div class="cv-it"><span>${E(x.n)}<small>${E(x.pol)}</small></span><b>${x.A!=null?F(x.A)+" 元":"依條款"}${x.f?`<small>${E(x.f)}</small>`:""}</b></div>`).join("")}</details>`).join("");
   const ed=`<details class="cv-need"${wasOpen?" open":""}><summary>⚙ 調整建議額度（只套用在這位客戶）</summary><div class="cv-nd">${NEEDK.map(([k,n,u])=>`<label><span>${n}</span><input type="number" min="0" step="any" data-need="${k}" value="${u==="萬"?nd[k]/1e4:nd[k]}"><i>${u}</i></label>`).join("")}</div><button type="button" class="btn ghost sm" data-need-reset>恢復預設值</button><p class="as-note">預設是一般參考值（日額 3,000、實支 20 萬、癌症／重大傷病 100 萬、失能 300 萬、長照每月 3 萬、身故 300 萬）；保單檢視的儀表板也用同一組數字。</p></details>`;
+  { const ks=["day","misc","cancer","major","disab","ltc","death"], nm={day:"住院日額",misc:"實支",cancer:"癌症",major:"重大傷病",disab:"失能",ltc:"長照",death:"身故"};
+    const ax=ks.map(k=>{ const v=(+M[k]||0)+(k==="death"?sa:0), t=nd[k]||0; return {k,n:nm[k],r:t?Math.min(1,v/t):1}; });
+    const score=Math.round(ax.reduce((a,x)=>a+x.r,0)/ax.length*100); c.cvs={score,gap,at:Date.now()}; try{ save(); }catch(e){}
+    document.dispatchEvent(new CustomEvent("cv-score",{detail:{id:c.id,score,gap,ax}})); }
   box.innerHTML=`<p class="cv-gapl">${gap?`<b class="bad">${gap} 項低於建議額度</b>・`:""}${ok} 項已足夠</p><div class="as-sum cv-cov">${tiles}</div>${ed}${det}<p class="as-note">依網站整理的條款與目前保額加總（同類型多張保單相加），實際以保單條款為準；「沒有」代表目前保單裡沒有這類給付，可以當缺口參考。</p>`; }
 async function fillPrem(c,d){ let tot=0, miss=0; const rows=c.rows||[];
   for(let k=0;k<rows.length;k++){ const r=rows[k]; const cell=d.querySelector(`[data-cvp="${k}"]`); let v=+r.pa||0;
@@ -263,8 +271,8 @@ async function fillPrem(c,d){ let tot=0, miss=0; const rows=c.rows||[];
   const t=d.querySelector("#cv-tot"); if(t) t.innerHTML=tot?`NT$ ${F(tot)}${miss?`<small>另 ${miss} 張無法自動算</small>`:""}`:"—"; }
 function wireCV(d){
   d.onclick=e=>{ const t=e.target.closest("button"); if(!t) return; const ds=t.dataset;
-    if("asClose" in ds){ d.close(); return; }
-    if(ds.cvGo){ const id=C.id; if(ds.cvGo==="asset"){ VIEW="list"; draw(); return; } d.close(); if(ds.cvGo==="key"){ if(typeof KCUR!=="undefined") KCUR=id; save(); location.hash="#key"; } else { if(typeof CALC_SRC!=="undefined"){ CALC_SRC=id; try{ localStorage.setItem(KEY+":calc-src",id); }catch(e){} } location.hash="#calc"; } return; }
+    if("asClose" in ds){ d.close&&d.close(); return; }
+    if(ds.cvGo){ const id=C.id; if(ds.cvGo==="asset"){ VIEW="list"; draw(); return; } d.close&&d.close(); if(ds.cvGo==="key"){ if(typeof KCUR!=="undefined") KCUR=id; save(); location.hash="#key"; } else { if(typeof CALC_SRC!=="undefined"){ CALC_SRC=id; try{ localStorage.setItem(KEY+":calc-src",id); }catch(e){} } location.hash="#calc"; } return; }
     if(ds.cvTb!=null){ TB.sel=ds.cvTb; TB.cur=C.assets[+ds.cvTb].cur==="台幣"?"twd":"orig"; VIEW="table"; BACK="cv"; draw(); return; }
     if(ds.cvbAdd){ const [i,b]=ds.cvbAdd.split(":"); const p=C.assets[+i]; p.ben[b].push({n:"",r:b==="death"?"子女":"本人",m:"均分",v:""}); save(); drawCV(); return; }
     if(ds.cvbDel){ const [i,b,j]=ds.cvbDel.split(":"); C.assets[+i].ben[b].splice(+j,1); save(); drawCV(); return; }
@@ -298,6 +306,6 @@ window.mcDemo=function(){ if(typeof KC==="undefined") return; const ex=KC.find(c
      ben:{death:[{n:"範例・王太太",r:"配偶",m:"順位",v:"1"},{n:"範例・王小寶",r:"子女",m:"順位",v:"2"}],mat:[{n:"範例・王大明",r:"本人",m:"均分",v:""}],live:[{n:"範例・王大明",r:"本人",m:"均分",v:""}]}},
     {name:"台幣增額終身壽險（範例・未填解約金表）",co:"範例人壽",cur:"台幣",pr:2,dr:"",eff:"114/05/19",yrs:20,prem:120000,sa:3000000,age:12,sex:"男",st:"正常",own:"範例・王大明",ins:"範例・王小寶",lv:false,cv:[],
      ben:{death:[{n:"範例・王大明",r:"父母",m:"均分",v:""},{n:"範例・王太太",r:"父母",m:"均分",v:""},{n:"範例・王小美",r:"兄弟姊妹",m:"均分",v:""}],mat:[{n:"範例・王小寶",r:"本人",m:"均分",v:""}],live:[{n:"範例・王小寶",r:"本人",m:"均分",v:""}]}}]};
-  KC.unshift(c); if(typeof KCUR!=="undefined") KCUR=c.id; save(); if(typeof renderClients==="function") renderClients(); if(typeof toast==="function") toast("✓ 已加入範例客戶「範例・王大明」，點客戶卡片就能看總覽"); setTimeout(()=>window.clientView(c),300); };
+  KC.unshift(c); if(typeof KCUR!=="undefined") KCUR=c.id; save(); if(typeof renderClients==="function") renderClients(); if(typeof toast==="function") toast("✓ 已加入範例客戶「範例・王大明」"); setTimeout(()=>{ if(window.mcOpen) mcOpen(c.id); else window.clientView(c); },300); };
 document.addEventListener("click",e=>{ if(e.target.closest("#mc-demo")) window.mcDemo(); });
 })();
