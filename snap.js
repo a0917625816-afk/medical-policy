@@ -5,7 +5,7 @@
    2. 暫用：複製辨識指令 → 把照片和指令貼到 ChatGPT → 把回傳的結果貼回來。 */
 (function(){
 const SNAP_API_KEY="snap-api"; const SNAP_MAX=10;
-const SNAP_API_DEF="";  /* 正式中繼站網址（Google Apps Script 網頁應用程式），開通後填入 */
+const SNAP_API_DEF="https://script.google.com/macros/s/AKfycbxP1h9c4mRHy7AV6cRlAaT4wLWQbmEidWMNCVCzpcRYoXXwGAW0Iw7fkpFyna65AKCt1w/exec";  /* 正式中繼站網址（Google Apps Script 網頁應用程式），開通後填入 */
 const snapApi=()=>{ try{ return localStorage.getItem(SNAP_API_KEY)||SNAP_API_DEF; }catch(e){ return SNAP_API_DEF; } };
 let SN={step:1,imgs:[],rows:[],who:{name:"",s:"",birth:"",age:0},cid:""};
 const $s=q=>document.getElementById(q);
@@ -85,7 +85,7 @@ function load(j){ let o=j; if(typeof j==="string"){ const m=j.match(/\{[\s\S]*\}
   if(!SN.rows.length) throw new Error("結果裡沒有保單"); SN.step=2; render(); }
 async function runAI(){ const api=snapApi(); const b=$s("sn-go");
   if(!api){ const d=document.querySelector(".sn-alt"); if(d){ d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"}); } return; }
-  b.disabled=true; b.textContent="AI 辨識中…（約 10～30 秒）";
+  b.disabled=true; b.textContent="AI 辨識中…（約 15～40 秒）";
   try{ const r=await fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:"lighthouse-snap",prompt:PROMPT,images:SN.imgs})}); if(!r.ok) throw new Error("辨識服務回應錯誤 "+r.status); const tx=await r.text(); let ej=null; try{ ej=JSON.parse(tx); }catch(e){} if(ej&&ej.error) throw new Error(ej.error); load(tx); }
   catch(e){ alert("辨識失敗："+e.message); b.disabled=false; b.textContent="🤖 開始 AI 辨識"; } }
 function save(){ let c=KC.find(x=>x.id===SN.cid);
