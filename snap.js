@@ -61,14 +61,15 @@ function v2(){ const w=SN.who; const opts=KC.map(c=>`<option value="${c.id}" ${c
     <label>年齡<input id="sn-age" type="number" min="0" max="99" value="${w.age||""}" class="${w.age?"":"warn"}"></label></div>
    <h4 class="sn-h">📋 辨識結果（共 ${SN.rows.length} 張：主約 ${SN.rows.filter(r=>!/附/.test(r.kind)).length}／附約 ${SN.rows.filter(r=>/附/.test(r.kind)).length}）</h4>
    ${SN.rows.map((r,k)=>{ const c=r.cands[r.sel]; const [cl,ct]=c?conf(c.sc):["lo","找不到"]; const low=r.sure==="low";
-    return `<article class="sn-row sn-${cl}"><div class="sn-l"><span class="sn-kind ${/附/.test(r.kind)?"r":"m"}">${/附/.test(r.kind)?"附約":"主約"}</span><b>${esc(r.company||"")}</b>
+    return `<article class="sn-row sn-${r.manual&&c?"hi":cl}"><button type="button" class="kdel sm sn-del" data-del="${k}" aria-label="刪除這一列" title="刪除這一列">✕</button><div class="sn-l"><span class="sn-kind ${/附/.test(r.kind)?"r":"m"}">${/附/.test(r.kind)?"附約":"主約"}</span><b>${esc(r.company||"")}</b>
       <div class="sn-f">${esc(r.name||"（沒讀到名稱）")}</div><div class="sn-f">代號：${esc(r.code||"—")}</div>
       <label class="sn-f ${low||!r.amount?"warn":""}">保額<input data-amt="${k}" value="${esc(r.amount||"")}"></label>
       <label class="sn-f ${low&&r.plan?"warn":""}">計劃<input data-plan="${k}" value="${esc(r.plan||"")}"></label>
       <div class="sn-f">投保日：${esc(r.date||"—")}</div></div>
-     <div class="sn-m"><small>比對到的資料庫商品</small>${c?`<b>${esc(P[c.i].name)}</b>${P[c.i].codes&&P[c.i].codes.length?`<span class="cd">${esc(P[c.i].codes[0])}</span>`:""}<span class="sn-cf ${cl}">${ct}（${Math.round(c.sc*100)}%）</span>`:`<b>找不到相符商品</b><span class="sn-cf lo">請手動搜尋</span>`}
+     <div class="sn-m"><small>比對到的資料庫商品</small>${c?`<b>${esc(P[c.i].name)}</b>${P[c.i].codes&&P[c.i].codes.length?`<span class="cd">${esc(P[c.i].codes[0])}</span>`:""}${r.manual?`<span class="sn-man">已手動選定</span>`:`<span class="sn-cf ${cl}">${ct}（${Math.round(c.sc*100)}%）</span>`}`:`<b>找不到相符商品</b><span class="sn-cf lo">請手動搜尋</span>`}
       ${r.cands.length>1||cl!=="hi"?`<details ${cl!=="hi"?"open":""}><summary>前三名候選商品</summary>${r.cands.map((x,j)=>{ const [c2,t2]=conf(x.sc); return `<label class="sn-cand"><input type="radio" name="sn-c${k}" data-row="${k}" value="${j}" ${j===r.sel?"checked":""}><span>${esc(P[x.i].name)}</span><i class="sn-cf ${c2}">${Math.round(x.sc*100)}%</i></label>`; }).join("")}
-        <label class="sn-cand"><input type="radio" name="sn-c${k}" data-row="${k}" value="-1" ${r.sel===-1?"checked":""}><span>不要存這一列</span></label></details>`:""}</div></article>`; }).join("")}
+        <label class="sn-cand"><input type="radio" name="sn-c${k}" data-row="${k}" value="-1" ${r.sel===-1?"checked":""}><span>不要存這一列</span></label></details>`:""}<div class="sn-srch"><input type="search" data-q="${k}" placeholder="🔍 不對？輸入商品名稱或代號換一張" value="${esc(r.q||"")}" autocomplete="off"><div class="sn-hits" data-hits="${k}"></div></div></div></article>`; }).join("")}
+   <button type="button" class="btn ghost sn-addrow" id="sn-addrow">＋ 新增一列（辨識漏掉的保單）</button>
    <div class="sn-act"><button type="button" class="btn ghost" id="sn-back">← 重拍</button><button type="button" class="btn sn-go" id="sn-save">✓ 確認存入建檔</button></div></section>`; }
 function v3(){ const n=SN.saved||{n:0,m:0,r:0};
   return `<section class="sn-card sn-done"><div class="sn-ok">✓</div><h3>建檔完成！</h3><p>已加入 <b>${n.n}</b> 張保單（主約 ${n.m}／附約 ${n.r}）</p>
@@ -102,7 +103,15 @@ function bind(){
   const go=$s("sn-go"); if(go) go.onclick=runAI;
   const cp=$s("sn-copy"); if(cp) cp.onclick=async()=>{ try{ await navigator.clipboard.writeText(PROMPT); cp.textContent="✓ 已複製，貼到 ChatGPT"; }catch(e){ prompt("請手動複製以下指令：",PROMPT); } };
   const rd=$s("sn-read"); if(rd) rd.onclick=()=>{ try{ load($s("sn-json").value); }catch(e){ alert("讀不到結果，請確認貼上的是 ChatGPT 回傳的整段文字。（"+e.message+"）"); } };
-  document.querySelectorAll("#snap-box [data-row]").forEach(x=>x.onchange=()=>{ SN.rows[+x.dataset.row].sel=+x.value; render(); });
+  document.querySelectorAll("#snap-box [data-row]").forEach(x=>x.onchange=()=>{ const r=SN.rows[+x.dataset.row]; r.sel=+x.value; r.manual=false; render(); });
+  document.querySelectorAll("#snap-box [data-del]").forEach(b=>b.onclick=()=>{ SN.rows.splice(+b.dataset.del,1); render(); });
+  const ar=$s("sn-addrow"); if(ar) ar.onclick=()=>{ SN.rows.push({kind:"附約",company:"",name:"",code:"",amount:"",plan:"",years:"",date:"",sure:"low",cands:[],sel:-1,manual:true}); render(); setTimeout(()=>{ const q=document.querySelector(`#snap-box [data-q="${SN.rows.length-1}"]`); if(q){ q.scrollIntoView({behavior:"smooth",block:"center"}); q.focus(); } },60); };
+  document.querySelectorAll("#snap-box [data-q]").forEach(inp=>{ const k=+inp.dataset.q; const box=document.querySelector(`#snap-box [data-hits="${k}"]`);
+    const show=()=>{ const q=inp.value.trim(); SN.rows[k].q=q; if(q.length<2){ box.innerHTML=""; return; } const qu=q.toUpperCase().replace(/\s/g,""); const nq=nrm(q);
+      const hit=[]; for(const p of P){ const byCode=(p.codes||[]).some(c=>c.toUpperCase()===qu); const nm=nrm(p.name); const byName=nq.length>=2&&nm.includes(nq); const raw=p.name.includes(q); if(byCode||byName||raw){ hit.push({p,s:(byCode?3:0)+(raw?2:0)+(byName?1:0)+(p.e?0:0.5)+(SN.rows[k].company&&coMatch(p,SN.rows[k].company)===1?1.5:0)}); } if(hit.length>400) break; }
+      hit.sort((a,b)=>b.s-a.s); box.innerHTML=hit.slice(0,8).map(({p})=>`<button type="button" class="sn-hit" data-pick="${p.i}"><b>${esc(p.name)}</b><small>${esc(CO[p.co]||"")}${p.codes&&p.codes.length?"・代號 "+esc(p.codes[0]):""}・${p.form===0?"主約":"附約"}${p.e?"・已停售":"・現售"}</small></button>`).join("")||`<small class="fine">找不到，換個關鍵字試試</small>`;
+      box.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.pick, r=SN.rows[k]; r.cands=[{i,sc:1}].concat((r.cands||[]).filter(c=>c.i!==i)).slice(0,3); r.sel=0; r.manual=true; r.q=""; if(!r.name) r.name=P[i].name; r.kind=P[i].form===0?"主約":"附約"; if(!r.company) r.company=CO[P[i].co]||""; render(); }); };
+    inp.oninput=show; if(inp.value) show(); });
   document.querySelectorAll("#snap-box [data-amt]").forEach(x=>x.onchange=()=>{ SN.rows[+x.dataset.amt].amount=x.value; });
   document.querySelectorAll("#snap-box [data-plan]").forEach(x=>x.onchange=()=>{ SN.rows[+x.dataset.plan].plan=x.value; });
   const cid=$s("sn-cid"); if(cid) cid.onchange=()=>{ SN.cid=cid.value; const c=KC.find(x=>x.id===SN.cid); if(c){ SN.who.name=c.name; SN.who.s=c.s; SN.who.age=c.age; } render(); };
