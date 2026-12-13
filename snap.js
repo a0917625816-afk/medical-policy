@@ -5,6 +5,8 @@
    2. 暫用：複製辨識指令 → 把照片和指令貼到 ChatGPT → 把回傳的結果貼回來。 */
 (function(){
 const SNAP_API_KEY="snap-api"; const SNAP_MAX=10;
+const SNAP_API_DEF="";  /* 正式中繼站網址（Google Apps Script 網頁應用程式），開通後填入 */
+const snapApi=()=>{ try{ return localStorage.getItem(SNAP_API_KEY)||SNAP_API_DEF; }catch(e){ return SNAP_API_DEF; } };
 let SN={step:1,imgs:[],rows:[],who:{name:"",s:"",birth:"",age:0},cid:""};
 const $s=q=>document.getElementById(q);
 const PROMPT=`你是台灣保險保單辨識助手。請讀取我附上的保單／建議書照片（可能有多頁），只回傳一段 JSON，不要任何說明文字，不要用程式碼框。
@@ -38,7 +40,7 @@ function parseAmt(a){ const s=String(a||"").replace(/,/g,""); const m=s.match(/(
 function steps(){ return `<ol class="sn-steps">${["拍照","辨識確認","完成"].map((t,k)=>`<li class="${SN.step>k+1?"done":SN.step===k+1?"on":""}"><b>${SN.step>k+1?"✓":k+1}</b><span>${t}</span></li>`).join("")}</ol>`; }
 function render(){ const box=$s("snap-box"); if(!box) return; if(typeof P==="undefined"||!P.length){ box.innerHTML=`<p class="fine">資料載入中…</p>`; setTimeout(render,600); return; }
   box.innerHTML=`<div class="sn">${steps()}<div class="sn-body">${SN.step===1?v1():SN.step===2?v2():v3()}</div></div>`; bind(); }
-function v1(){ const api=localStorage.getItem(SNAP_API_KEY)||"";
+function v1(){ const api=snapApi();
   return `<section class="sn-card sn-cam"><div class="sn-tip">📷 對準<b>保單首頁</b>或<b>契約內容頁</b>（有主約、附約、保額那一頁），可以連拍多頁</div>
     <label class="sn-shot"><input type="file" accept="image/*" capture="environment" multiple id="sn-cap" hidden><span class="sn-big">📸</span><b>拍照</b></label>
     <div class="sn-thumbs">${SN.imgs.map((m,k)=>`<figure><img src="${m}" alt="第 ${k+1} 頁"><figcaption>${k+1}</figcaption><button type="button" data-rm="${k}" aria-label="刪除第 ${k+1} 頁">✕</button></figure>`).join("")}${SN.imgs.length<SNAP_MAX?`<label class="sn-add"><input type="file" accept="image/*" multiple id="sn-pick" hidden>＋<small>相簿上傳</small></label>`:""}</div>
@@ -81,10 +83,10 @@ function load(j){ let o=j; if(typeof j==="string"){ const m=j.match(/\{[\s\S]*\}
   SN.who={name:ins.name||"",s:/女/.test(ins.gender)?"女":"男",birth:ins.birth||"",age:by?now.getFullYear()-by-((now.getMonth()+1)*100+now.getDate()<(+(String(ins.birth).match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/)||[0,0,0])[1])*100+(+(String(ins.birth).match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/)||[0,0,0])[2])?1:0):0};
   SN.rows=(o.policies||[]).map(r=>{ const cands=matchRow(r); return Object.assign({},r,{cands,sel:cands.length?0:-1}); });
   if(!SN.rows.length) throw new Error("結果裡沒有保單"); SN.step=2; render(); }
-async function runAI(){ const api=localStorage.getItem(SNAP_API_KEY); const b=$s("sn-go");
+async function runAI(){ const api=snapApi(); const b=$s("sn-go");
   if(!api){ const d=document.querySelector(".sn-alt"); if(d){ d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"}); } return; }
   b.disabled=true; b.textContent="AI 辨識中…（約 10～30 秒）";
-  try{ const r=await fetch(api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:PROMPT,images:SN.imgs})}); if(!r.ok) throw new Error("辨識服務回應錯誤 "+r.status); load(await r.text()); }
+  try{ const r=await fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:"lighthouse-snap",prompt:PROMPT,images:SN.imgs})}); if(!r.ok) throw new Error("辨識服務回應錯誤 "+r.status); const tx=await r.text(); let ej=null; try{ ej=JSON.parse(tx); }catch(e){} if(ej&&ej.error) throw new Error(ej.error); load(tx); }
   catch(e){ alert("辨識失敗："+e.message); b.disabled=false; b.textContent="🤖 開始 AI 辨識"; } }
 function save(){ let c=KC.find(x=>x.id===SN.cid);
   const nm=($s("sn-nm")||{}).value||SN.who.name, s=($s("sn-s")||{}).value||SN.who.s, age=+(($s("sn-age")||{}).value)||SN.who.age||30;
