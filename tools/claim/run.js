@@ -4,7 +4,7 @@ const CASES=JSON.parse(process.argv[2]);
 p.on('pageerror',e=>console.log('ERR',e.message));
 await p.goto('http://localhost:8765/index.html',{waitUntil:'load'});await p.waitForFunction(()=>typeof P!=='undefined'&&P.length>1000,null,{timeout:60000});
 const out=await p.evaluate(async(CASES)=>{ const res=[];
- for(const c of CASES){ const pol=P.find(x=>x.name===c.name); if(!pol){res.push({c:c.id,err:'no pol'});continue;}
+ for(const c of CASES){ const pol=c.i!=null?P[c.i]:P.find(x=>x.name===c.name); if(!pol){res.push({c:c.id,err:'no pol'});continue;}
   const n=Math.floor(pol.i/200); const X=pol.hd?(await loadShard(n)||{})[pol.i]:null; const R=pol.hr?((await loadRate(n))||{})[pol.i]:null;
   if(!X){res.push({c:c.id,err:'no X'});continue;}
   if(X._surg===undefined){X._surg=null; if(needSurgX(X)){const sj=await loadSurg(n); X._surg=sj&&sj[pol.i]||null;}}
