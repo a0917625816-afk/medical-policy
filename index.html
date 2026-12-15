@@ -521,7 +521,7 @@ mark.hl{background:#fde2e1;color:#9b1c1c;border-radius:3px;padding:0 2px;font-we
 .kline{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1.5fr) minmax(0,1fr) 120px 76px;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);position:relative}
 .kline.rider{background:var(--bg);padding-left:38px}.kline.rider::before{content:"";position:absolute;left:20px;top:0;bottom:50%;width:10px;border-left:2px solid var(--line);border-bottom:2px solid var(--line);border-bottom-left-radius:8px}
 .kn{display:grid;gap:3px;min-width:0}.kn b{font-size:1rem;line-height:1.4}.kn small{color:var(--muted);font-size:.78rem}
-.ktag{justify-self:start;font-size:.72rem;font-weight:800;padding:1px 8px;border-radius:6px}.ktag.m{background:var(--accent);color:var(--accent-ink)}.ktag.r{background:var(--accent-soft);color:var(--accent)}
+.ktag{justify-self:start;font-size:.72rem;font-weight:800;padding:1px 8px;border-radius:6px}.kfm{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.kfm select.ksel{appearance:none!important;-webkit-appearance:none!important;border:0!important;cursor:pointer;font:800 .74rem/1.5 inherit!important;padding:2px 10px!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;box-shadow:none!important;border-radius:6px!important;background-image:none!important}.kfm select.ksel.m{background:var(--accent)!important;color:var(--accent-ink)!important}.kfm select.ksel.r{background:var(--accent-soft)!important;color:var(--accent)!important}.kfm select.kmv{font:700 .74rem/1.5 inherit!important;color:var(--muted)!important;background:transparent!important;border:1px dashed var(--line,#ccc)!important;border-radius:8px!important;padding:1px 6px!important;width:auto!important;max-width:20em;height:auto!important;min-height:0!important;box-shadow:none!important;cursor:pointer}.ktag.m{background:var(--accent);color:var(--accent-ink)}.ktag.r{background:var(--accent-soft);color:var(--accent)}
 .kf{display:grid;gap:8px;min-width:0}.kf label{display:grid;gap:3px;min-width:0}
 .kdate small.fine,.kdate small.limn{font-size:.7rem;line-height:1.35}.kf small,.kprem small{font-size:.72rem;color:var(--muted);font-weight:700}
 .kf select,.kamt input,.kdate input{box-sizing:border-box;width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);font-weight:700}
@@ -1533,7 +1533,7 @@ html.cd-lock{overflow:hidden}
 .rva-prem{font-size:14px}
 .rv.cust .rv-biz{display:none!important}.rv.cust .rvg-p{font-size:14px}.rv.cust .rvg-h b{font-size:16.5px}.rv.cust .rv-h{font-size:23px}.rv.cust .rvc-n b{font-size:21px}.rv.cust .rvg-v{font-size:17px}
 .rv-disc{margin:0}
-@media print{body.rv-printing{background:#fff!important;background-image:none!important}body.rv-printing header:not(.bk-hd),body.rv-printing nav,body.rv-printing footer:not(.bk-ft),body.rv-printing .dock,body.rv-printing .intro,body.rv-printing .rv-in,body.rv-printing .rv-bar,body.rv-printing .fab,body.rv-printing section[data-view]:not([data-view="rv"]){display:none!important}body.rv-printing:not(.rv-pbook) .rv-pg{display:block!important;break-after:page}body.rv-printing:not(.rv-pbook) .rv-pg[data-pg="book"]{display:none!important}body.rv-printing .rv-pg:last-child{break-after:auto}body.rv-printing .rv-more{display:block}body.rv-printing .rv-more>*{display:block}body.rv-printing .rvg,body.rv-printing .rvc,body.rv-printing .rva{break-inside:avoid;box-shadow:none}@page{size:A4;margin:10mm}}
+@media print{body.rv-printing{background:#fff!important;background-image:none!important}body.rv-printing header:not(.bk-hd),body.rv-printing nav,body.rv-printing footer:not(.bk-ft),body.rv-printing .dock,body.rv-printing .intro,body.rv-printing .rv-in,body.rv-printing .rv-bar,body.rv-printing .fab,body.rv-printing section[data-view]:not([data-view="rv"]){display:none!important}body.rv-printing:not(.rv-pbook) .rv-pg{display:none!important}body.rv-printing:not(.rv-pbook) .rv-pg.cur{display:block!important}body.rv-printing:not(.rv-pbook) .rv-pg[data-pg="book"]{display:none!important}body.rv-printing .rv-pg:last-child{break-after:auto}body.rv-printing .rv-more{display:block}body.rv-printing .rv-more>*{display:block}body.rv-printing .rvg,body.rv-printing .rvc,body.rv-printing .rva{break-inside:avoid;box-shadow:none}@page{size:A4;margin:10mm}}
 .bk-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:-4px 0 10px}
 .bk{--nv:#1d3567;--pk:#e8496f;background:#fff;color:#1d2b4a;border:2.5px solid var(--nv);border-radius:4px;padding:8px;display:grid;gap:8px;font-size:13.5px;max-width:1500px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .bk-hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media (max-width:760px){.bk-hd{grid-template-columns:1fr}}
@@ -3895,7 +3895,7 @@ function kcNew(name){ const c={id:"k"+Date.now().toString(36),name:name||"",s:"�
 function kcCur(){ let c=KC.find(x=>x.id===KCUR); if(!c) c=KC[0]||kcNew(""); KCUR=c.id; return c; }
 const kName=c=>c.name||"未命名客戶";
 const kgid=()=>"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-const kForm=r=>r.proj!=null?0:r.cust?(+r.cust.form||0):(P[r.i]?P[r.i].form:0);
+const kForm=r=>r.proj!=null?0:r.cust?(+r.cust.form||0):(r.fm!=null?+r.fm:(P[r.i]?P[r.i].form:0));
 const kCoKey=r=>r.proj!=null?("專:"+(PROJ[r.proj]||{}).co):r.cust?("自:"+(r.cust.co||"自己輸入")):(P[r.i]?P[r.i].co:"");
 const kIsProp=r=>r.proj!=null?true:r.cust?!!r.cust.prop:!!(P[r.i]&&P[r.i].prop);
 const kCoName=r=>r.proj!=null?((PROJ[r.proj]||{}).co||"產險專案"):r.cust?(r.cust.co||"自己輸入"):(CO[P[r.i].co]||P[r.i].co);
@@ -3992,9 +3992,9 @@ async function kRows(c,opts){
   box.innerHTML=G.map((g,gi0)=>{ const noMain=!g.main, gi=gIdx[g.g]-1; const head=(gi0===0||G[gi0-1].prop!==g.prop)?`<h4 class="kcat ${g.prop?"p":"l"}"><span>${g.prop?"產物保單":"壽險保單"}</span><small>${g.prop?nP:nL} 張</small></h4>${tabsHTML(!!g.prop)}`:"";
     return `${head}<section class="kpol ${g.prop?"isprop":""}${ts[g.prop?"p":"l"]===g.g?"":" khide"}" data-g="${g.g}">
       <header class="kpol-h"><span class="kbadge">${esc(kInitial(g.co))}</span><div class="kpol-t"><b>${esc(g.co)}</b><small>${g.prop?"產險":"壽險"}保單 ${gi+1}・${g.main?"主約":"沒有主約"}${g.rows.length>1?`＋${g.rows.length-(g.main?1:0)} 張附約`:""}</small></div><div class="kpol-sum"><small>這張保單年繳</small><b data-gsum>…</b></div><button type="button" class="kdel" data-rmg="${g.g}" title="刪除整張保單" aria-label="刪除整張保單">✕</button></header>
-      ${noMain?`<p class="kwarn">⚠ 附約要掛在同公司的主約下，請刪除後重新從主約開始選</p>`:""}
+      ${noMain?`<p class="kwarn">⚠ 這張保單還沒有主約：可以把其中一項改成「主約」，或用「掛在」把附約移到其他保單。</p>`:""}
       ${g.rows.map(x=>`<div class="kline ${kForm(x.r)===0?"main":"rider"}" data-k="${x.k}">
-        <div class="kn"><span class="ktag ${kForm(x.r)===0?"m":"r"}">${FORM_LAB[kForm(x.r)]||"主約"}</span><b>${esc(x.r.proj!=null?(PROJ[x.r.proj]||{}).name:x.r.cust?x.r.cust.name:P[x.r.i].name)}</b><small>${x.r.proj!=null?`現售專案・DM 計劃`:x.r.cust?`自己輸入・${(x.r.cust.items||[]).length} 個給付項目`:TYPE_INFO[P[x.r.i].type].n}</small></div>
+        <div class="kn"><span class="kfm">${x.r.proj!=null?`<span class="ktag m">主約</span>`:`<select class="ktag ksel ${kForm(x.r)===0?"m":"r"}" data-fm="${x.k}" aria-label="主約或附約">${FORM_LAB.map((t,fi)=>`<option value="${fi}"${fi===kForm(x.r)?" selected":""}>${t} ▾</option>`).join("")}</select>`}${kForm(x.r)!==0&&G.length>1?`<select class="kmv" data-mv="${x.k}" aria-label="掛在哪張保單">${G.filter(o=>!!o.prop===!!g.prop).map(o=>`<option value="${o.g}"${o.g===g.g?" selected":""}>掛在：主約${CN(gIdx[o.g])}・${esc(o.co)}${o.main?"・"+esc((o.main.r.proj!=null?((PROJ[o.main.r.proj]||{}).name||""):o.main.r.cust?o.main.r.cust.name:P[o.main.r.i].name)||"").slice(0,12):"（沒有主約）"}</option>`).join("")}</select>`:""}</span><b>${esc(x.r.proj!=null?(PROJ[x.r.proj]||{}).name:x.r.cust?x.r.cust.name:P[x.r.i].name)}</b><small>${x.r.proj!=null?`現售專案・DM 計劃`:x.r.cust?`自己輸入・${(x.r.cust.items||[]).length} 個給付項目`:TYPE_INFO[P[x.r.i].type].n}</small></div>
         <div class="kf" data-c="plan"></div><div class="kf" data-c="y"></div>
         <div class="kprem"><small>年繳保費</small><span data-c="prem">…</span></div>
         <div class="kx">${x.r.cust?`<button type="button" class="kedit" data-ed="${x.k}">修改</button>`:""}${kForm(x.r)!==0||g.rows.length===1?`<button type="button" class="kdel sm" data-rm="${x.k}" aria-label="刪除">✕</button>`:""}</div></div>`).join("")}
@@ -4003,6 +4003,10 @@ async function kRows(c,opts){
   if(only!=="l"&&typeof carRowsWire==="function") carRowsWire(c,box,()=>kRows(c,opts));
   box.querySelectorAll("[data-ktab]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.kk; ts[k]=b.dataset.ktab; box.querySelectorAll(`[data-kk="${k}"]`).forEach(x=>x.classList.toggle("cur",x===b)); G.filter(g=>(k==="p")===!!g.prop).forEach(g=>{ const sec=box.querySelector(`.kpol[data-g="${g.g}"]`); if(sec) sec.classList.toggle("khide",g.g!==ts[k]); }); }));
   box.querySelectorAll("[data-ktadd]").forEach(b=>b.addEventListener("click",()=>kPick(c,b.dataset.ktadd==="p"?{prop:true}:{})));
+  box.querySelectorAll("[data-fm]").forEach(el=>el.addEventListener("change",()=>{ const r=c.rows[+el.dataset.fm]; if(!r) return; const v=+el.value;
+    if(r.cust){ r.cust=Object.assign({},r.cust,{form:v}); } else { if(P[r.i]&&P[r.i].form===v) delete r.fm; else r.fm=v; }
+    kcSave(); kRows(c,opts); }));
+  box.querySelectorAll("[data-mv]").forEach(el=>el.addEventListener("change",()=>{ const r=c.rows[+el.dataset.mv]; if(!r) return; r.g=el.value; kcSave(); kRows(c,opts); }));
   box.querySelectorAll("[data-rm]").forEach(b=>b.addEventListener("click",()=>{ const bf=c.rows.slice(); c.rows.splice(+b.dataset.rm,1); kcSave(); kRows(c,opts); kUndo(c,bf,"已刪除 1 項"); }));
   box.querySelectorAll("[data-rmg]").forEach(b=>b.addEventListener("click",()=>{ const g=b.dataset.rmg; const n=c.rows.filter(r=>r.g===g).length; if(n>1&&!confirm(`這張保單有 ${n} 項（主約＋附約），確定整張刪除？`)) return; const bf=c.rows.slice(); c.rows=c.rows.filter(r=>r.g!==g); kcSave(); kRows(c,opts); kUndo(c,bf,`已刪除整張保單（${n} 項）`); }));
   box.querySelectorAll("[data-ed]").forEach(b=>b.addEventListener("click",()=>kCustOpen(c,+b.dataset.ed)));
@@ -4190,7 +4194,7 @@ function renderRv(){
     <div class="rv-pols">${G.length?G.map((g,gi)=>`<div class="rv-chip ${g.prop?"p":""}"><span class="rv-chip-l">${String.fromCharCode(65+gi)}</span><span><b>${esc(rowName((g.main||g.rows[0]).r))}</b><small>${esc(g.co)}${g.rows.length>1?`・含 ${g.rows.length-1} 個附約`:""}</small></span><button type="button" class="rv-x" data-rvdel="${g.g}" aria-label="刪除這張保單">✕</button></div>`).join(""):`<p class="fine">還沒有保單，按「＋ 壽險保單」開始加入。</p>`}</div>
   </div>
   <div class="rv-bar"><div class="rv-tabs" role="tablist">${[["book","① 保險存摺"],["dash","② 儀表板"],["claim","③ 理賠試算"],["all","④ 總覽"]].map(([k,t])=>`<button type="button" role="tab" data-rvpg="${k}" aria-selected="${RV_PG===k}">${t}</button>`).join("")}</div>
-    <div class="rv-mode"><button type="button" class="rv-show-btn" id="rv-show">▶ 展示模式</button><button type="button" class="rv-pr" id="rv-print">${RV_PG==="book"?"🖨 列印存摺":"🖨 列印報告"}</button><button type="button" class="rv-pr" id="rv-pdf">${RV_PG==="book"?"⬇ 下載存摺 PDF":"⬇ 下載報告 PDF"}</button></div></div>
+    <div class="rv-mode"><button type="button" class="rv-show-btn" id="rv-show">▶ 展示模式</button><button type="button" class="rv-pr" id="rv-print">🖨 列印${RV_PGN[RV_PG]||"這頁"}</button><button type="button" class="rv-pr" id="rv-pdf">⬇ 下載${RV_PGN[RV_PG]||"這頁"} PDF</button></div></div>
   <div class="rv-pages" id="rv-pages">${c.rows.length?`<p class="fine rv-wait">計算中…</p>`:`<div class="kempty"><b>先加入保單</b><span>上面輸入客戶資料、按「＋ 壽險保單」搜尋商品名稱或代號加入，儀表板、理賠試算、總覽就會自動算出來。</span></div>`}</div>
   <p class="fine rv-disc">本頁依公開條款與網站預設情境估算，僅供保障檢視與溝通參考；實際理賠以保單條款與保險公司審核為準。</p></div>`;
   const re=()=>{ kcSave(); renderRv(); };
@@ -4219,7 +4223,7 @@ async function rvPdf(c,btn){
   const off=document.createElement("div"); off.style.cssText="position:fixed;left:-10000px;top:0;width:900px;background:#fff;padding:24px";
   const d=new Date(); const ds=`民國 ${d.getFullYear()-1911} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`;
   const rv=document.getElementById("rv"); off.className=rv?rv.className:"rv";
-  off.innerHTML=`<div style="margin-bottom:12px"><h2 style="margin:0">${esc(c.name||"客戶")} 保單檢視報告</h2><p class="fine" style="margin:4px 0 0">${esc(c.s)}・${+c.age||0} 歲・${ds}</p></div>`+[...pg.querySelectorAll(".rv-pg:not([data-pg=\"book\"])")].map(p=>`<div class="rv-pg cur" style="margin-bottom:24px">${p.innerHTML}</div>`).join("")+`<p class="fine">本報告依公開條款與網站預設情境估算，僅供保障檢視與溝通參考；實際理賠以保單條款與保險公司審核為準。</p>`;
+  off.innerHTML=`<div style="margin-bottom:12px"><h2 style="margin:0">${esc(c.name||"客戶")} 保單檢視・${esc(RV_PGN[RV_PG]||"")}</h2><p class="fine" style="margin:4px 0 0">${esc(c.s)}・${+c.age||0} 歲・${ds}</p></div>`+[...pg.querySelectorAll(`.rv-pg[data-pg="${RV_PG}"]`)].map(p=>`<div class="rv-pg cur" style="margin-bottom:24px">${p.innerHTML}</div>`).join("")+`<p class="fine">本報告依公開條款與網站預設情境估算，僅供保障檢視與溝通參考；實際理賠以保單條款與保險公司審核為準。</p>`;
   off.querySelectorAll("details").forEach(x=>x.open=true);
   document.body.appendChild(off);
   try{ await propLoadH2P(); const {jsPDF}=window.jspdf; const pdf=new jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
@@ -4232,7 +4236,7 @@ async function rvPdf(c,btn){
         const h=Math.min(cv.height-sy,Math.floor(room)); const sc=document.createElement("canvas"); sc.width=cv.width; sc.height=h; sc.getContext("2d").drawImage(cv,0,sy,cv.width,h,0,0,cv.width,h);
         pdf.addImage(sc.toDataURL("image/jpeg",0.88),"JPEG",M,y,CW,h*mmPerPx); y+=h*mmPerPx+2; sy+=h; first=false; }
       cv.width=cv.height=0; }
-    await pdfSave(pdf,`${c.name||"客戶"}_保單檢視報告.pdf`); }
+    await pdfSave(pdf,`${c.name||"客戶"}_保單檢視_${RV_PGN[RV_PG]||"報告"}.pdf`); }
   catch(e){ console.error(e); alert("下載 PDF 失敗，可以改用「列印」再選「另存為 PDF」。"); }
   finally{ off.remove(); btn.disabled=false; btn.textContent=t0; } }
 /* ===== 保險存摺：一頁式保障摘要（可單獨列印／下載） ===== */
@@ -4294,7 +4298,8 @@ async function rvBookCanvas(){ const el=document.getElementById("rv-book"); if(!
 
 /* 展示模式：全螢幕一頁一頁給客戶看 */
 const RV_PGS=[["book","保險存摺"],["dash","保障儀表板"],["claim","理賠試算"],["all","保單總覽"]];
-function rvGo(k){ RV_PG=k; rvSave(); document.querySelectorAll("#rv [data-rvpg]").forEach(z=>z.setAttribute("aria-selected",z.dataset.rvpg===k)); document.querySelectorAll("#rv .rv-pg").forEach(p=>p.classList.toggle("cur",p.dataset.pg===k)); { const bp=document.getElementById("rv-print"), bd=document.getElementById("rv-pdf"); if(bp&&!bp.disabled) bp.textContent=k==="book"?"🖨 列印存摺":"🖨 列印報告"; if(bd&&!bd.disabled) bd.textContent=k==="book"?"⬇ 下載存摺 PDF":"⬇ 下載報告 PDF"; }
+const RV_PGN={book:"存摺",dash:"儀表板",claim:"理賠試算",all:"總覽"};
+function rvGo(k){ RV_PG=k; rvSave(); document.querySelectorAll("#rv [data-rvpg]").forEach(z=>z.setAttribute("aria-selected",z.dataset.rvpg===k)); document.querySelectorAll("#rv .rv-pg").forEach(p=>p.classList.toggle("cur",p.dataset.pg===k)); { const bp=document.getElementById("rv-print"), bd=document.getElementById("rv-pdf"); if(bp&&!bp.disabled) bp.textContent="🖨 列印"+(RV_PGN[k]||"這頁"); if(bd&&!bd.disabled) bd.textContent="⬇ 下載"+(RV_PGN[k]||"這頁")+" PDF"; }
   const i=RV_PGS.findIndex(x=>x[0]===k); const n=document.getElementById("rv-shnav"); if(n){ n.querySelector(".t").textContent=`${i+1} / ${RV_PGS.length}　${RV_PGS[i][1]}`; n.querySelector("[data-d='-1']").disabled=i===0; n.querySelector("[data-d='1']").disabled=i===RV_PGS.length-1; }
   const rv=document.getElementById("rv"); if(rv&&rv.classList.contains("show")) rv.scrollTop=0; }
 function rvShowFit(){ const rv=document.getElementById("rv"), bk=document.getElementById("rv-book"); if(!rv||!bk) return; bk.style.zoom=""; if(!rv.classList.contains("show")) return; const w=bk.scrollWidth; const avail=rv.clientWidth-40; if(w>avail) bk.style.zoom=(avail/w).toFixed(3); }
@@ -4483,12 +4488,12 @@ async function kClaimRun(c){
 
 /* ---------- 客戶連結：把建檔內容編進網址，客戶打開直接套用 ---------- */
 function kcEncode(c){ try{ if(!c.rows.length) return "";
-  const rows=c.rows.map(r=>r.proj!=null?["p",r.proj,r.plan||0,r.g]:r.cust?["c",r.cust,r.g]:["i",P[r.i]?P[r.i].vers[0].id:"",r.plan||"",r.amt||0,r.y||"",r.g,r.pj||"",r.d||""]).filter(r=>r[0]!=="i"||r[1]);
+  const rows=c.rows.map(r=>r.proj!=null?["p",r.proj,r.plan||0,r.g]:r.cust?["c",r.cust,r.g]:["i",P[r.i]?P[r.i].vers[0].id:"",r.plan||"",r.amt||0,r.y||"",r.g,r.pj||"",r.d||"",r.fm!=null?r.fm:""]).filter(r=>r[0]!=="i"||r[1]);
   const j={n:c.name||"",s:c.s,a:c.age,r:rows,sim:SIM,cars:(c.cars||[]).map(x=>({name:x.name,kind:x.kind,y:x.y,prem:x.prem,items:x.items,cs:x.cs}))};
   return btoa(unescape(encodeURIComponent(JSON.stringify(j)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }catch(e){ return ""; } }
 function kcDecode(s){ try{ s=s.replace(/-/g,"+").replace(/_/g,"/"); const j=JSON.parse(decodeURIComponent(escape(atob(s)))); if(!j||!j.r) return null;
   const byId={}; P.forEach(p=>byId[p.vers[0].id]=p.i);
-  const rows=j.r.map(r=>{ if(r[0]==="p"&&PROJ[r[1]]) return {proj:r[1],plan:r[2]||0,g:r[3]||kgid()}; if(r[0]==="c"&&r[1]) return {cust:r[1],g:r[2]||kgid()}; if(r[0]==="i"&&byId[r[1]]!=null) return {i:byId[r[1]],plan:r[2]||"",amt:r[3]||0,y:r[4]||"",g:r[5]||kgid(),pj:r[6]||"",d:r[7]||""}; return null; }).filter(Boolean);
+  const rows=j.r.map(r=>{ if(r[0]==="p"&&PROJ[r[1]]) return {proj:r[1],plan:r[2]||0,g:r[3]||kgid()}; if(r[0]==="c"&&r[1]) return {cust:r[1],g:r[2]||kgid()}; if(r[0]==="i"&&byId[r[1]]!=null) return {i:byId[r[1]],plan:r[2]||"",amt:r[3]||0,y:r[4]||"",g:r[5]||kgid(),pj:r[6]||"",d:r[7]||"",...(r[8]!==""&&r[8]!=null?{fm:+r[8]}:{})}; return null; }).filter(Boolean);
   return {name:j.n||"",s:j.s==="女"?"女":"男",age:j.a==null||j.a===""?30:Math.max(0,Math.min(110,+j.a)),rows,sim:j.sim&&typeof j.sim==="object"?j.sim:null,cars:Array.isArray(j.cars)?j.cars:[]}; }catch(e){ return null; } }
 function kcImport(code){ const d=kcDecode(code); if(!d){ toast("連結內容無法讀取"); return false; }
   const same=KC.find(x=>x.name===d.name&&JSON.stringify(x.rows)===JSON.stringify(d.rows));
@@ -4731,7 +4736,7 @@ async function propHTML(c,o){
     const isCust=!!r.cust, isPj=r.proj!=null; const p=isCust||isPj?null:P[r.i];
     const name=isPj?((projCust(r)||{}).name||"產險專案"):isCust?(r.cust.name||"自己輸入的保單"):p.name;
     const co=isPj?"產險專案":isCust?(r.cust.co||"自己輸入"):(CO[p.co]||p.co);
-    const form=isCust||isPj?"":p.form===0?"主約":"附約"; const tn=p&&TYPE_INFO[p.type]?TYPE_INFO[p.type].n:(isPj?"產險":"自訂");
+    const form=isCust||isPj?"":kForm(r)===0?"主約":"附約"; const tn=p&&TYPE_INFO[p.type]?TYPE_INFO[p.type].n:(isPj?"產險":"自訂");
     const pv=K_PV.get(r)||{}; const prem=isCust?(+r.cust.prem||0):isPj?(((projCust(r,c.age,c.s)||{}).prem)||0):(pv.prem||0); if(prem>0) tot+=prem; else miss++;
     const amtTxt=pv.amt>0?(pv.unit?`${fmtN(pv.amt)} 單位`:`${fmtN(pv.amt)} 元`):(pv.plan||r.plan||"");
     const cat=isPj||(p&&p.prop)?"prop":"life"; if(prem>0) catTot[cat]+=prem;
