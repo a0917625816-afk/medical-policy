@@ -58,7 +58,7 @@ html.mpg-on #mpGate{display:flex;visibility:visible}
   else show();
 })();
 </script>
-<script async src="https://cashflowtw.com/bao/sync.js?v=4"></script>
+<script async src="https://cashflowtw.com/bao/sync.js?v=5"></script>
 <script>
 /* 直接打開保單大全（書籤、手機桌面捷徑）時，還沒連上百寶箱帳號就提醒一下：按一下回百寶箱拿同步通行證，客戶資料就會在每台裝置同步 */
 (function(){
@@ -964,6 +964,8 @@ section[data-view="savd"],#savd-box,#sv-det,#savd-box .cx-step,#savd-box details
 .sh-card h4{margin:0;display:flex;align-items:center;gap:8px;font-size:1rem}.sh-card h4 span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink,#1f3b5a);color:#fff;font-size:.8rem}
 .sh-card label{display:grid;gap:4px}.sh-card label>span{font-size:.85rem;color:var(--muted)}
 .sh-card input,.sh-card select,.sh-card textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg,#fff);color:inherit}
+.sh-tmp{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;padding-top:8px;border-top:1px dashed #e8d6c2}
+.kdraft{background:#FFF4DF;border:2px dashed #F0B46A;border-radius:16px;padding:12px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px}.kdraft span{color:#7a6248;font-size:.92em}.kdraft div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sh-links{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .sh-ths{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sh-th{display:grid;gap:3px;padding:6px;border:2px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;text-align:center;font:inherit;color:inherit}
@@ -3890,10 +3892,16 @@ if((location.hash.slice(1)||"")==="scen") renderScen();
 const KC_KEY=KEY+":clients", KC_CUR=KEY+":client-cur";
 let KC=[]; try{KC=JSON.parse(localStorage.getItem(KC_KEY))||[]}catch(e){}
 let KCUR=null; try{KCUR=localStorage.getItem(KC_CUR)}catch(e){}
-function kcSave(){ try{localStorage.setItem(KC_KEY,JSON.stringify(KC)); localStorage.setItem(KC_CUR,KCUR||"");}catch(e){} const t=document.getElementById("k-saved"); if(t){t.textContent="✓ 已自動儲存"; clearTimeout(kcSave._t); kcSave._t=setTimeout(()=>{t.textContent="";},1500);} }
+/* 臨時建議書：只存在這台裝置（mpdraft 開頭不會同步），不進「我的客戶」，只留最新一份 */
+const KDRAFT_KEY="mpdraft-v1";
+try{ const d=JSON.parse(localStorage.getItem(KDRAFT_KEY)); if(d&&d.id){ d.tmp=1; KC=KC.filter(x=>x.id!==d.id); KC.push(d); } }catch(e){}
+function kcDraft(){ return KC.find(x=>x.tmp); }
+function kcDraftNew(){ KC=KC.filter(x=>!x.tmp); const c={id:"t"+Date.now().toString(36),tmp:1,name:"",s:"男",age:30,rows:[]}; KC.push(c); KCUR=c.id; kcSave(); return c; }
+function kcDraftKeep(c){ delete c.tmp; c.id="k"+Date.now().toString(36); KC=KC.filter(x=>x!==c); KC.unshift(c); KCUR=c.id; kcSave(); return c; }
+function kcSave(){ try{localStorage.setItem(KC_KEY,JSON.stringify(KC.filter(x=>!x.tmp))); const d=KC.find(x=>x.tmp); if(d) localStorage.setItem(KDRAFT_KEY,JSON.stringify(d)); else localStorage.removeItem(KDRAFT_KEY); localStorage.setItem(KC_CUR,KCUR||"");}catch(e){} const t=document.getElementById("k-saved"); if(t){t.textContent="✓ 已自動儲存"; clearTimeout(kcSave._t); kcSave._t=setTimeout(()=>{t.textContent="";},1500);} }
 function kcNew(name){ const c={id:"k"+Date.now().toString(36),name:name||"",s:"男",age:30,rows:[]}; KC.unshift(c); KCUR=c.id; kcSave(); return c; }
 function kcCur(){ let c=KC.find(x=>x.id===KCUR); if(!c) c=KC[0]||kcNew(""); KCUR=c.id; return c; }
-const kName=c=>c.name||"未命名客戶";
+const kName=c=>c.tmp?("📝 臨時建議書"+(c.name?"（"+c.name+"）":"")):(c.name||"未命名客戶");
 const kgid=()=>"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const kForm=r=>r.proj!=null?0:r.cust?(+r.cust.form||0):(r.fm!=null?+r.fm:(P[r.i]?P[r.i].form:0));
 const kCoKey=r=>r.proj!=null?("專:"+(PROJ[r.proj]||{}).co):r.cust?("自:"+(r.cust.co||"自己輸入")):(P[r.i]?P[r.i].co:"");
@@ -3926,15 +3934,18 @@ function renderKey(){
       <button type="button" class="linkbtn" id="k-del">刪除這位客戶</button>
       </details>
     </aside>
-    <div class="kmain">
+    <div class="kmain">${c.tmp?`<div class="kdraft"><b>📝 這是臨時建議書</b><span>不會存進「我的客戶」，也不會同步到其他裝置；只保留最新一份，下次可從「試算表・建議書」再打開。</span><div><button type="button" class="btn" id="kd-sheet">看建議書 ›</button><button type="button" class="btn ghost" id="kd-keep">存成正式客戶</button><button type="button" class="linkbtn" id="kd-new">清空，重開一份</button></div></div>`:""}
       <div id="k-rows"></div>
       <div class="kadd"><button type="button" class="kbig" id="k-add"><span class="kplus">＋</span><span><b>新增壽險保單</b><small>人壽公司：先選主約，再加附約</small></span></button><button type="button" class="kbig prop" id="k-addp"><span class="kplus">＋</span><span><b>新增產物保單</b><small>產險公司：意外險、傷害醫療、旅平等</small></span></button><button type="button" class="kbig alt" id="k-cust"><span class="kplus">✎</span><span><b>自己輸入</b><small>舊保單、資料庫找不到的保單</small></span></button></div>
       <div id="k-prem"></div>
       <div id="k-claim"></div>
       <div id="k-sum"></div>
-      <div class="kgo"><button type="button" class="btn" id="k-save">✓ 建檔完成，存到我的客戶</button><button type="button" class="btn ghost" id="k-go">去理賠試算 ›</button><span class="fine">建檔內容會自動存在這台裝置；按「建檔完成」會帶你到「我的客戶」，之後點「建檔修改」就能接著改。</span></div>
+      <div class="kgo"><button type="button" class="btn" id="k-save">${c.tmp?"✓ 完成，去看建議書":"✓ 建檔完成，存到我的客戶"}</button><button type="button" class="btn ghost" id="k-go">去理賠試算 ›</button><span class="fine">建檔內容會自動存在這台裝置；按「建檔完成」會帶你到「我的客戶」，之後點「建檔修改」就能接著改。</span></div>
     </div></div>`;
   const $k=id=>document.getElementById(id);
+  if(c.tmp){ $k("kd-sheet").addEventListener("click",()=>{ SH_CID=c.id; location.hash="#sheet"; });
+    $k("kd-keep").addEventListener("click",()=>{ if(!c.name){ const nm=prompt("這位客戶叫什麼名字？",""); if(!nm||!nm.trim()) return; c.name=nm.trim(); } kcDraftKeep(c); toast("已存進「我的客戶」"); renderKey(); });
+    $k("kd-new").addEventListener("click",()=>{ if(c.rows.length&&!confirm("確定清空這份臨時建議書，重新開一份？")) return; kcDraftNew(); renderKey(); }); }
   $k("k-cl").addEventListener("change",e=>{ if(e.target.value==="__new") kcNew(""); else KCUR=e.target.value; kcSave(); renderKey(); });
   $k("k-name").addEventListener("input",e=>{ c.name=e.target.value.trim(); kcSave(); kClOpt(c); });
   window.kAgeHint=()=>{ const h=document.getElementById("k-agehint"); if(!h) return; const bd=rocD(c.bd); if(!bd){ h.innerHTML=`<small>⚠ 沒填出生日期：每張保單都用上面的年齡算保費。已投保的舊保單，請填出生日期，會自動依投保日期算出當時的投保年齡。</small>`; return; }
@@ -3948,8 +3959,8 @@ function renderKey(){
   $k("k-newc").addEventListener("click",()=>{ kcNew(""); renderKey(); setTimeout(()=>{ const n=document.getElementById("k-name"); if(n) n.focus(); },50); });
   $k("k-clear").addEventListener("click",()=>{ if(!c.rows.length) return; if(confirm(`確定清除「${kName(c)}」的全部保單？\n（這會同步清掉「我的客戶」裡這位客戶的保單；10 秒內可以按「復原」）`)){ const bf=c.rows.slice(); c.rows=[]; kcSave(); kRows(c); kUndo(c,bf,`已清除 ${bf.length} 項保單`); } });
   $k("k-del").addEventListener("click",()=>{ if(confirm(`確定刪除客戶「${kName(c)}」？`)){ KC=KC.filter(x=>x.id!==c.id); KCUR=KC[0]?KC[0].id:null; kcSave(); renderKey(); } });
-  $k("k-bk").addEventListener("click",()=>{ const codes=KC.filter(x=>x.rows.length||x.name).map(x=>kcEncode(x)).filter(Boolean); if(!codes.length&&!KC.some(x=>x.assets&&x.assets.length)){ toast("還沒有客戶資料可以備份"); return; }
-    const ext=KC.filter(x=>(x.assets&&x.assets.length)||x.bd).map(x=>({n:x.name||"",s:x.s,age:x.age,bd:x.bd||"",a:x.assets||[]})); const txt=JSON.stringify({app:"醫療險保單大全",v:2,date:new Date().toISOString().slice(0,10),codes,ext},null,1);
+  $k("k-bk").addEventListener("click",()=>{ const codes=KC.filter(x=>!x.tmp&&(x.rows.length||x.name)).map(x=>kcEncode(x)).filter(Boolean); if(!codes.length&&!KC.some(x=>x.assets&&x.assets.length)){ toast("還沒有客戶資料可以備份"); return; }
+    const ext=KC.filter(x=>!x.tmp&&(x.assets&&x.assets.length)||x.bd).map(x=>({n:x.name||"",s:x.s,age:x.age,bd:x.bd||"",a:x.assets||[]})); const txt=JSON.stringify({app:"醫療險保單大全",v:2,date:new Date().toISOString().slice(0,10),codes,ext},null,1);
     if(window.claude){ copyText(txt,$k("k-bk-out"),`✓ 這個預覽版無法下載檔案，已複製 ${codes.length} 位客戶的備份內容，請貼到記事本存成 .json 檔；正式網站可直接下載。`); return; }
     const blob=new Blob([txt],{type:"application/json"});
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`客戶保單備份-${new Date().toISOString().slice(0,10)}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
@@ -3967,7 +3978,7 @@ function renderKey(){
   $k("k-add").addEventListener("click",()=>kPick(c,{}));
   $k("k-addp").addEventListener("click",()=>kPick(c,{prop:true}));
   $k("k-cust").addEventListener("click",()=>kCustOpen(c,null));
-  $k("k-save").addEventListener("click",()=>{ if(!c.name&&!c.rows.length){ toast("先填客戶姓名或加一張保單，再按建檔完成"); return; } if(!c.name){ const nm=prompt("這位客戶叫什麼名字？（之後在「我的客戶」用名字找）",""); if(nm&&nm.trim()){ c.name=nm.trim(); } } kcSave(); MC_HL=c.id; MC_OPEN=MC_HL; MC_TAB="ov"; mcSaveOpen(); location.hash="#mine"; toast(`✓ 已存到「我的客戶」：${kName(c)}`); });
+  $k("k-save").addEventListener("click",()=>{ if(c.tmp){ SH_CID=c.id; location.hash="#sheet"; return; } if(!c.name&&!c.rows.length){ toast("先填客戶姓名或加一張保單，再按建檔完成"); return; } if(!c.name){ const nm=prompt("這位客戶叫什麼名字？（之後在「我的客戶」用名字找）",""); if(nm&&nm.trim()){ c.name=nm.trim(); } } kcSave(); MC_HL=c.id; MC_OPEN=MC_HL; MC_TAB="ov"; mcSaveOpen(); location.hash="#mine"; toast(`✓ 已存到「我的客戶」：${kName(c)}`); });
   $k("k-go").addEventListener("click",()=>{ CALC_SRC=c.id; try{localStorage.setItem(KEY+":calc-src",CALC_SRC)}catch(e){} location.hash="#calc"; });
   kRows(c);
 }
@@ -4582,7 +4593,7 @@ function renderClients(){
   const box=document.getElementById("mc-list"); if(!box) return;
   const qEl=document.getElementById("mc-q"); const q=(qEl&&qEl.value.trim().toLowerCase())||"";
   const hl=t=>{ if(!q) return esc(t); const i=t.toLowerCase().indexOf(q); return i<0?esc(t):esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length)); };
-  const L=KC.filter(c=>c.rows.length||c.name).filter(c=>{ if(!q) return true; if((c.name||"").toLowerCase().includes(q)) return true; return c.rows.some(r=>mcName(r).toLowerCase().includes(q)); });
+  const L=KC.filter(c=>!c.tmp&&(c.rows.length||c.name)).filter(c=>{ if(!q) return true; if((c.name||"").toLowerCase().includes(q)) return true; return c.rows.some(r=>mcName(r).toLowerCase().includes(q)); });
   const n=document.getElementById("mc-n"); if(n) n.textContent=q?`${L.length} 位符合`:`共 ${L.length} 位客戶`;
   const addCard=q?"":`<button type="button" class="mc-addc" id="mc-addc"><span class="kplus">＋</span><b>新增客戶</b><small>建立新客戶，開始建檔保單</small></button>`;
   if(MC_OPEN){ const oc=KC.find(x=>x.id===MC_OPEN); if(oc){ renderClientPage(box,oc); return; } MC_OPEN=null; }
@@ -4806,12 +4817,13 @@ function shSave(o){ try{ sessionStorage.setItem(PROP_KEY+":sheet",JSON.stringify
 function renderSheet(){
   const box=document.getElementById("sheet-box"); if(!box) return;
   const ok=KC.filter(c=>c.rows.length||(c.cars||[]).length);
-  if(!ok.length){ box.innerHTML=`<div class="sh-empty">${PP_IMG("warm","clip","sh-empty-im")}<h3>還沒有可以試算的客戶</h3><p>先到「建檔」輸入客戶的年齡、性別，再加入壽險、產險或車險保單，回到這裡就能看保費試算、挑風格、產生精美建議書。</p><a class="btn" href="#key">前往建檔</a></div>`; return; }
+  if(!ok.length){ box.innerHTML=`<div class="sh-empty">${PP_IMG("warm","clip","sh-empty-im")}<h3>還沒有可以試算的客戶</h3><p>先到「建檔」輸入客戶的年齡、性別，再加入壽險、產險或車險保單，回到這裡就能看保費試算、挑風格、產生精美建議書。</p><a class="btn" href="#key">前往建檔</a> <button type="button" class="btn ghost" id="sh-tmp0">📝 開一份臨時建議書</button><p class="fine">臨時建議書不會存進「我的客戶」，適合先試算給客戶看。</p></div>`; box.querySelector("#sh-tmp0").addEventListener("click",()=>shTmpOpen()); return; }
   if(!SH_CID||!ok.find(c=>c.id===SH_CID)) SH_CID=(ok.find(c=>c.id===KCUR)||ok[0]).id;
   const o=shState(); const opts=sel=>Object.entries(PROP_CASE_DEF).map(([k,t])=>`<option value="${k}" ${k===sel?"selected":""}>${esc(t)}</option>`).join("");
   box.innerHTML=`<div class="sh-grid"><aside class="sh-side">
     <div class="sh-card"><h4><span>1</span>選客戶</h4><select id="sh-c">${ok.map(c=>`<option value="${c.id}" ${c.id===SH_CID?"selected":""}>${esc(kName(c))}・${c.age} 歲${esc(c.s)}・${c.rows.length+(c.cars||[]).length} 張</option>`).join("")}</select>
-      <div class="sh-links"><button type="button" class="linkbtn" id="sh-edit">✎ 修改這位客戶的保單</button><a class="linkbtn" href="#key" id="sh-new">＋ 新增客戶</a></div></div>
+      <div class="sh-links"><button type="button" class="linkbtn" id="sh-edit">${(KC.find(c=>c.id===SH_CID)||{}).tmp?"✎ 修改這份臨時建議書":"✎ 修改這位客戶的保單"}</button><a class="linkbtn" href="#key" id="sh-new">＋ 新增客戶</a></div>
+      <div class="sh-tmp"><button type="button" class="linkbtn" id="sh-tmp">${(KC.find(c=>c.id===SH_CID)||{}).tmp?"📝 清空，重開一份":kcDraft()?"📝 打開臨時建議書":"📝 開一份臨時建議書（不存客戶）"}</button>${(KC.find(c=>c.id===SH_CID)||{}).tmp?`<button type="button" class="linkbtn" id="sh-keep">⭳ 存成正式客戶</button>`:""}</div></div>
     <div class="sh-card"><h4><span>2</span>選風格</h4><div class="sh-ths">${SH_TH.map(([k,n,d])=>`<button type="button" class="sh-th ${k===o.theme?"on":""}" data-th="${k}"><span class="sh-th-im sh-th-${k}">${k==="nordic"?"<i></i><i></i><i></i><b>建議書</b>":PP_IMG(k,"hero","")}</span><b>${n}</b><small>${d}</small></button>`).join("")}</div></div>
     <div class="sh-card"><h4><span>3</span>封面資料</h4>
       <label><span>客戶稱呼</span><input type="text" id="sh-name" placeholder="例如 王先生"></label>
@@ -4828,7 +4840,9 @@ function renderSheet(){
   const setName=()=>{ const c=cur(); $s("sh-name").value=c&&c.name?c.name+(c.s==="女"?" 小姐":" 先生"):""; }; setName();
   const read=()=>({name:$s("sh-name").value.trim(),ag:$s("sh-ag").value.trim(),tel:$s("sh-tel").value.trim(),note:$s("sh-note").value.trim(),c1:$s("sh-c1").value,c2:$s("sh-c2").value,theme:(box.querySelector(".sh-th.on")||{}).dataset?.th||"warm"});
   const upd=(wait)=>{ clearTimeout(SH_T); SH_T=setTimeout(()=>shPreview(cur(),read()),wait||0); };
-  $s("sh-c").addEventListener("change",e=>{ SH_CID=e.target.value; setName(); upd(); });
+  $s("sh-c").addEventListener("change",e=>{ SH_CID=e.target.value; renderSheet(); });
+  $s("sh-tmp").addEventListener("click",()=>{ const c=cur(); if(c&&c.tmp){ if(c.rows.length&&!confirm("確定清空這份臨時建議書，重新開一份？")) return; kcDraftNew(); location.hash="#key"; return; } shTmpOpen(); });
+  if($s("sh-keep")) $s("sh-keep").addEventListener("click",()=>{ const c=cur(); if(!c.name){ const nm=prompt("這位客戶叫什麼名字？",""); if(!nm||!nm.trim()) return; c.name=nm.trim(); } kcDraftKeep(c); SH_CID=c.id; toast("已存進「我的客戶」"); renderSheet(); });
   $s("sh-edit").addEventListener("click",()=>{ KCUR=SH_CID; kcSave(); location.hash="#key"; });
   $s("sh-new").addEventListener("click",e=>{ e.preventDefault(); kcNew(""); kcSave(); location.hash="#key"; });
   box.querySelectorAll(".sh-th").forEach(b=>b.addEventListener("click",()=>{ box.querySelectorAll(".sh-th").forEach(x=>x.classList.toggle("on",x===b)); upd(); }));
@@ -4839,6 +4853,7 @@ function renderSheet(){
   if(!box._rz){ box._rz=1; addEventListener("resize",shZoom); }
   upd();
 }
+function shTmpOpen(){ const d=kcDraft(); if(d&&d.rows.length){ SH_CID=d.id; renderSheet(); return; } const c=d||kcDraftNew(); KCUR=c.id; kcSave(); location.hash="#key"; toast("填好年齡、性別，加入保單後按「完成，去看建議書」"); }
 function shZoom(){ const w=document.getElementById("sh-prev-w"), pv=document.getElementById("sheet-prev"); if(!w||!pv) return; pv.style.zoom=Math.min(1,(w.clientWidth-24)/794).toFixed(3); }
 async function shPreview(c,o){ if(!c) return; const seq=++SH_SEQ; shSave(o);
   await propCalcPV(c); if(seq!==SH_SEQ) return;
