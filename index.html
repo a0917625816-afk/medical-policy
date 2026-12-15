@@ -58,7 +58,28 @@ html.mpg-on #mpGate{display:flex;visibility:visible}
   else show();
 })();
 </script>
-<script async src="https://cashflowtw.com/bao/sync.js?v=1"></script>
+<script async src="https://cashflowtw.com/bao/sync.js?v=2"></script>
+<script>
+/* 直接打開保單大全（書籤、手機桌面捷徑）時，還沒連上百寶箱帳號就提醒一下：按一下回百寶箱拿同步通行證，客戶資料就會在每台裝置同步 */
+(function(){
+  var inFrame=false; try{inFrame=window.top!==window}catch(e){inFrame=true}
+  if(inFrame) return;
+  function has(){try{return !!localStorage.getItem('bsync-tok')}catch(e){return true}}
+  function hidden(){try{return +localStorage.getItem('bsync-hide')>Date.now()}catch(e){return false}}
+  function show(){
+    if(has()||hidden()||document.getElementById('bsyncLink')) return;
+    var b=document.createElement('div'); b.id='bsyncLink'; b.setAttribute('role','status');
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));margin:0 auto;max-width:560px;z-index:2147481000;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#fff8ee;border:2px solid #f0b37a;box-shadow:0 8px 24px rgba(0,0,0,.18);font:600 15px/1.5 system-ui,sans-serif;color:#5a3a1e';
+    b.innerHTML='<span style="flex:1">☁ 客戶資料還沒同步到你的百寶箱帳號，換手機或電腦會看不到。</span><button type="button" style="border:0;border-radius:999px;padding:8px 14px;background:#f07d2c;color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;white-space:nowrap">連上帳號</button><button type="button" aria-label="先不要" style="border:0;background:transparent;color:#a08868;font-size:22px;cursor:pointer;padding:0 4px">×</button>';
+    var bs=b.querySelectorAll('button');
+    bs[0].onclick=function(){location.href='https://cashflowtw.com/api/bao/mplink?back='+encodeURIComponent(location.origin+location.pathname+location.search)};
+    bs[1].onclick=function(){try{localStorage.setItem('bsync-hide',String(Date.now()+3*864e5))}catch(e){} b.remove()};
+    document.body.appendChild(b);
+  }
+  addEventListener('bsync-token',function(){var b=document.getElementById('bsyncLink'); if(b) b.remove()});
+  if(document.readyState==='complete') setTimeout(show,2500); else addEventListener('load',function(){setTimeout(show,2500)});
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="全台健康保險與傷害保險商品大全：收錄保發中心登錄的一萬多張保單，含已停售舊保單、所有條款版本、保單代號、白話解讀與台灣現況說明。">
 <style>[hidden]{display:none!important}body{margin:0;font-size:14px}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.sv-rt{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;background:#e6f0fb;color:#2b5c8f;font-size:.82em;font-weight:700}
