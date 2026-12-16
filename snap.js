@@ -38,10 +38,11 @@ function parseAmt(a){ const s=String(a||"").replace(/,/g,""); const m=s.match(/(
 
 /* ---------- 畫面 ---------- */
 function steps(){ return `<ol class="sn-steps">${["拍照","辨識確認","完成"].map((t,k)=>`<li class="${SN.step>k+1?"done":SN.step===k+1?"on":""}"><b>${SN.step>k+1?"✓":k+1}</b><span>${t}</span></li>`).join("")}</ol>`; }
-function render(){ const box=$s("snap-box"); if(!box) return; if(typeof P==="undefined"||!P.length){ box.innerHTML=`<p class="fine">資料載入中…</p>`; setTimeout(render,600); return; }
+function render(){ const box=$s("snap-box"); if(!box) return; if(window.SNAP_PRESET_CID&&typeof KC!=="undefined"){ const c=KC.find(x=>x.id===window.SNAP_PRESET_CID); window.SNAP_PRESET_CID=null; if(c&&SN.step===1&&!SN.imgs.length){ SN.cid=c.id; SN.who.name=c.name||""; SN.who.s=c.s||""; SN.who.age=c.age||0; } } if(typeof P==="undefined"||!P.length){ box.innerHTML=`<p class="fine">資料載入中…</p>`; setTimeout(render,600); return; }
   box.innerHTML=`<div class="sn">${steps()}<div class="sn-body">${SN.step===1?v1():SN.step===2?v2():v3()}</div></div>`; bind(); }
 function v1(){ const api=snapApi();
   return `<section class="sn-card sn-cam"><div class="sn-tip">📷 對準<b>保單首頁</b>或<b>契約內容頁</b>（有主約、附約、保額那一頁），可以連拍多頁</div>
+    ${(()=>{ const c=SN.cid&&typeof KC!=="undefined"&&KC.find(x=>x.id===SN.cid); return c?`<div class="sn-tip sn-to">👤 辨識後會存到客戶：<b>${esc(c.name||"未命名客戶")}</b>（下一步可以改）</div>`:""; })()}
     <label class="sn-shot"><input type="file" accept="image/*" capture="environment" multiple id="sn-cap" hidden><span class="sn-big">📸</span><b>拍照</b></label>
     <div class="sn-thumbs">${SN.imgs.map((m,k)=>`<figure><img src="${m}" alt="第 ${k+1} 頁"><figcaption>${k+1}</figcaption><button type="button" data-rm="${k}" aria-label="刪除第 ${k+1} 頁">✕</button></figure>`).join("")}${SN.imgs.length<SNAP_MAX?`<label class="sn-add"><input type="file" accept="image/*" multiple id="sn-pick" hidden>＋<small>相簿上傳</small></label>`:""}</div>
     <p class="fine">已拍 ${SN.imgs.length} / ${SNAP_MAX} 頁</p>
