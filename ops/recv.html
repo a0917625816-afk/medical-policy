@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>資料接收</title>
+<body style="font:20px sans-serif;padding:30px"><p id="s">等待資料…</p>
+<script>
+let parts=[],name='data.bin';
+addEventListener('message',e=>{
+  if(e.origin!=='https://finfo.tw')return;
+  const m=e.data||{};
+  if(m.t==='chunk'){parts.push(m.d);document.getElementById('s').textContent='已收到 '+parts.length+' 段';}
+  if(m.t==='done'){name=m.name||name;const b=new Blob(parts,{type:'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();document.getElementById('s').textContent='已下載 '+name+'（'+b.size+' bytes）';e.source.postMessage({t:'ok',size:b.size},e.origin);}
+});
+if(window.opener)window.opener.postMessage({t:'ready'},'https://finfo.tw');
+</script>
