@@ -46,6 +46,11 @@ function doPost(e) {
     var c = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
     var txt = c.map(function (p) { return p.text || ''; }).join('');
     if (!txt) return out_({ error: 'AI 沒有回傳結果' });
+    // 新版網站（v:2）：結果包起來，順便回報這次用掉的 token（後台算每張照片均價用）
+    if (body.v >= 2) {
+      var um = j.usageMetadata || {};
+      return out_({ __snap: 1, r: txt, u: { model: model, in: um.promptTokenCount || 0, out: (um.candidatesTokenCount || 0) + (um.thoughtsTokenCount || 0) } });
+    }
     return ContentService.createTextOutput(txt).setMimeType(ContentService.MimeType.TEXT);
   } catch (err) {
     return out_({ error: '中繼站錯誤：' + err });

@@ -85,10 +85,16 @@ function load(j){ let o=j; if(typeof j==="string"){ const m=j.match(/\{[\s\S]*\}
   SN.who={name:ins.name||"",s:/女/.test(ins.gender)?"女":"男",birth:ins.birth||"",age:by?now.getFullYear()-by-((now.getMonth()+1)*100+now.getDate()<(+(String(ins.birth).match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/)||[0,0,0])[1])*100+(+(String(ins.birth).match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/)||[0,0,0])[2])?1:0):0};
   SN.rows=(o.policies||[]).map(r=>{ const cands=matchRow(r); return Object.assign({},r,{cands,sel:cands.length?0:-1}); });
   if(!SN.rows.length) throw new Error("結果裡沒有保單"); SN.step=2; render(); }
+/* 用量回報給百寶箱後台（站長看每張照片均價用）；失敗不影響辨識 */
+function snapLog(n,u){ try{ const tok=localStorage.getItem("bsync-tok")||""; const h={"Content-Type":"application/json"}; if(tok) h["x-sync-token"]=tok;
+  fetch("https://cashflowtw.com/api/sync/snaplog",{method:"POST",headers:h,body:JSON.stringify({photos:n,tin:u&&u.in||0,tout:u&&u.out||0,model:u&&u.model||""}),keepalive:true}).catch(()=>{}); }catch(e){} }
 async function runAI(){ const api=snapApi(); const b=$s("sn-go");
   if(!api){ const d=document.querySelector(".sn-alt"); if(d){ d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"}); } return; }
   b.disabled=true; b.textContent="AI 辨識中…（約 15～40 秒）";
-  try{ const r=await fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:"lighthouse-snap",prompt:PROMPT,images:SN.imgs})}); if(!r.ok) throw new Error("辨識服務回應錯誤 "+r.status); const tx=await r.text(); let ej=null; try{ ej=JSON.parse(tx); }catch(e){} if(ej&&ej.error) throw new Error(ej.error); load(tx); }
+  try{ const r=await fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:"lighthouse-snap",v:2,prompt:PROMPT,images:SN.imgs})}); if(!r.ok) throw new Error("辨識服務回應錯誤 "+r.status); let tx=await r.text(); let ej=null; try{ ej=JSON.parse(tx); }catch(e){} if(ej&&ej.error) throw new Error(ej.error);
+    /* 新版中繼站會把結果包在 __snap 裡，順便帶回這次用掉的 token 數 */
+    let u=null; if(ej&&ej.__snap){ tx=String(ej.r||""); u=ej.u||null; }
+    load(tx); snapLog(SN.imgs.length,u); }
   catch(e){ alert("辨識失敗："+e.message); b.disabled=false; b.textContent="🤖 開始 AI 辨識"; } }
 function save(){ let c=KC.find(x=>x.id===SN.cid);
   const nm=($s("sn-nm")||{}).value||SN.who.name, s=($s("sn-s")||{}).value||SN.who.s, age=+(($s("sn-age")||{}).value)||SN.who.age||30;
