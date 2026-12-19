@@ -3,10 +3,10 @@
 <script>
 let parts=[],name='data.bin';
 addEventListener('message',e=>{
-  if(e.origin!=='https://finfo.tw')return;
+  if(!['https://finfo.tw','https://insprod.tii.org.tw'].includes(e.origin))return;
   const m=e.data||{};
   if(m.t==='chunk'){parts.push(m.d);document.getElementById('s').textContent='已收到 '+parts.length+' 段';}
   if(m.t==='done'){name=m.name||name;const b=new Blob(parts,{type:'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();document.getElementById('s').textContent='已下載 '+name+'（'+b.size+' bytes）';e.source.postMessage({t:'ok',size:b.size},e.origin);}
 });
-if(window.opener)window.opener.postMessage({t:'ready'},'https://finfo.tw');
+if(window.opener)window.opener.postMessage({t:'ready'},'*');
 </script>
