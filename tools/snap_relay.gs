@@ -2,10 +2,10 @@
    放在使用者自己的 Google 帳號裡。金鑰存在「指令碼屬性」GEMINI_KEY，網站和程式碼都看不到。
    指令碼屬性（專案設定 → 指令碼屬性）：
      GEMINI_KEY   必填，Gemini API 金鑰（使用者自己貼）
-     MODEL        選填，預設 gemini-4-carbon（高辨識）
+     MODEL        選填，預設 gemini-4-argon（高辨識）
      MAX_PER_DAY  選填，每天最多辨識幾次，預設 150（防止被盜用暴刷）
 */
-var DEF_MODEL = 'gemini-4-carbon';
+var DEF_MODEL = 'gemini-4-argon';
 var DEF_MAX = 150;
 
 function doGet() { return out_({ ok: true, service: 'lighthouse-snap' }); }
