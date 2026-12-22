@@ -73,10 +73,10 @@ html.mpg-on #mpGate{display:flex;visibility:visible}
     b.innerHTML='<span style="flex:1">☁ 客戶資料還沒同步到你的百寶箱帳號，換手機或電腦會看不到。</span><button type="button" style="border:0;border-radius:999px;padding:8px 14px;background:#f07d2c;color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;white-space:nowrap">連上帳號</button><button type="button" aria-label="先不要" style="border:0;background:transparent;color:#a08868;font-size:22px;cursor:pointer;padding:0 4px">×</button>';
     var bs=b.querySelectorAll('button');
     bs[0].onclick=function(){location.href='https://cashflowtw.com/api/bao/mplink?back='+encodeURIComponent(location.origin+location.pathname+location.search)};
-    bs[1].onclick=function(){try{localStorage.setItem('bsync-hide',String(Date.now()+3*864e5))}catch(e){} b.remove()};
-    document.body.appendChild(b);
+    bs[1].onclick=function(){try{localStorage.setItem('bsync-hide',String(Date.now()+3*864e5))}catch(e){} b.remove(); document.body.classList.remove('has-bsync')};
+    document.body.appendChild(b); document.body.classList.add('has-bsync');
   }
-  addEventListener('bsync-token',function(){var b=document.getElementById('bsyncLink'); if(b) b.remove()});
+  addEventListener('bsync-token',function(){var b=document.getElementById('bsyncLink'); if(b) b.remove(); document.body.classList.remove('has-bsync')});
   if(document.readyState==='complete') setTimeout(show,2500); else addEventListener('load',function(){setTimeout(show,2500)});
 })();
 </script>
@@ -94,7 +94,7 @@ html.mpg-on #mpGate{display:flex;visibility:visible}
 <meta name="theme-color" content="#FFF6E8">
 <title>醫療險保單大全</title>
 
-<link rel="preload" href="policies.json?v=3183e2ab" as="fetch" crossorigin>
+<link rel="preload" href="policies.json?v=2aca03f2" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Huninn&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Huninn&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap"></noscript>
 <style>
@@ -559,7 +559,7 @@ mark.hl{background:#fde2e1;color:#9b1c1c;border-radius:3px;padding:0 2px;font-we
 .mcp-info{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:12px 16px;margin-bottom:14px}.mcp-info summary{cursor:pointer;font-weight:800;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.mcp-info summary small{font-weight:500;color:var(--muted);font-size:.82rem}
 .mcp-info-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:14px 0 6px}.mcp-info-g label{display:grid;gap:4px}.mcp-info-g label span{font-size:.82rem;color:var(--muted);font-weight:700}.mcp-info-g input,.mcp-info-g select{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg,#fff);font:inherit}
 .mcp-pol-h{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px 18px;margin-bottom:14px}.mcp-pol-h>div:first-child{display:grid;gap:3px}.mcp-pol-h>div:first-child b{font-size:1.15rem}.mcp-pol-h small{color:var(--muted);font-size:.82rem}.mcp-pol-t{display:grid;justify-items:end;gap:2px}.mcp-pol-t b{font-size:1.35rem;color:var(--accent,#2f5fb8)}
-.mcp-add{margin-top:14px}.dz-c{grid-template-areas:"ic n t" "ic v t"!important}.dz-c .dz-t{align-self:center}.dz-li{grid-template-columns:28px minmax(0,1fr)!important;grid-template-areas:"ic n" "ic t"!important}.dz-li .dz-t{justify-self:start}.dz-sum{display:grid;justify-items:center;gap:2px;padding:6px 0}.dz-sum b{font-size:34px;line-height:1.1}.dz-sum small{font-size:13px;color:var(--muted)}.kbig.snap{color:#fff;border-color:#1f6f5a;background:linear-gradient(180deg,#3aa88a,#23866b);box-shadow:0 4px 0 #1f6f5a,0 10px 18px -10px rgba(0,0,0,.4)}.kbig.snap .kplus{background:rgba(255,255,255,.22);color:#fff}.mcp-rv .rv-in,.mcp-rv .rv-snapbtn{display:none}.mcp-rv .rv{margin-top:4px}.mcp-pol>.fine{margin-top:10px}
+.mcp-add{margin-top:14px}#rv-shnav button{white-space:nowrap}#rv-shnav .t{white-space:nowrap}#k-undo{max-width:calc(100vw - 24px);white-space:nowrap}#k-undo span{overflow:hidden;text-overflow:ellipsis;min-width:0}#k-undo button{white-space:nowrap;flex:none}#kc-dlg .ck-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}#kc-dlg .ck-row select{grid-column:1/-1}#kc-dlg .ck-row input::placeholder{font-size:13px}.dz-c.dz-na{background:var(--surface);border-color:var(--line)}.dz-na .dz-t{background:var(--soft);color:var(--muted)}.kb-age{color:#a3550a;font-weight:700}.mcp-warn{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#fff3e0;color:#8a4b0b;font-weight:700;font-size:14px;line-height:1.5}.kdlg{max-width:min(560px,calc(100vw - 20px))!important;box-sizing:border-box;overflow-x:hidden}.kdlg *{box-sizing:border-box}.kdlg .rep-form,.kdlg .kp-list,.kdlg .kp-f,.kdlg input,.kdlg select{max-width:100%;min-width:0}.kdlg #kp-q{width:100%}.kdlg .kp-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%}.kdlg .kp-tag{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.kdlg .kdlg-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.kdlg .kdlg-h>div{min-width:0}.kdlg .kdlg-h .kdel{flex:none}#kc-dlg .sim-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}#kc-dlg .sim-grid label{display:grid;gap:4px;min-width:0}#kc-dlg .sim-grid label>span{min-width:0}#kc-dlg .sim-grid input,#kc-dlg .sim-grid select{width:100%}@media (max-width:520px){#kc-dlg .sim-grid{grid-template-columns:1fr!important}}@media (max-width:640px){#rv-shnav{left:8px!important;right:8px!important;transform:none!important;bottom:10px!important;gap:6px!important;padding:6px!important}#rv-shnav button{padding:9px 10px!important;white-space:nowrap;font-size:14px!important;flex:none}#rv-shnav .t{min-width:0!important;flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}.mcp-delb{border:1px solid var(--line);background:var(--surface);color:#b4463a;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}body.has-bsync{padding-bottom:110px}body.has-bsync .toast{bottom:calc(110px + env(safe-area-inset-bottom,0px))}body.has-bsync #k-undo{bottom:110px}#k-undo{z-index:2147482000}body.has-bsync .dock{bottom:calc(104px + env(safe-area-inset-bottom,0px))}.toast{z-index:2147482001}@media (max-width:640px){.bk-cols{display:block!important}.bk-cols .bk-t{min-width:560px}.bk-cols .bk-t+.bk-t{margin-top:10px}.rv-pg[data-pg="book"]{overflow-x:auto;-webkit-overflow-scrolling:touch}}.dz-c{grid-template-areas:"ic n t" "ic v t"!important}.dz-c .dz-t{align-self:center}.dz-li{grid-template-columns:28px minmax(0,1fr)!important;grid-template-areas:"ic n" "ic t"!important}.dz-li .dz-t{justify-self:start}.dz-sum{display:grid;justify-items:center;gap:2px;padding:6px 0}.dz-sum b{font-size:34px;line-height:1.1}.dz-sum small{font-size:13px;color:var(--muted)}.kbig.snap{color:#fff;border-color:#1f6f5a;background:linear-gradient(180deg,#3aa88a,#23866b);box-shadow:0 4px 0 #1f6f5a,0 10px 18px -10px rgba(0,0,0,.4)}.kbig.snap .kplus{background:rgba(255,255,255,.22);color:#fff}.mcp-rv .rv-in,.mcp-rv .rv-snapbtn{display:none}.mcp-rv .rv{margin-top:4px}.mcp-pol>.fine{margin-top:10px}
 @media(max-width:560px){.mcp-pol-t{justify-items:start}.mcp-info-g{grid-template-columns:1fr 1fr}}
 .mcp-pn{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:28px 22px;text-align:center;display:grid;gap:8px;justify-items:center}.mcp-pn-ic{font-size:2.6rem}.mcp-pn h3{margin:0}.mcp-pn p{margin:0;color:var(--muted);max-width:34em}.mcp-pn-a{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.mcp-url{width:min(100%,40em);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:inherit;font-size:.82rem}
 @media (max-width:760px){.mcp-score{grid-template-columns:1fr 1fr}.mcp-sc-t{grid-column:1/-1}.mcp-tabs button{padding:9px 11px;font-size:.92rem}}
@@ -1836,13 +1836,13 @@ section[data-view="rv"],section[data-view="rv"] .intro,#rv-box,.rv,.rv-in,.rv-ba
   <!-- 我的保單 -->
   <section data-view="mine" hidden>
     <div class="intro">
-      <span class="eyebrow">建檔過的客戶都在這裡</span>
+      <span class="eyebrow">客戶與保單都在這裡</span>
       <h2>我的客戶</h2>
-      <p class="lead">客戶的保單都在這裡管理：點一位客戶，就能拍照或手動加保單、看保險存摺和儀表板、試算理賠、列印報告。資料自動存在這台裝置，記得定期下載備份檔。</p>
+      <p class="lead">客戶的保單都在這裡管理：點一位客戶，就能用「📸 拍照加保單」「＋ 新增保單」「✎ 自己輸入」加入保單，看保險存摺和儀表板、試算理賠、列印報告。資料自動存在這台裝置，記得定期按「💾 下載備份」保存。</p>
     </div>
-    <div class="mc-bar"><input type="search" id="mc-q" placeholder="搜尋客戶姓名或保單名稱，例如 王小明、滿愛意生、實支"><span class="fine" id="mc-n"></span><button type="button" class="btn ghost sm" id="mc-demo">👀 範例客戶</button></div>
+    <div class="mc-bar"><input type="search" id="mc-q" placeholder="搜尋客戶姓名或保單名稱，例如 王小明、滿愛意生、實支"><span class="fine" id="mc-n"></span><button type="button" class="btn ghost sm" id="mc-demo">👀 範例客戶</button><button type="button" class="btn ghost sm" id="mc-bk">💾 下載備份</button><button type="button" class="btn ghost sm" id="mc-im">📂 匯入備份</button><input type="file" id="mc-imf" accept=".json,application/json" hidden></div>
     <div class="mc-list" id="mc-list"></div>
-    <details class="pj-wrap" style="margin-top:22px"><summary><span class="sf-ic">▶</span><b>我收藏的保單</b><span class="fine">從「找保單」加入的清單與理賠模擬，按一下展開</span></summary>
+    <details class="pj-wrap" style="margin-top:22px"><summary><span class="sf-ic">▶</span><b>我收藏的保單</b><span class="fine">從「全台壽險保單」加入的清單與理賠模擬，按一下展開</span></summary>
     <div class="add-hint" style="margin-top:14px"><span class="count" id="mine-count"></span><a class="btn ghost" href="#find" style="text-decoration:none">＋ 加入保單</a></div>
     <div class="mine-list" id="mine-list"></div>
     <div id="mine-sim-map"></div>
@@ -1862,17 +1862,17 @@ section[data-view="rv"],section[data-view="rv"] .intro,#rv-box,.rv,.rv-in,.rv-ba
     <div id="sheet-box"></div>
   </section>
   <section data-view="snap" hidden>
-    <a class="mcp-back" href="#mine" style="display:inline-block;margin-bottom:8px;text-decoration:none">‹ 回我的客戶</a>
-    <div class="intro"><span class="eyebrow">業務員用</span><h2>拍照建檔</h2><p class="lead">拍下保單或建議書，AI 讀出主約、附約、保額，自動比對資料庫商品，確認後存進客戶資料，保險存摺和儀表板就會自動算好。</p></div>
+    <a class="mcp-back" href="#mine" style="display:inline-block;margin-bottom:8px;text-decoration:none" onclick="if(typeof MC_OPEN!=='undefined'&&MC_OPEN){ mcOpen(MC_OPEN,'life'); return false; }">‹ 回客戶頁</a>
+    <div class="intro"><span class="eyebrow">業務員用</span><h2>拍照加保單</h2><p class="lead">拍下保單或建議書，AI 讀出主約、附約、保額，自動比對資料庫商品，確認後存進客戶資料，保險存摺和儀表板就會自動算好。</p></div>
     <div id="snap-box"></div>
   </section>
   <section data-view="rv" hidden>
-    <a class="mcp-back" href="#mine" style="display:inline-block;margin-bottom:8px;text-decoration:none">‹ 回我的客戶</a>
-    <div class="intro"><span class="eyebrow">業務員・客戶都能用</span><h2>保單檢視</h2><p class="lead">輸入客戶資料、加入手上的保單，三頁一次看懂：儀表板看保障夠不夠、理賠試算看發生事情賠多少、總覽看每一張保單的完整細項。右上角可切換業務版／客戶版，也能直接列印或存成 PDF 傳給客戶。資料和「建檔」共用。</p></div>
+    <a class="mcp-back" href="#mine" style="display:inline-block;margin-bottom:8px;text-decoration:none">‹ 回客戶列表</a>
+    <div class="intro"><span class="eyebrow">業務員・客戶都能用</span><h2>保單檢視</h2><p class="lead">輸入客戶資料、加入手上的保單，三頁一次看懂：儀表板看保障夠不夠、理賠試算看發生事情賠多少、總覽看每一張保單的完整細項。右上角可切換業務版／客戶版，也能直接列印或存成 PDF 傳給客戶。資料和「我的客戶」共用。</p></div>
     <div id="rv-box"></div>
   </section>
   <section data-view="key" hidden>
-    <a class="mcp-back" href="#mine" style="display:inline-block;margin-bottom:8px;text-decoration:none">‹ 回我的客戶</a>
+    <a class="mcp-back" href="#mine" style="display:inline-block;margin-bottom:8px;text-decoration:none">‹ 回客戶列表</a>
     <div class="intro"><span class="eyebrow">業務員工具</span><h2>客戶保單建檔</h2><p class="lead">左邊填客戶，右邊一張一張加保單：輸入商品名稱或代號挑選，計劃、保額、年期改完就自動算保費、畫保障地圖、算理賠，還能直接出報告。資料庫找不到的舊保單可以自己輸入。</p></div>
     <div id="key-box"></div>
   </section>
@@ -1952,8 +1952,8 @@ section[data-view="rv"],section[data-view="rv"] .intro,#rv-box,.rv,.rv-in,.rv-ba
 
 <script>window.BIGP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="data/big.js?h=961ee2b3";s.onload=ok;s.onerror=no;document.head.appendChild(s);});if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <script>
-const HV={"p":"3183e2ab","d/17":"d9240991","d/70":"39d47bad","d/76":"11d30763","d/54":"aa7fd6a5","d/69":"44fc7e1c","d/67":"0b403e73","d/49":"0a0aa5fc","d/82":"a2298c58","d/55":"55a7725d","d/41":"456130fa","d/45":"695d152e","d/42":"89274ed5","d/84":"cda25e07","d/81":"d0dd90b7","d/3":"fd52e9d8","d/20":"9756e41b","d/74":"34cc9a6b","d/65":"986fb260","d/33":"15d1ac2d","d/35":"e04e3a93","d/56":"f3b496e5","d/15":"bc406572","d/40":"fc2ceb2f","d/58":"e6cb589a","d/7":"8be05cc4","d/10":"c4161c03","d/30":"859aa016","d/53":"4a9980b3","d/23":"87137252","d/48":"cc0ae939","d/19":"e29cecd8","d/47":"54807539","d/36":"e74f1498","d/12":"9c0e0c2a","d/60":"6017c1f9","d/80":"1c323ef8","d/6":"e90e3e6e","d/29":"be7b062f","d/68":"17efac3e","d/43":"486a8de1","d/57":"6f4ffde7","d/18":"235b7762","d/78":"0e4df5a6","d/75":"17d59990","d/13":"7cea3952","d/59":"179d49c1","d/38":"b62f9dc2","d/73":"536e8d26","d/83":"c6116da6","d/72":"2e78b49c","d/1":"07c34e73","d/26":"e4140999","d/62":"dfaddbb2","d/2":"4995b6d7","d/32":"2dc906aa","d/44":"8fa1b827","d/31":"c8c5f4be","d/46":"fc502663","d/52":"f23358e9","d/77":"20a04879","d/63":"33de4867","d/24":"337d924a","d/61":"35bedcba","d/9":"6ff44d9f","d/37":"2e8bdda6","d/14":"2551f94f","d/28":"2aa97afa","d/64":"63186af7","d/85":"44e824ca","d/16":"0c5e0151","d/27":"a66bd512","d/71":"f76601f5","d/21":"29331b7c","d/66":"71eec7f1","d/0":"102bac93","d/4":"ef9d89d1","d/22":"d8b62a78","d/51":"61de2fe9","d/79":"4e975ac1","d/50":"a8542440","d/5":"a4f59627","d/25":"f12ba7de","d/34":"1b2b983c","d/11":"fef8ebd2","d/39":"d0a060ae","d/86":"807d23e3","d/8":"a3995677","r/17":"b9b76dc1","r/54":"36aa8af4","r/69":"7eaa175a","r/67":"62122cf8","r/49":"0c47ed56","r/41":"b2f43cd5","r/45":"c3df99c1","r/42":"1158fb82","r/81":"7f810c41","r/3":"e9b5020c","r/20":"c17f2e0e","r/74":"c61b510d","r/65":"8e03bb96","r/33":"1a498926","r/35":"8af0280a","r/56":"0320a01b","r/15":"be5b20de","r/40":"b8df70ff","r/7":"6f6518cc","r/10":"f8c4aabd","r/30":"ce192f34","r/53":"59384264","r/23":"9f26502c","r/48":"c827d947","r/19":"5d514fd6","r/47":"d2a71a71","r/36":"d6ac7905","r/12":"c694e417","r/60":"d2f98103","r/80":"c3b0239f","r/6":"e759cbce","r/29":"8fd774d7","r/43":"430526b0","r/57":"91dd9e60","r/18":"177b76ca","r/75":"37a3bad3","r/13":"c1855441","r/38":"5f7bd759","r/73":"a120cc31","r/1":"87912de0","r/26":"bdbe50ef","r/62":"bd3a4181","r/2":"1f53e1d1","r/32":"02418388","r/44":"1bb83d73","r/31":"fbe1ca79","r/46":"6ad18f19","r/52":"2735db7a","r/24":"9b983d8d","r/9":"8d2ca82b","r/37":"e5de4406","r/14":"2884ee05","r/28":"7e43331b","r/64":"95a1e4e1","r/16":"69e276cd","r/27":"4eb3aef3","r/71":"995e0939","r/21":"78bd08c3","r/66":"9396038b","r/0":"3a3b38a4","r/4":"e30d2d09","r/22":"9114a5d7","r/51":"b7f20500","r/79":"a3a6a02e","r/50":"d39f4b91","r/5":"9d6ba750","r/25":"32132018","r/34":"d8abcf14","r/11":"b293b056","r/39":"68e9c748","r/8":"5b8a3e32","s/17":"9532db45","s/49":"6123ba78","s/41":"6137650d","s/45":"a89c1791","s/42":"76a4c010","s/3":"6785ff5b","s/20":"f1f29f6e","s/33":"bc84b625","s/35":"f921670e","s/15":"7b4726a5","s/7":"31b3bbe9","s/10":"67879840","s/30":"78c7daa2","s/53":"c49395df","s/23":"8eefcdfb","s/48":"0ce7d02d","s/19":"dc3a4207","s/47":"85ddc65e","s/12":"86736ee5","s/6":"cefe220e","s/43":"7819a6bd","s/18":"cfd57786","s/std":"090fe16a","s/13":"2598e216","s/38":"bab0fff5","s/1":"01f5ef99","s/26":"8f54adda","s/2":"3cfaff20","s/32":"5e6a7329","s/44":"5347e75f","s/46":"fe0ec91c","s/52":"2278d860","s/24":"2645c4dc","s/9":"6bacfc6e","s/14":"a4830aed","s/16":"74665fb8","s/0":"b32b83bf","s/4":"0cef8892","s/22":"e037e16c","s/5":"bfe14609","s/25":"06d18bc5","s/34":"fee03a41","s/11":"25519d49","s/8":"4540bdac","f/17":"99914b93","f/49":"ae0c59dd","f/41":"95215fa0","f/45":"99f336ee","f/42":"2e8539c7","f/3":"99914b93","f/35":"99914b93","f/15":"99914b93","f/7":"99914b93","f/10":"99914b93","f/53":"99914b93","f/23":"99914b93","f/48":"02c53831","f/19":"99914b93","f/47":"c90e2e29","f/12":"a47ab3a1","f/6":"99914b93","f/43":"9093b9df","f/18":"99914b93","f/13":"99914b93","f/44":"d044ff13","f/46":"b94ec096","f/52":"99914b93","f/24":"99914b93","f/14":"99914b93","f/16":"99914b93","f/0":"99914b93","f/4":"99914b93","f/22":"99914b93","f/51":"310edf76","f/50":"12a1ff7d","f/5":"99914b93","f/11":"99914b93","f/8":"99914b93"};
-const BUILD="202612221203";
+const HV={"p":"2aca03f2","d/17":"d9240991","d/70":"39d47bad","d/76":"11d30763","d/54":"aa7fd6a5","d/69":"44fc7e1c","d/67":"0b403e73","d/49":"0a0aa5fc","d/82":"a2298c58","d/55":"55a7725d","d/41":"456130fa","d/45":"695d152e","d/42":"89274ed5","d/84":"cda25e07","d/81":"d0dd90b7","d/3":"fd52e9d8","d/20":"9756e41b","d/74":"34cc9a6b","d/65":"986fb260","d/33":"15d1ac2d","d/35":"e04e3a93","d/56":"f3b496e5","d/15":"bc406572","d/40":"fc2ceb2f","d/58":"e6cb589a","d/7":"8be05cc4","d/10":"7d9f3315","d/30":"859aa016","d/53":"4a9980b3","d/23":"87137252","d/48":"cc0ae939","d/19":"e29cecd8","d/47":"54807539","d/36":"e74f1498","d/12":"9c0e0c2a","d/60":"6017c1f9","d/80":"1c323ef8","d/6":"e90e3e6e","d/29":"be7b062f","d/68":"17efac3e","d/43":"c04dc5d1","d/57":"6f4ffde7","d/18":"235b7762","d/78":"0e4df5a6","d/75":"17d59990","d/13":"7cea3952","d/59":"179d49c1","d/38":"b62f9dc2","d/73":"536e8d26","d/83":"c6116da6","d/72":"2e78b49c","d/1":"07c34e73","d/26":"e4140999","d/62":"dfaddbb2","d/2":"4995b6d7","d/32":"2dc906aa","d/44":"8fa1b827","d/31":"c8c5f4be","d/46":"fc502663","d/52":"f23358e9","d/77":"20a04879","d/63":"33de4867","d/24":"337d924a","d/61":"35bedcba","d/9":"25095f84","d/37":"2e8bdda6","d/14":"2551f94f","d/28":"2aa97afa","d/64":"63186af7","d/85":"44e824ca","d/16":"46c1491c","d/27":"a66bd512","d/71":"f76601f5","d/21":"176dad97","d/66":"71eec7f1","d/0":"102bac93","d/4":"ef9d89d1","d/22":"d8b62a78","d/51":"61de2fe9","d/79":"4e975ac1","d/50":"a8542440","d/5":"a4f59627","d/25":"f12ba7de","d/34":"1b2b983c","d/11":"b6b6f2d8","d/39":"d0a060ae","d/86":"807d23e3","d/8":"905e4035","r/17":"b9b76dc1","r/54":"36aa8af4","r/69":"7eaa175a","r/67":"62122cf8","r/49":"0c47ed56","r/41":"b2f43cd5","r/45":"c3df99c1","r/42":"1158fb82","r/81":"7f810c41","r/3":"e9b5020c","r/20":"c17f2e0e","r/74":"c61b510d","r/65":"8e03bb96","r/33":"1a498926","r/35":"8af0280a","r/56":"0320a01b","r/15":"be5b20de","r/40":"b8df70ff","r/7":"6f6518cc","r/10":"f8c4aabd","r/30":"ce192f34","r/53":"59384264","r/23":"9f26502c","r/48":"c827d947","r/19":"5d514fd6","r/47":"d2a71a71","r/36":"d6ac7905","r/12":"c694e417","r/60":"d2f98103","r/80":"c3b0239f","r/6":"e759cbce","r/29":"8fd774d7","r/43":"430526b0","r/57":"91dd9e60","r/18":"177b76ca","r/75":"37a3bad3","r/13":"c1855441","r/38":"5f7bd759","r/73":"a120cc31","r/1":"87912de0","r/26":"bdbe50ef","r/62":"bd3a4181","r/2":"1f53e1d1","r/32":"02418388","r/44":"1bb83d73","r/31":"fbe1ca79","r/46":"6ad18f19","r/52":"2735db7a","r/24":"9b983d8d","r/9":"8d2ca82b","r/37":"e5de4406","r/14":"2884ee05","r/28":"7e43331b","r/64":"95a1e4e1","r/16":"69e276cd","r/27":"4eb3aef3","r/71":"995e0939","r/21":"78bd08c3","r/66":"9396038b","r/0":"3a3b38a4","r/4":"e30d2d09","r/22":"9114a5d7","r/51":"b7f20500","r/79":"a3a6a02e","r/50":"d39f4b91","r/5":"9d6ba750","r/25":"32132018","r/34":"d8abcf14","r/11":"b293b056","r/39":"68e9c748","r/8":"d96183cc","s/17":"9532db45","s/49":"6123ba78","s/41":"6137650d","s/45":"a89c1791","s/42":"76a4c010","s/3":"6785ff5b","s/20":"f1f29f6e","s/33":"bc84b625","s/35":"f921670e","s/15":"7b4726a5","s/7":"31b3bbe9","s/10":"67879840","s/30":"78c7daa2","s/53":"c49395df","s/23":"8eefcdfb","s/48":"0ce7d02d","s/19":"dc3a4207","s/47":"85ddc65e","s/12":"86736ee5","s/6":"cefe220e","s/43":"7819a6bd","s/18":"cfd57786","s/std":"090fe16a","s/13":"2598e216","s/38":"bab0fff5","s/1":"01f5ef99","s/26":"8f54adda","s/2":"3cfaff20","s/32":"5e6a7329","s/44":"5347e75f","s/46":"fe0ec91c","s/52":"2278d860","s/24":"2645c4dc","s/9":"6bacfc6e","s/14":"a4830aed","s/16":"74665fb8","s/0":"b32b83bf","s/4":"0cef8892","s/22":"e037e16c","s/5":"bfe14609","s/25":"06d18bc5","s/34":"fee03a41","s/11":"25519d49","s/8":"4540bdac","f/17":"99914b93","f/49":"ae0c59dd","f/41":"95215fa0","f/45":"99f336ee","f/42":"2e8539c7","f/3":"99914b93","f/35":"99914b93","f/15":"99914b93","f/7":"99914b93","f/10":"99914b93","f/53":"99914b93","f/23":"99914b93","f/48":"02c53831","f/19":"99914b93","f/47":"c90e2e29","f/12":"a47ab3a1","f/6":"99914b93","f/43":"9093b9df","f/18":"99914b93","f/13":"99914b93","f/44":"d044ff13","f/46":"b94ec096","f/52":"99914b93","f/24":"99914b93","f/14":"99914b93","f/16":"99914b93","f/0":"99914b93","f/4":"99914b93","f/22":"99914b93","f/51":"310edf76","f/50":"12a1ff7d","f/5":"99914b93","f/11":"99914b93","f/8":"99914b93"};
+const BUILD="202612221318";
 const TYPE_INFO = [
   {k:0,n:"住院日額",pays:"住院一天給固定金額",d:"不看花多少錢，只看住幾天。加護病房、燒燙傷病房通常另有加給。"},
   {k:1,n:"實支實付",pays:"依收據實報實銷",d:"重點看三項限額：病房費（每天）、住院雜費（每次）、手術費（每次）。"},
@@ -2018,7 +2018,7 @@ function kUndo(c,before,msg){ let bar=document.getElementById("k-undo"); if(!bar
   bar.innerHTML=`<span>${esc(msg)}</span><button type="button">↩ 復原</button>`; bar.classList.add("show");
   bar.querySelector("button").onclick=()=>{ c.rows=before; kcSave(); bar.classList.remove("show"); if(window.K_CTX&&document.body.contains(K_CTX.box)) kRows(c); else if(typeof renderKey==="function") renderKey(); toast("已復原"); };
   clearTimeout(kUndo._t); kUndo._t=setTimeout(()=>bar.classList.remove("show"),10000); }
-function toast(msg){const t=$("#toast"); if(!t) return; t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2200);}
+function toast(msg){const t=$("#toast"); if(!t) return; t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),Math.max(2200,Math.min(9000,String(msg).length*120)));}
 $("#dk-top").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 $("#dk-share").addEventListener("click",async()=>{const url=location.href; try{ if(navigator.share){await navigator.share({title:document.title,url});return;} }catch(e){} try{await navigator.clipboard.writeText(url); toast("已複製這一頁的連結");}catch(e){prompt("複製連結",url);}});
 $("#dk-rep").addEventListener("click",()=>{const b=document.querySelector("#calc-sim-rep,#mine-sim-rep"); if(b) b.click(); else toast("先加入保單並選情境，才能產生報告");});
@@ -2596,7 +2596,7 @@ function renderMine(){
   $("#summary").textContent=list.length?`我目前的醫療保障（共 ${list.length} 張）：\n`+list.map(p=>`・${p.name}（${p.cust?(p.co||"自己輸入"):(CO[p.co]||p.co)}，${TYPE_INFO[p.type].n}）`).join("\n")+`\n\n還沒有的保障：${gaps.map(k=>TYPE_INFO[k].n).join("、")||"無"}`:"";
   $("#mine-count").textContent=list.length?`目前有 ${list.length} 張保單`:"";
   $("#mine-list").innerHTML=list.length?list.map(p=>p.cust?`<div class="mine-row"><span class="t"><b>${esc(p.name)} <span class="badge">自己輸入</span></b><span>${esc(p.co||"")}${p.co?"・":""}${TYPE_INFO[p.type].n}</span></span><button class="x" type="button" data-edit="${p.id}">修改</button><button class="x" type="button" data-rmc="${p.id}">移除</button></div>`:`<div class="mine-row"><a class="t" href="#p${p.i}" style="text-decoration:none;color:inherit"><b>${esc(p.name)}</b><span>${CO[p.co]||p.co}・${TYPE_INFO[p.type].n}</span></a><span></span><button class="x" type="button" data-rm="${p.vers[0].id}">移除</button></div>`).join("")
-    :`<div class="empty">還沒有加入保單。到「找保單」搜尋保單上的商品名稱，打開後按「加入我的保單」。</div>`;
+    :`<div class="empty">還沒有加入保單。到「全台壽險保單」搜尋保單上的商品名稱，打開後按「加入我的保單」。</div>`;
   renderMineSim(list);
 }
 $("#mine-share").addEventListener("click",()=>{const ids=mine.map(id=>P.findIndex(p=>p.vers[0].id===id)).filter(i=>i>=0);const ce=custEncode();copyText(location.href.split("#")[0]+"#mine-"+ids.join("-")+(ce?"~"+ce:""),$("#mine-out"),"已複製「我的保單」連結。對方打開後，就會看到同一份清單。")});
@@ -2627,7 +2627,7 @@ function route(){
   if(view==="sheet") try{renderSheet();}catch(e){console.error(e);}
   if(view==="price") try{renderPrice();}catch(e){}
   if(view==="scen") try{renderScen();}catch(e){/* 首次載入時 scen.js 尚未執行，由 scen.js 結尾補跑 */}
-  $("#dk-rep").hidden=!(view==="calc"||view==="mine");
+  $("#dk-rep").hidden=view!=="calc";
   if(view==="calc"&&P.length) renderCalc();
   if(view==="plan"&&P.length){ try{renderBasket();}catch(e){console.error(e)} try{renderPlan();}catch(e){console.error(e)} }
   if(view==="cmp"&&P.length) try{renderCompare();}catch(e){console.error(e)}
@@ -2637,7 +2637,12 @@ function route(){
   if(view==="savd") try{renderSavD();}catch(e){console.error(e);}
   window.scrollTo(0,0);
 }
-addEventListener("hashchange",route);
+addEventListener("hashchange",()=>{ document.querySelectorAll("dialog[open]").forEach(d=>{ try{ d.close(); }catch(x){} }); }); addEventListener("hashchange",route);
+/* 瀏覽器「上一頁」：展示模式中只結束展示；在客戶頁就回到客戶列表 */
+function mcPush(id){ try{ if(!(history.state&&history.state.mc===id)) history.pushState({mc:id},"","#mine"); }catch(e){} }
+addEventListener("popstate",e=>{ const st=e.state||{}; document.querySelectorAll("dialog[open]").forEach(d=>{ try{ d.close(); }catch(x){} }); if(window._mcIgnorePop){ window._mcIgnorePop=0; return; }
+  if(document.body.classList.contains("rv-showing")&&!st.rvshow){ try{ rvShowEnd(true); }catch(x){} return; }
+  if(location.hash==="#mine"&&typeof MC_OPEN!=="undefined"&&MC_OPEN&&st.mc!==MC_OPEN){ if(st.mc&&KC.some(x=>x.id===st.mc)){ MC_OPEN=st.mc; } else { if(window.asTargetOff) asTargetOff(); MC_OPEN=null; mcDropEmpty(); } mcSaveOpen(); try{ renderClients(); }catch(x){} } });
 route();
 
 const DEDV=(x,A,ded,b)=>b&&b.dedGross?Math.max(0,Math.min(x,A)-ded):Math.min(Math.max(0,x-ded),A);
@@ -2749,7 +2754,7 @@ function simItem(b,A,S,pol,X){
   const fx=v=>fmtN(v)+" 元";
   const skip=(note,kind)=>{R.note=note;R.kind=kind||"skip";return R;};
   const need=(kind)=>{R.kind=kind;R.note="金額無法自動換算";return R;};
-  const pay=(v,calc,kind)=>{ if(b.payK&&v>0){ const pk=b.payK[(X&&X._st&&X._st.pi>=0)?X._st.pi:0]; if(pk!=null&&pk!==1){ v=Math.round(v*pk); calc=(calc||"")+`（條款給付比例 ${Math.round(pk*100)}%，自負 ${Math.round((1-pk)*100)}%）`; } } if(b._tierMsg&&b.miscTier) calc=(calc||"")+b._tierMsg; if(b._yrMsg&&calc&&!calc.includes("增額係數")) calc=calc+b._yrMsg; if(A>20000&&/ × (?:住院 )?\d+ 天/.test(calc||"")&&!/自費|實支/.test(calc||"")&&calc.startsWith(fx(A))){ R.kind=kind; R.note="每日金額異常偏高（"+fx(A)+"），請確認保額單位"; return R; } R.pay=Math.max(0,Math.round(v));R.calc=calc;R.kind=kind;return R;};
+  const pay=(v,calc,kind)=>{ if(b.payK&&v>0){ const pk=b.payK[(X&&X._st&&X._st.pi>=0)?X._st.pi:0]; if(pk!=null&&pk!==1){ v=Math.round(v*pk); calc=(calc||"")+`（條款給付比例 ${Math.round(pk*100)}%，自負 ${Math.round((1-pk)*100)}%）`; } } if(b._tierMsg&&b.miscTier) calc=(calc||"")+b._tierMsg; if(b._yrMsg&&calc&&!calc.includes("增額係數")) calc=calc+b._yrMsg; if(A>20000&&/ × (?:住院 )?\d+ 天/.test(calc||"")&&!/自費|實支/.test(calc||"")&&calc.startsWith(fx(A))){ R.kind=kind; R.note="每日金額異常偏高（"+fx(A)+"），請確認保額單位"; return R; } R.pay=Math.max(0,Math.round(v));R.calc=calc;R.kind=kind; if(!(R.pay>0)&&/扣(?:每日)?自負額/.test(calc||"")){ R.note="自費沒有超過自負額，這次不給付（"+calc+"）"; } return R;};
   if(b.ageMax!=null&&ageOf(X,S)>=b.ageMax) return skip(`條款約定保險年齡 ${b.ageMax} 歲前才適用`); if(b.ageMin!=null&&ageOf(X,S)<b.ageMin) return skip(`條款約定保險年齡 ${b.ageMin} 歲（含）以後才適用`);
   if(b.tier&&/手術/.test(b.n)){ const out=/門診/.test((b.fc||"")+b.n); const k=out?S.surgOut:S.surgIn; if(!k) return skip(out?"門診手術才給付":"住院手術才給付");
     const base=X._st&&X._st.amt>0&&!X._st.unit?X._st.amt:null; if(base==null) return need(out?"門手":"手術"); if(!S.surgName) return skip("請在情境填手術名稱");
@@ -3120,7 +3125,7 @@ function simRun(X,st,S,pol){
       if(rr){ const nm=rr[1].replace(/保險金$/,""); ref=bens.find(o=>o!==b&&(o.n||"").includes(nm)&&!/療養|慰問|看護/.test(o.n)); k=/%$/.test(rr[0])?(+rr[2])/100:+rr[2]; }
       else if(/(?:另按|按其?)「?[^」，。的]{2,14}保險金」?(?:的|之)(?:百分之|[一二三四五六七八九十點‧\d.]+倍)/.test(b.d||"")){ const m=(b.d||"").match(/(?:另按|按其?)「?([^」，。的]{2,14}保險金)」?(?:的|之)(百分之[一二三四五六七八九十點‧\d.]+|[一二三四五六七八九十點‧\d.]+倍)/); if(m){ const nm=m[1]; ref=bens.find(o=>o!==b&&simN(o.n).includes(nm.replace(/保險金$/,""))&&!/療養|慰問|看護/.test(o.n)); k=/百分之/.test(m[2])?cnDec(m[2].replace("百分之",""))/100:cnDec(m[2].replace("倍","")); } }
       else { const m=(b.d||"").match(/(每日病房費用|住院病房費用|病房費用|住院日額)(?:保險金)?(?:給付)?(?:限額)?(?:的|之)([一二三四五六七八九十兩點\d.]+)倍/); if(m){ ref=bens.find(o=>o!==b&&(m[1]==="住院日額"?/住院日額|日額保險金/.test(o.n):/病房/.test(o.n))); const t=m[2]; k=/點/.test(t)?CNN(t.split("點")[0])+(CNN(t.split("點")[1])/10):(+t||CNN(t)); } }
-      if(ref&&k>0){ b._ref=ref; b._refK=k; let Ar=itemAmount(ref,st,benFreq(ref),bens); if(Ar==null&&/手術/.test(ref.n)&&st.amt>0&&!st.unit&&st.amt<=5000) Ar=st.amt; if(Ar!=null) A=Ar*k; } } b._ded=(b.dv&&st.pi>=0&&b.dv[st.pi])||0; b._yrMsg=""; b._yrK=0; if(b.yrAmt&&A!=null){ const ku=st.unit&&st.amt>0?st.amt:1; if(st.py>0){ const t=b.yrAmt.filter(z=>st.py>=z[0]).pop(); if(t){ A=t[1]*ku; b._yrMsg=`（第 ${st.py} 保單年度適用 ${fmtN(t[1])} 元／單位）`; } } else { A=b.yrAmt[b.yrAmt.length-1][1]*ku; b._yrMsg=`（以第 ${b.yrAmt[b.yrAmt.length-1][0]} 保單年度起金額計；前 ${b.yrAmt[b.yrAmt.length-1][0]-1} 年為 ${fmtN(b.yrAmt[0][1])} 元／單位，可填投保日期）`; } } if(b.y12!=null&&A!=null){ if(st.py>=1&&st.py<=2){ A=Math.round(A*b.y12); b._yrMsg=`（第 ${st.py} 保單年度：條款前兩個保單年度只給第 3 年起金額的 ${Math.round(b.y12*100)}%）`; } else if(!st.py) b._yrMsg="（以第 3 保單年度起金額計；前兩個保單年度金額較低，可在建檔填投保日期）"; } if(b.y1!=null&&A!=null){ if(st.py===1){ A=Math.round(A*b.y1); b._yrMsg=`（投保後第一保單年度內確診，條款只給續保年度金額的 ${Math.round(b.y1*100)}%）`; } else if(!st.py) b._yrMsg="（以續保年度計算；投保後第一保單年度內確診的金額較低，可在建檔填投保日期）"; } if(b.mentalK!=null&&A!=null&&S&&S.major&&S.majorType==="慢性精神病"){ A=Math.round(A*b.mentalK); b._yrMsg=`（慢性精神病：條款只給保額的 ${Math.round(b.mentalK*100)}%）`; } const YM=X.yrMul||(X.yrMulT&&X.yrMulT[st.yrs]); if(YM&&st.py>0&&A!=null&&!/祝壽|身故|喪葬|保費|滿期|還本|生存/.test(b.n)){ const t=YM.filter(z=>st.py>=z[0]).pop(); if(t&&t[1]!==1){ A=Math.round(A*t[1]); b._yrK=t[1]; b._yrMsg=`（第 ${st.py} 保單年度，增額係數 ${t[1]}）`; } } if(b.premK1&&!b.premK){ b.premK=b.premK1; b._pk1=1; } if(b.premK&&A!=null){ const pr=st.prem||0; if(st.py===1&&pr>0){ A=Math.round(pr*b.premK); b._yrMsg=`（第一保單年度確診：條款給付「應已繳保險費」${b.premK} 倍）`; } else if(st.py===1){ b._yrMsg=`（第一保單年度確診：條款只給付已繳（或年化）保費的 ${b.premK1||1.06} 倍，未填保費無法換算）`; A=0; } else if(st.py>1&&pr>0&&!b._pk1&&!(b.mentalNoPrem&&S&&S.majorType==="慢性精神病")){ const yrs=st.yrs?Math.min(st.py,st.yrs):st.py; const pv=Math.round(pr*yrs*b.premK); if(pv>A){ A=pv; b._yrMsg=`（已繳保費 ${yrs} 年 × ${b.premK} 倍 高於保額，依條款取較大者）`; } } else if(!st.py) b._yrMsg=(b._yrMsg||"")+`（以第二保單年度後計算；第一保單年度確診只給已繳（或年化）保費 ${b.premK1||1.06} 倍）`; } if(b._dd){ const R0=simItem(b,A,S,pol,X); if(R0.pay>0) R0.calc+="（保單未列日額，以日額 1,000 元估）"; rows.push(R0); return; } if(b._yr3){ const R0=simItem(b,A,S,pol,X); if(R0.pay>0) R0.calc+="（前兩個保單年度只退還已繳保費，這裡以第三年起按保額估）"; rows.push(R0); return; } if(b._amtLump){ const R0=simItem(b,A,S,pol,X); if(R0.pay>0) R0.calc+="（條款按保單所載的保險金額給付，這裡以試算保額 "+fmtN(A)+" 元估）"; rows.push(R0); return; } if(b._assumedCap){ const R0=simItem(b,A,S,pol,X); if(R0.pay>0&&!/以保額估/.test(R0.calc)) R0.calc+="（保單未列限額，以保額 "+fmtN(A)+" 元估）"; rows.push(R0); return; } if(!b._ded&&!/自負額/.test(b.n)){ const t=/病房/.test(b.n)?"病房":/門診.*手術|門診手術/.test(b.n)?"門手":/手術/.test(b.n)?"手術":/醫療費用|雜費/.test(b.n)?"雜費":""; if(t&&dedM[t]) b._ded=dedM[t]; } rows.push(simItem(b,A,S,pol,X));});
+      if(ref&&k>0){ b._ref=ref; b._refK=k; let Ar=itemAmount(ref,st,benFreq(ref),bens); if(Ar==null&&/手術/.test(ref.n)&&st.amt>0&&!st.unit&&st.amt<=5000) Ar=st.amt; if(Ar!=null) A=Ar*k; } } b._ded=(b.dv&&st.pi>=0&&b.dv[st.pi])||0; b._yrMsg=""; b._yrK=0; if(b.yrAmt&&A!=null){ const ku=st.unit&&st.amt>0?st.amt:1; if(st.py>0){ const t=b.yrAmt.filter(z=>st.py>=z[0]).pop(); if(t){ A=t[1]*ku; b._yrMsg=`（第 ${st.py} 保單年度適用 ${fmtN(t[1])} 元／單位）`; } } else { A=b.yrAmt[b.yrAmt.length-1][1]*ku; b._yrMsg=`（以第 ${b.yrAmt[b.yrAmt.length-1][0]} 保單年度起金額計；前 ${b.yrAmt[b.yrAmt.length-1][0]-1} 年為 ${fmtN(b.yrAmt[0][1])} 元／單位，可填投保日期）`; } } if(b.y12!=null&&A!=null){ if(st.py>=1&&st.py<=2){ A=Math.round(A*b.y12); b._yrMsg=`（第 ${st.py} 保單年度：條款前兩個保單年度只給第 3 年起金額的 ${Math.round(b.y12*100)}%）`; } else if(!st.py) b._yrMsg="（以第 3 保單年度起金額計；前兩個保單年度金額較低，可在客戶頁的保單分頁填投保日期）"; } if(b.y1!=null&&A!=null){ if(st.py===1){ A=Math.round(A*b.y1); b._yrMsg=`（投保後第一保單年度內確診，條款只給續保年度金額的 ${Math.round(b.y1*100)}%）`; } else if(!st.py) b._yrMsg="（以續保年度計算；投保後第一保單年度內確診的金額較低，可在客戶頁的保單分頁填投保日期）"; } if(b.mentalK!=null&&A!=null&&S&&S.major&&S.majorType==="慢性精神病"){ A=Math.round(A*b.mentalK); b._yrMsg=`（慢性精神病：條款只給保額的 ${Math.round(b.mentalK*100)}%）`; } const YM=X.yrMul||(X.yrMulT&&X.yrMulT[st.yrs]); if(YM&&st.py>0&&A!=null&&!/祝壽|身故|喪葬|保費|滿期|還本|生存/.test(b.n)){ const t=YM.filter(z=>st.py>=z[0]).pop(); if(t&&t[1]!==1){ A=Math.round(A*t[1]); b._yrK=t[1]; b._yrMsg=`（第 ${st.py} 保單年度，增額係數 ${t[1]}）`; } } if(b.premK1&&!b.premK){ b.premK=b.premK1; b._pk1=1; } if(b.premK&&A!=null){ const pr=st.prem||0; if(st.py===1&&pr>0){ A=Math.round(pr*b.premK); b._yrMsg=`（第一保單年度確診：條款給付「應已繳保險費」${b.premK} 倍）`; } else if(st.py===1){ b._yrMsg=`（第一保單年度確診：條款只給付已繳（或年化）保費的 ${b.premK1||1.06} 倍，未填保費無法換算）`; A=0; } else if(st.py>1&&pr>0&&!b._pk1&&!(b.mentalNoPrem&&S&&S.majorType==="慢性精神病")){ const yrs=st.yrs?Math.min(st.py,st.yrs):st.py; const pv=Math.round(pr*yrs*b.premK); if(pv>A){ A=pv; b._yrMsg=`（已繳保費 ${yrs} 年 × ${b.premK} 倍 高於保額，依條款取較大者）`; } } else if(!st.py) b._yrMsg=(b._yrMsg||"")+`（以第二保單年度後計算；第一保單年度確診只給已繳（或年化）保費 ${b.premK1||1.06} 倍）`; } if(b._dd){ const R0=simItem(b,A,S,pol,X); if(R0.pay>0) R0.calc+="（保單未列日額，以日額 1,000 元估）"; rows.push(R0); return; } if(b._yr3){ const R0=simItem(b,A,S,pol,X); if(R0.pay>0) R0.calc+="（前兩個保單年度只退還已繳保費，這裡以第三年起按保額估）"; rows.push(R0); return; } if(b._amtLump){ const R0=simItem(b,A,S,pol,X); if(R0.pay>0) R0.calc+="（條款按保單所載的保險金額給付，這裡以試算保額 "+fmtN(A)+" 元估）"; rows.push(R0); return; } if(b._assumedCap){ const R0=simItem(b,A,S,pol,X); if(R0.pay>0&&!/以保額估/.test(R0.calc)) R0.calc+="（保單未列限額，以保額 "+fmtN(A)+" 元估）"; rows.push(R0); return; } if(!b._ded&&!/自負額/.test(b.n)){ const t=/病房/.test(b.n)?"病房":/門診.*手術|門診手術/.test(b.n)?"門手":/手術/.test(b.n)?"手術":/醫療費用|雜費/.test(b.n)?"雜費":""; if(t&&dedM[t]) b._ded=dedM[t]; } rows.push(simItem(b,A,S,pol,X));});
   for(const r of rows){ if(r.b._ref&&(r.pay>0||r.A==null||/手術才給付|住院手術給付|門診手術/.test(r.note||""))){ const o=rows.find(x=>x.b===r.b._ref); if(o&&o.pay>0&&/手術/.test(o.b.n)){ r.note=""; r.kind=o.kind; r.pay=Math.round(o.pay*r.b._refK); r.calc=`「${o.b.n}」${fmtN(o.pay)} 元 × ${Math.round(r.b._refK*1000)/10}% = ${fmtN(r.pay)} 元`; } } }
   let note=gate.note||"";
   if(S.nhi===0){ for(const r of rows){ if(r.pay>0&&/自費/.test(r.calc)&&/雜費|病房|手術|意外實支|門手|癌手/.test(r.kind)){ r.pay=Math.round(r.pay*0.65); r.calc+="，非健保身分就醫 ×65%"; } } }
@@ -3299,7 +3304,7 @@ function mineSt(p,X,R,cfg){
   return {st:{s,age,y,plan,pi,amt:amt||0,unit,prem:prem||0,yrs,ex:false,lim,adj,d,py},plans,needAmt};
 }
 /* 投保日期（民國）：接受 105/03/12、1050312、105.3.12、105年3月12日；回傳 1050312 這種數字 */
-function rocD(v){ if(v==null||v==="") return 0; const t=String(v).trim(); let m=t.match(/^(\d{2,3})[\/.\-年\s]+(\d{1,2})(?:[\/.\-月\s]+(\d{1,2}))?/); if(!m){ const q=t.match(/^(\d{2,3})(\d{2})(\d{2})$/); if(q) m=[0,q[1],q[2],q[3]]; } if(!m){ const g=t.match(/^(19\d\d|20\d\d)[\/.\-](\d{1,2})(?:[\/.\-](\d{1,2}))?/); if(g) m=[0,String(+g[1]-1911),g[2],g[3]]; } if(!m) return 0; const y=+m[1], mo=+m[2], dd=+(m[3]||1); if(y<50||y>200||mo<1||mo>12||dd<1||dd>31) return 0; return y*10000+mo*100+dd; }
+function rocD(v){ if(v==null||v==="") return 0; const t=String(v).trim(); let m=t.match(/^(\d{2,3})[\/.\-年\s]+(\d{1,2})(?:[\/.\-月\s]+(\d{1,2}))?/); if(!m){ const q=t.match(/^(\d{2,3})(\d{2})(\d{2})$/); if(q) m=[0,q[1],q[2],q[3]]; } if(!m){ const g=t.match(/^(19\d\d|20\d\d)[\/.\-](\d{1,2})(?:[\/.\-](\d{1,2}))?/); if(g) m=[0,String(+g[1]-1911),g[2],g[3]]; } if(!m) return 0; const y=+m[1], mo=+m[2], dd=+(m[3]||1); if(y<10||y>200||mo<1||mo>12||dd<1||dd>31) return 0; return y*10000+mo*100+dd; }
 function rocToday(){ const n=new Date(); return (n.getFullYear()-1911)*10000+(n.getMonth()+1)*100+n.getDate(); }
 /* 保險年齡：足歲，未滿一歲的零頭超過六個月就多算一歲（台灣壽險慣例） */
 function insAge(bd,on){ if(!bd||!on) return null; const by=Math.floor(bd/10000), bm=Math.floor(bd/100)%100, bdd=bd%100, oy=Math.floor(on/10000), om=Math.floor(on/100)%100, od=on%100;
@@ -3312,7 +3317,7 @@ function verOf(p,d){ if(!p||!d||!p.vers) return null; return p.vers.find(v=>+v.s
 function renderMineSim(list,boxId,title,who){
   boxId=boxId||"mine-sim"; const box=document.getElementById(boxId); if(!box) return;
   const mp=document.getElementById(boxId+"-map"); if(mp&&!list.length) mp.innerHTML="";
-  if(!list.length){box.innerHTML=boxId==="calc-sim"?`<div class="empty">還沒有保單可以模擬。先在上面「自己輸入保單內容」，或到「找保單」把保單加入「我的保單」。</div>`:"";return;}
+  if(!list.length){box.innerHTML=boxId==="calc-sim"?`<div class="empty">還沒有保單可以模擬。先在上面「自己輸入保單內容」，或到「全台壽險保單」把保單加入「我的保單」。</div>`:"";return;}
   const cx=boxId==="calc-sim"; const n0=cx?1:0;
   box.innerHTML=`<section class="sim" id="msim">
     <div class="cx-step"><h3><span>${n0+1}</span>理賠狀況</h3>${simFormHTML("msim")}<p class="sim-desc" id="msim-desc"></p></div>
@@ -3335,14 +3340,14 @@ function renderMineSim(list,boxId,title,who){
     { const nw=REALP.filter(x=>x.allNew), nwSum=nw.reduce((t,x)=>t+x.amt,0), cap=selfCost||0;
       if(nw.length&&cap>0&&nwSum>cap){ const cut=nwSum-cap; grand-=cut; realNote=`${nw.length} 張 2024/10/1 後投保的新制實支實付（${nw.map(x=>esc(x.name)).join("、")}）合計 ${fmtN(nwSum)} 元，超過實際自費 ${fmtN(cap)} 元；新制要用收據正本、各家合計不超過實際花費，總額已扣除 ${fmtN(cut)} 元。`; }
       const maybe=REALP.filter(x=>!x.allNew&&x.anyNew);
-      if(REALP.length>=2&&maybe.length) realNote+=`${realNote?"另外，":""}${maybe.map(x=>esc(x.name)).join("、")} 有 2024/10/1 後的新制版本；若客戶是那之後投保的，實支實付要用收據正本、和其他新制實支合計不超過實際花費。在建檔填上投保日期就能自動判斷。`; }
+      if(REALP.length>=2&&maybe.length) realNote+=`${realNote?"另外，":""}${maybe.map(x=>esc(x.name)).join("、")} 有 2024/10/1 後的新制版本；若客戶是那之後投保的，實支實付要用收據正本、和其他新制實支合計不超過實際花費。在客戶頁的保單分頁填上投保日期就能自動判斷。`; }
     const zeroHTML=zeros.length?zeros.map(z=>`<details class="msp cx-zero"><summary><div class="msp-h"><b>${esc(z.name)}</b><span class="msp-a">${z.total>0?`${z.n} 項不給付`:"這次不理賠"}</span></div><small class="cx-why">${esc(z.why)}</small></summary>${z.ctl?`<div class="msp-ctl">${z.ctl}</div>`:""}<div class="sim-rows">${z.rows}</div></details>`).join(""):`<p class="fine">這個狀況下，每張保單的項目都有給付或不適用。</p>`;
     out.innerHTML=`<div class="cx-step"><h3><span>${n0+2}</span>總理賠金額</h3><div class="sim-total"><span>${new Set(list.map(p=>(p._cfg&&p._cfg.g)||p._g||p.name)).size} 張保單合計可領（約）</span><b>${fmtN(grand)} 元</b>${per?`<small>另外每期 ${fmtN(per)} 元（分期／長照給付）</small>`:""}${realNote?`<small class="real-note">${realNote}</small>`:""}${TIPS.length?`<small class="real-note">💡 可能再多領：${TIPS.join("；")}</small>`:""}${selfCost?`<small>這次預估自費 ${fmtN(selfCost)} 元，${grand>=selfCost?"保單合計足夠支付":`缺口 ${fmtN(selfCost-grand)} 元要自己付`}</small>`:""}</div>
         <div class="actions"><button type="button" class="btn" id="${boxId}-rep">產生給客戶的建議報告（可存成 PDF）</button></div></div>
       <div class="cx-step"><h3><span>${n0+3}</span>每張保單怎麼賠</h3>${parts.join("")||`<p class="fine">這個狀況下沒有保單給付。</p>`}</div>
       <div class="cx-step"><h3><span>${n0+4}</span>沒有理賠的險種與原因</h3>${zeroHTML}</div>
       <details class="cx-fold"><summary>保障缺口分析</summary><div id="${boxId}-adv" class="adv"><p class="fine">計算中…</p></div></details>`;
-    LAST_SIM={list,grand,per,selfCost,parts:null};
+    LAST_SIM={list,grand,per,selfCost,parts:null}; if(boxId==="mcp-claim"&&typeof MC_OPEN!=="undefined"&&MC_OPEN&&selfCost>0) K_LAST_CLM={id:MC_OPEN,grand,per,selfCost,desc:simDesc(SIM),hosp:!!((SIM.days>0||SIM.surgIn||SIM.surgOut)&&!SIM.ltc&&!SIM.disab&&!SIM.death)};
     calcAdvice(list,who).then(adv=>{ renderMineMap(boxId,list,adv,who); const el=document.getElementById(boxId+"-adv"); if(!el) return; LAST_SIM.adv=adv; LAST_SIM.M=adv.M; const items=gapAdvice(adv.M,{cost:selfCost,pay:grand,gap:selfCost-grand}); el.innerHTML=`${items.length?`<div class="sim-rows">${items.map(([k,v])=>`<div class="sr on"><div class="sr-n"><b>${esc(k)}</b><span class="sr-c">${esc(v)}</span></div></div>`).join("")}</div>`:`<p class="fine">以目前情境來看，主要保障都有。</p>`}`; });
     const rb=document.getElementById(boxId+"-rep"); if(rb) rb.addEventListener("click",()=>buildReport(boxId));
     out.querySelectorAll("[data-cfg]").forEach(e=>e.addEventListener("change",()=>{const id=e.dataset.id; const kp=list.find(x=>x._cfg&&x.vers[0].id===id); if(kp){ if(e.dataset.cfg==="amt") kp._cfg.amt=+e.value||0; else kp._cfg.plan=e.value; kp._save&&kp._save(); } else { CFG[id]=Object.assign({},CFG[id]||{}); if(e.dataset.cfg==="amt") CFG[id].amt=+e.value||0; else CFG[id].plan=e.value; cfgSave(); } const open=[...out.querySelectorAll("details.msp")].map(x=>x.open); run().then(()=>{out.querySelectorAll("details.msp").forEach((x,k)=>x.open=open[k]);});}));
@@ -3428,19 +3433,19 @@ function renderCalc(){
   const box=document.getElementById("cust-list"); if(!box) return;
   const src=document.getElementById("calc-src"); let kc=KC.find(x=>x.id===CALC_SRC);
   if(!kc&&CALC_SRC!=="mine"&&KC.length&&KC.some(x=>x.rows.length)){ kc=KC.find(x=>x.rows.length); CALC_SRC=kc.id; try{localStorage.setItem(KEY+":calc-src",CALC_SRC)}catch(e){} }
-  if(src) src.innerHTML=`<label class="calc-srcl"><span>保單來源</span><select id="calc-src-sel">${KC.map(x=>`<option value="${x.id}" ${kc&&x.id===kc.id?"selected":""}>建檔客戶：${esc(kName(x))}（${x.rows.length} 張）</option>`).join("")}<option value="mine" ${kc?"":"selected"}>我的保單＋在這裡自己輸入</option></select></label>`;
+  if(src) src.innerHTML=`<label class="calc-srcl"><span>保單來源</span><select id="calc-src-sel">${KC.map(x=>`<option value="${x.id}" ${kc&&x.id===kc.id?"selected":""}>我的客戶：${esc(kName(x))}・${x.age} 歲${x.bd?"・"+esc(x.bd):""}（${kPolN(x)} 張）</option>`).join("")}<option value="mine" ${kc?"":"selected"}>我的保單＋在這裡自己輸入</option></select></label>`;
   const sel=document.getElementById("calc-src-sel"); if(sel) sel.addEventListener("change",()=>{ CALC_SRC=sel.value; try{localStorage.setItem(KEY+":calc-src",CALC_SRC)}catch(e){} renderCalc(); });
   const nb=document.getElementById("cust-new"), n=document.getElementById("calc-note");
   if(kc){
     if(nb) nb.hidden=true; if(n) n.textContent="";
-    box.innerHTML=kc.rows.length?kc.rows.map(r=>{ const pj=r.proj!=null?PROJ[r.proj]:null; const nm=pj?`${pj.name}（${(pj.plans[r.plan||0]||{}).n||""}）`:r.cust?r.cust.name:P[r.i].name, co=pj?pj.co:r.cust?(r.cust.co||"自己輸入"):(CO[P[r.i].co]||P[r.i].co); return `<div class="mine-row"><span class="t"><b>${esc(nm)}</b><span>${esc(co)}${!pj&&r.plan?"・"+esc(r.plan):""}${!pj&&r.amt?"・"+fmtN(r.amt):""}</span></span></div>`; }).join("")+`<div class="actions"><a class="btn ghost" href="#key">回建檔修改保單 ›</a><span class="fine">${esc(kName(kc))}・${kc.age} 歲${kc.s}性</span></div>`
-      :`<div class="empty">「${esc(kName(kc))}」還沒有保單，<a href="#key">回建檔加入</a>。</div>`;
+    box.innerHTML=kc.rows.length?kc.rows.map(r=>{ const pj=r.proj!=null?PROJ[r.proj]:null; const nm=pj?`${pj.name}（${(pj.plans[r.plan||0]||{}).n||""}）`:r.cust?r.cust.name:P[r.i].name, co=pj?pj.co:r.cust?(r.cust.co||"自己輸入"):(CO[P[r.i].co]||P[r.i].co); return `<div class="mine-row"><span class="t"><b>${esc(nm)}</b><span>${esc(co)}${!pj&&r.plan?"・"+esc(r.plan):""}${!pj&&r.amt?"・"+fmtN(r.amt):""}</span></span></div>`; }).join("")+`<div class="actions"><a class="btn ghost" href="#mine" onclick="mcOpen('${kc.id}','life');return false;">回客戶頁修改保單 ›</a><span class="fine">${esc(kName(kc))}・${kc.age} 歲${kc.s}性</span></div>`
+      :`<div class="empty">「${esc(kName(kc))}」還沒有保單，<a href="#mine" onclick="mcOpen('${kc.id}','life');return false;">到客戶頁加入</a>。</div>`;
     renderMineSim(kcList(kc,renderCalc),"calc-sim",`${esc(kName(kc))}的理賠試算：發生這些事可以領多少？`,{s:kc.s,age:kc.age});
     return;
   }
   if(nb) nb.hidden=false;
   box.innerHTML=CUST.length?CUST.map(c=>{const p=custPol(c);return `<div class="mine-row"><span class="t"><b>${esc(p.name)}</b><span>${esc(p.co||"")}${p.co?"・":""}${TYPE_INFO[p.type].n}・${(c.items||[]).length} 個給付項目</span></span><button class="x" type="button" data-edit="${c.id}">修改</button><button class="x" type="button" data-rmc="${c.id}">移除</button></div>`;}).join("")
-    :`<div class="empty">還沒有自己輸入的保單。可以到「建檔」分頁替客戶建檔，或按下面的按鈕直接輸入。</div>`;
+    :`<div class="empty">還沒有自己輸入的保單。可以到「我的客戶」新增客戶和保單，或按下面的按鈕直接輸入。</div>`;
   const minePols=mine.map(id=>P.find(p=>p.vers[0].id===id)).filter(Boolean);
   const list=[...CUST.map(custPol),...minePols];
   if(minePols.length) box.innerHTML=minePols.map(p=>`<div class="mine-row"><span class="t"><b>${esc(p.name)}</b><span>${esc(CO[p.co]||p.co)}・我的保單</span></span></div>`).join("")+(CUST.length?box.innerHTML:"");
@@ -3468,7 +3473,7 @@ function bundleRuleCheck(comps){
 let CMP=null; try{CMP=JSON.parse(localStorage.getItem(CMP_KEY))}catch(e){}
 if(!CMP||!CMP.b) CMP={s:"男",age:30,b:JSON.parse(JSON.stringify(BUNDLE_PRESETS))};
 function cmpSave(){try{localStorage.setItem(CMP_KEY,JSON.stringify(CMP))}catch(e){}}
-const CMP_METRICS=[["prem","年繳保費合計","元",true],["acc","意外醫療（車禍骨折情境的意外專屬給付）","元"],["accDeath","意外身故加給","元"],["day","住院一天的定額給付（日額類合計）","元／日"],["misc","住院雜費實支實付上限","元"],["surg","住院手術給付（盲腸炎情境）","元"],["cancer","癌症一次金","元"],["major","重大傷病／重疾一次金","元"],["disab","第 1 級失能給付","元"],["ltc","長照每期給付","元／期"],["death","身故保險金","元"]];
+const CMP_METRICS=[["prem","年繳保費合計","元",true],["acc","意外醫療（車禍骨折情境的意外專屬給付）","元"],["accDeath","意外身故加給","元"],["day","住院一天的定額給付（日額類合計）","元／日"],["misc","住院雜費實支實付上限","元"],["surg","住院手術給付（盲腸炎情境）","元"],["cancer","癌症一次金","元"],["major","重大傷病／重疾一次金","元"],["disab","第 1 級失能給付","元"],["ltc","長照每月給付（每年給付的已換算成每月）","元／月"],["death","身故保險金","元"]];
 async function bundleCalc(b,who){ who=who||{s:CMP.s,age:CMP.age};
   const comps=[]; let prem=0; const tot={}; SIM_PRESETS.forEach(p=>tot[p.k]=0); const M={day:0,misc:0,surg:0,surgMax:0,accReal:0,cancer:0,major:0,mp:{},disab:0,ltc:0,death:0,acc:0,accDeath:0,accDisab:0,items:{hosp:[],surg:[],major:[],ltc:[],disab:[],acc:[]}}; let unknown=0;
   for(const it of b.items||[]){
@@ -3480,10 +3485,11 @@ async function bundleCalc(b,who){ who=who||{s:CMP.s,age:CMP.age};
     if(+it.pa>0) st.prem=+it.pa; const pr=st.prem||0; prem+=pr;
     for(const b of (X&&X.ben)||[]){ const k=cmapKey(b); if(!k) continue; let A=null; try{ A=itemAmount(b,st,benFreq(b),X.ben); }catch(e){} const f=benFreq(b); M.items[k].push({pol:pol.name,n:b.fc?b.n:(friendly(b.n)||b.n),A,f,tag:(b.r||[]).includes("依條款附表")?"依附表":"",per:/每月|每年/.test(f)||/每[月年]/.test(b.n)}); }
     comps.push({form:pol.cust?(+(it.custObj||CUST.find(x=>x.id===it.cust)||{}).form||0):(pol.form||0),coKey:pol.cust?((it.custObj||CUST.find(x=>x.id===it.cust)||{}).co||"自訂"):pol.co,name:pol.name,co:pol.cust?(pol.co||"自己輸入"):(CO[pol.co]||pol.co),prem:pr,cfg:[st.plan&&st.plan!=="自訂"?st.plan:"",st.amt?fmtN(st.amt)+(st.unit?" 單位":" 元"):"",st.y||""].filter(Boolean).join("・"),i:it.i,cust:it.cust});
+    const misc0=M.misc;
     for(const p of SIM_PRESETS){ const res=simRun(X,st,Object.assign({},SIM_DEF,p.S),pol); tot[p.k]+=res.total+(p.k==="ltc"?0:0); unknown+=res.unknown.length;
-      for(const r of res.rows){ if(p.k==="appx"){ if(r.kind==="雜費"&&r.A) M.misc+=r.A; if(r.kind==="手術") M.surg+=r.pay; } if(p.k==="cancer"&&r.kind==="癌一") M.cancer+=r.pay; if(p.k==="stroke"&&r.kind==="重疾"){ M.major+=r.pay; const nm=r.b.n; const k=/特定傷病/.test(nm)?"特定傷病（最高）":/重大疾病/.test(nm)?"重大疾病":"重大傷病"; M.mp[k]=(M.mp[k]||0)+r.pay; } if(p.k==="ltc"){ if(r.periodic) M.ltc+=Math.round(perMon(r)); } } }
+      for(const r of res.rows){ if(p.k==="appx"){ if(r.kind==="雜費"&&r.A){ const dd=r.b._ded||0; M.misc+=r.A; if(dd){ M.miscDed=(M.miscDed||0)+dd; M.miscLim=(M.miscLim||0)+r.A; } } if(r.kind==="手術") M.surg+=r.pay; } if(p.k==="cancer"&&r.kind==="癌一") M.cancer+=r.pay; if(p.k==="stroke"&&r.kind==="重疾"){ M.major+=r.pay; const nm=r.b.n; const k=/特定傷病/.test(nm)?"特定傷病（最高）":/重大疾病/.test(nm)?"重大疾病":"重大傷病"; M.mp[k]=(M.mp[k]||0)+r.pay; } if(p.k==="ltc"){ if(r.periodic) M.ltc+=Math.round(perMon(r)); } } }
     { const dz=simRun(X,st,Object.assign({},SIM_DEF,{cause:"疾病",disab:1}),pol); for(const r of dz.rows) if(r.kind==="失能"&&!r.periodic&&r.pay>0) M.disab+=r.pay; }
-    const d1=simRun(X,st,Object.assign({},SIM_DEF,{days:1}),pol); for(const r of d1.rows) if(["住院","癌住","加護"].includes(r.kind)&&(!/實支|自費/.test(r.calc)||/改領日額/.test(r.calc))&&benFreq(r.b)==="每日"&&!/費用|雜費/.test(r.b.n)) M.day+=r.pay;
+    const d1=simRun(X,st,Object.assign({},SIM_DEF,{days:1}),pol); const itemMisc=M.misc-misc0; for(const r of d1.rows) if(!(r.b.ei&&itemMisc>0)&&["住院","癌住","加護"].includes(r.kind)&&(!/實支|自費/.test(r.calc)||/改領日額/.test(r.calc))&&benFreq(r.b)==="每日"&&!/費用|雜費/.test(r.b.n)) M.day+=r.pay;
     const dd=simRun(X,st,Object.assign({},SIM_DEF,{death:1}),pol); for(const r of dd.rows) if(r.kind==="死亡") M.death+=r.pay;
     { const car=SIM_PRESETS.find(z=>z.k==="car"); const a1=simRun(X,st,Object.assign({},SIM_DEF,car.S),pol).total, a0=simRun(X,st,Object.assign({},SIM_DEF,car.S,{cause:"疾病"}),pol).total; if(a1>a0) M.acc+=a1-a0;
       const ad=simRun(X,st,Object.assign({},SIM_DEF,{cause:"意外",death:1}),pol).total; if(ad>dd.total) M.accDeath+=ad-dd.total;
@@ -3519,7 +3525,7 @@ function cmapKey(b){ const c=(typeof benCat==="function"?benCat(b):"")||"", n=b.
   if(/住院|病房|日額|雜費|門診|醫療|急診|實支|加護|燒燙傷/.test(s)) return "hosp";
   return null; }
 function cmapCards(M){ const f=fmtN; return [
-    {cls:"l",row:1,ic:"bed",t:"住院醫療",key:"hosp",has:M.day>0||M.misc>0,d:"住院日額、實支實付雜費、病房費差額",amt:[M.day>0?`日額 ${f(M.day)} 元／日`:"",M.misc>0?`雜費上限 ${f(M.misc)} 元`:""].filter(Boolean).join("・")},
+    {cls:"l",row:1,ic:"bed",t:"住院醫療",key:"hosp",has:M.day>0||M.misc>0,d:"住院日額、實支實付雜費、病房費差額",amt:[M.day>0?`日額 ${f(M.day)} 元／日`:"",M.misc>0?`雜費上限 ${f(M.misc)} 元${M.miscDed?`（自負額 ${f(M.miscDed)} 元，超過才賠）`:""}`:""].filter(Boolean).join("・")},
     {cls:"r",row:1,ic:"knife",t:"手術保障",key:"surg",has:M.surg>0||((M.items||{}).surg||[]).some(x=>x.A>0),d:"住院手術、門診手術、特定手術給付",amt:M.surg>0?`盲腸炎手術情境可領 ${f(M.surg)} 元`:""},
     {cls:"l",row:2,ic:"shield",t:"癌症・重大傷病",key:"major",has:M.major>0||M.cancer>0,d:"癌症、重大傷病一次金或分期給付",amt:[M.cancer>0?`癌症一次金 ${f(M.cancer)} 元`:"",M.major>0?(Object.keys(M.mp||{}).length?Object.entries(M.mp).filter(([k,v])=>v>0).map(([k,v])=>`${k} ${f(v)} 元`).join("・"):`重大傷病 ${f(M.major)} 元`):""].filter(Boolean).join("・")},
     {cls:"r",row:2,ic:"home",t:"長期照顧",key:"ltc",has:M.ltc>0||((M.items||{}).ltc||[]).some(x=>x.A>0),d:"長照狀態時每月或每期給付的照護費",amt:M.ltc>0?`長照每月約 ${f(M.ltc)} 元`:""},
@@ -3887,23 +3893,22 @@ function scenCardHTML(sc){ const self=scenCost(sc); return `<div class="scen-cos
   <div class="scen-total"><span>這次預估自費合計</span><b>${fmtN(self)} 元</b></div>
   <p class="fine">參考來源：${(sc.src||[]).map(s=>esc(SCN_SRC[s]||s)).join("；")}。金額為參考中間值，實際依醫院、病情與選用醫材而定。</p></div>`; }
 /* ---------- 缺口建議 ---------- */
-function gapAdvice(M,extra){
-  const out=[]; const f=fmtN;
-  if(!(M.day>0)) out.push(["住院日額","目前沒有住院日額，住院期間的病房差額、看護、收入損失都要自己扛。建議每天至少 2,000～3,000 元。"]);
-  else if(M.day<2000) out.push(["住院日額",`住院一天只有 ${f(M.day)} 元，連雙人房差額（約 2,500 元）都不夠，建議補到 2,000～3,000 元。`]);
-  if(!(M.misc>0)) out.push(["實支實付","沒有實支實付，自費醫材（達文西、支架、人工關節、水晶體）完全沒得賠，這是現在最大的缺口。建議雜費上限至少 20 萬。"]);
-  else if(M.misc<150000) out.push(["實支實付",`住院雜費上限只有 ${f(M.misc)} 元，一次達文西或脊椎特材就會超過，建議提高到 20～30 萬或加一張實支實付。`]);
-  const hasIt=k=>((M.items||{})[k]||[]).some(x=>x.A>0);
+function gapAdvice(M,extra,c){
+  const out=[]; const f=fmtN, W=v=>rvW(v); const hasIt=k=>((M.items||{})[k]||[]).some(x=>x.A>0);
+  if(!c){ try{ c=(typeof MC_OPEN!=="undefined"&&MC_OPEN&&KC.find(x=>x.id===MC_OPEN))||KC.find(x=>x.id===KCUR)||null; }catch(e){ c=null; } }
+  const G=covGaps(c||{},M); const LAB={day:"住院日額",misc:"實支實付",accReal:"意外",cancer:"癌症一次金",major:"重大傷病",disab:"失能",ltc:"長照",death:"身故"};
+  const T={
+   day:g=>g.v>0?`住院一天只有 ${f(g.v)} 元，連雙人房差額都可能不夠，建議補到每天 ${f(g.t)} 元。`:`目前沒有住院日額，住院期間的病房差額、看護、收入損失都要自己扛，建議每天 ${f(g.t)} 元。`,
+   misc:g=>(g.v>0?`住院雜費可報約 ${W(g.v)}，一次達文西或脊椎特材就可能超過，建議至少 ${W(g.t)}。`:`沒有實支實付，自費醫材（達文西、支架、人工關節、水晶體）沒得賠，建議雜費上限至少 ${W(g.t)}。`),
+   accReal:g=>g.v>0?`意外醫療實支每次 ${W(g.v)}，車禍骨折的自費骨材可能不夠，建議每次 ${W(g.t)}。`:`沒有意外醫療實支，車禍、跌倒骨折的自費骨材、復健只能靠一般醫療險，建議加意外險（意外實支每次 ${W(g.t)}）。`,
+   cancer:g=>g.v>0?`癌症一次金 ${W(g.v)}，標靶藥一年就可能超過 100 萬，建議補到 ${W(g.t)} 以上。`:(M.major>0?`沒有專門的癌症一次金；重大傷病／重大疾病一次金 ${W(M.major)} 在確診重度癌症時通常也會給付，但初期癌症不一定賠，建議另外準備癌症一次金 ${W(g.t)}。`:`沒有癌症一次金。標靶、免疫治療多在門診且常是自費，一次金才用得上，建議至少 ${W(g.t)}。`),
+   major:g=>g.v>0?`重大傷病一次金 ${W(g.v)} 偏低，建議補到 ${W(g.t)}。`:`沒有重大傷病／重大疾病一次金，中風、心肌梗塞、洗腎的長期花費沒有保障，建議至少 ${W(g.t)}。`,
+   disab:g=>g.v>0?`第 1 級失能一次金只有 ${W(g.v)}，失能後的輔具、居家改造與照護支出很大，建議補到 ${W(g.t)}。`:((M.accDisab||0)>0?`只有「意外」造成的失能有給付（最高約 ${W(M.accDisab)}），生病（例如中風）造成的失能沒有一次金，建議第 1 級失能 ${W(g.t)}。`:hasIt("disab")?`有失能分期（扶助金），但沒有失能一次金，失能初期的大筆支出要自己付，建議第 1 級失能一次金 ${W(g.t)}。`:`沒有失能保險金。失能後不只醫療費，還有長期的生活與照護支出，建議第 1 級失能至少 ${W(g.t)}。`),
+   ltc:g=>g.v>0?`長照每月約 ${f(g.v)} 元，請看護每月約 3～6 萬，建議補到每月 ${f(g.t)} 元。`:(hasIt("ltc")?`有長照一次金，但沒有分期給付；長期照顧會持續好幾年，建議每月 ${f(g.t)} 元的分期給付。`:`沒有長照給付。需要長期照顧時每月約 3～6 萬的看護費是最長期的負擔，建議每月 ${f(g.t)} 元。`),
+   death:g=>g.v>0?`身故保障約 ${W(g.v)}，低於建議的 ${W(g.t)}（可依房貸、子女教育與生活費調整）。`:`沒有身故保障，建議至少 ${W(g.t)}（可依房貸、子女教育與生活費調整）。`};
+  for(const g of G) out.push([LAB[g.k]||g.n,T[g.k](g)]);
+  if(M.miscDed>0) out.push(["實支自負額",`實支實付是自負額型：每次住院的自費要先超過 ${W(M.miscDed)}，超過的部分才開始賠，最多賠 ${W(M.miscLim||M.misc)}。小額住院（例如盲腸炎）可能一毛都不賠。`]);
   if(!(M.surg>0)){ if(hasIt("surg")) out.push(["手術","有手術相關給付，但像盲腸炎這類一般住院手術沒有定額（倍數）手術金，要看實支或特定手術條件。建議確認手術附約或加一年期手術險。"]); else out.push(["手術","沒有手術給付（定額或倍數制），門診手術、小手術領不到錢。建議加一年期手術附約。"]); }
-  if(!(M.cancer>0)&&M.major>0) out.push(["癌症一次金",`沒有專門的癌症一次金；重大傷病／重大疾病一次金 ${f(M.major)} 元在確診重度癌症時通常也會給付，但初期癌症不一定賠。標靶、免疫治療花費高，建議另外準備癌症一次金 100 萬以上。`]);
-  else if(!(M.cancer>0)) out.push(["癌症一次金","沒有癌症一次金。標靶、免疫治療多在門診且常是自費，一次金才用得上，建議至少 100 萬。"]);
-  else if(M.cancer<1000000) out.push(["癌症一次金",`癌症一次金 ${f(M.cancer)} 元，標靶藥一年就可能超過 100 萬，建議補到 100～200 萬。`]);
-  if(!(M.major>0)) out.push(["重大傷病","沒有重大傷病／重大疾病一次金，中風、心肌梗塞、洗腎的長期花費沒有保障。建議至少 100 萬。"]);
-  else if(M.major<1000000) out.push(["重大傷病",`重大傷病一次金 ${f(M.major)} 元偏低，建議補到 100 萬以上。`]);
-  if(!(M.disab>0)){ if((M.accDisab||0)>0) out.push(["失能",`只有「意外」造成的失能有給付（最高約 ${f(M.accDisab)} 元），生病（例如中風）造成的失能沒有一次金。建議第 1 級失能至少 300 萬。`]); else if(hasIt("disab")) out.push(["失能","有失能分期（扶助金）給付，但沒有失能一次金，失能初期的大筆支出（輔具、居家改造）要自己付。建議第 1 級失能一次金至少 300 萬。"]); else out.push(["失能","沒有失能保險金。失能後不只醫療費，還有長期的生活與照護支出，建議第 1 級失能至少 300 萬。"]); }
-  if(!((M.acc||0)>0)&&!((M.accReal||0)>0)) out.push(["意外","沒有意外醫療或意外住院給付。車禍、跌倒骨折的自費骨材、復健只能靠一般醫療險，建議加意外險（意外實支 5～10 萬、骨折與意外住院日額）。"]);
-  if(!(M.ltc>0)){ if(hasIt("ltc")) out.push(["長照","有長照一次金，但沒有每月（每年）分期給付。長期照顧每月約 3～6 萬的看護費會持續好幾年，建議每月 2～3 萬的分期給付。"]); else out.push(["長照","沒有長照給付。需要長期照顧時每月約 3～6 萬的看護費是最長期的負擔，建議每月 2～3 萬。"]); }
-  else if(M.ltc<20000) out.push(["長照",`長照每月約 ${f(M.ltc)} 元，請看護每月約 3～6 萬，建議補到每月 2～3 萬。`]);
   if(extra&&extra.gap>0) out.unshift(["這次情境的缺口",`這次自費約 ${f(extra.cost)} 元，保單合計可領約 ${f(extra.pay)} 元，還差 ${f(extra.gap)} 元要自己付。`]);
   return out;
 }
@@ -3946,16 +3951,17 @@ if((location.hash.slice(1)||"")==="scen") renderScen();
 
 /* ---------- 建檔：業務員自由 key 保單 ---------- */
 const KC_KEY=KEY+":clients", KC_CUR=KEY+":client-cur";
-let KC=[]; try{KC=JSON.parse(localStorage.getItem(KC_KEY))||[]}catch(e){}
+let KC=[]; try{KC=JSON.parse(localStorage.getItem(KC_KEY))||[]}catch(e){} { const seen=new Set(); let fx=0; for(const c of KC){ if(!c.id||seen.has(c.id)){ c.id="k"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); fx++; } seen.add(c.id); } if(fx) try{ localStorage.setItem(KC_KEY,JSON.stringify(KC)); }catch(e){} }
 let KCUR=null; try{KCUR=localStorage.getItem(KC_CUR)}catch(e){}
 /* 臨時建議書：只存在這台裝置（mpdraft 開頭不會同步），不進「我的客戶」，只留最新一份 */
 const KDRAFT_KEY="mpdraft-v1";
 try{ const d=JSON.parse(localStorage.getItem(KDRAFT_KEY)); if(d&&d.id){ d.tmp=1; KC=KC.filter(x=>x.id!==d.id); KC.push(d); } }catch(e){}
 function kcDraft(){ return KC.find(x=>x.tmp); }
-function kcDraftNew(){ KC=KC.filter(x=>!x.tmp); const c={id:"t"+Date.now().toString(36),tmp:1,name:"",s:"男",age:30,rows:[]}; KC.push(c); KCUR=c.id; kcSave(); return c; }
-function kcDraftKeep(c){ delete c.tmp; c.id="k"+Date.now().toString(36); KC=KC.filter(x=>x!==c); KC.unshift(c); KCUR=c.id; kcSave(); return c; }
+function kcDraftNew(){ KC=KC.filter(x=>!x.tmp); const c={id:kcUid("t"),tmp:1,name:"",s:"男",age:30,rows:[]}; KC.push(c); KCUR=c.id; kcSave(); return c; }
+function kcDraftKeep(c){ delete c.tmp; c.id=kcUid("k"); KC=KC.filter(x=>x!==c); KC.unshift(c); KCUR=c.id; kcSave(); return c; }
 function kcSave(){ try{localStorage.setItem(KC_KEY,JSON.stringify(KC.filter(x=>!x.tmp))); const d=KC.find(x=>x.tmp); if(d) localStorage.setItem(KDRAFT_KEY,JSON.stringify(d)); else localStorage.removeItem(KDRAFT_KEY); localStorage.setItem(KC_CUR,KCUR||"");}catch(e){} const t=document.getElementById("k-saved"); if(t){t.textContent="✓ 已自動儲存"; clearTimeout(kcSave._t); kcSave._t=setTimeout(()=>{t.textContent="";},1500);} }
-function kcNew(name){ const c={id:"k"+Date.now().toString(36),name:name||"",s:"男",age:30,rows:[]}; KC.unshift(c); KCUR=c.id; kcSave(); return c; }
+function kcUid(p){ return (p||"k")+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function kcNew(name){ const c={id:kcUid("k"),name:name||"",s:"男",age:30,rows:[]}; KC.unshift(c); KCUR=c.id; kcSave(); return c; }
 function kcCur(){ let c=KC.find(x=>x.id===KCUR); if(!c) c=KC[0]||kcNew(""); KCUR=c.id; return c; }
 const kName=c=>c.tmp?("📝 臨時建議書"+(c.name?"（"+c.name+"）":"")):(c.name||"未命名客戶");
 const kgid=()=>"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -3976,7 +3982,7 @@ function renderKey(){
     <aside class="kside">
       <button type="button" class="kbig knewc" id="k-newc"><span class="kplus">＋</span><span><b>新增客戶</b><small>建立一位新客戶，再加保單</small></span></button>
       <div class="kside-h"><b>客戶資料</b><span class="ksaved" id="k-saved"></span></div>
-      <label><span>客戶</span><select id="k-cl">${KC.map(x=>`<option value="${x.id}" ${x.id===c.id?"selected":""}>${esc(kName(x))}（${x.rows.length} 張）</option>`).join("")}</select></label>
+      <label><span>客戶</span><select id="k-cl">${KC.map(x=>`<option value="${x.id}" ${x.id===c.id?"selected":""}>${esc(kName(x))}（${kPolN(x)} 張）</option>`).join("")}</select></label>
       <label><span>姓名</span><input type="text" id="k-name" value="${esc(c.name)}" placeholder="例如 王小明"></label>
       <label><span>出生日期（民國）</span><input id="k-bd" inputmode="numeric" placeholder="例：85/03/15" value="${esc(c.bd||"")}"></label>
       <label><span>年齡</span><input type="number" inputmode="numeric" id="k-age" title="沒填出生日期時，所有保單都用這個年齡算保費；填了出生日期，會依每張保單的投保日期自動算投保年齡" min="0" max="110" value="${c.age}"></label>
@@ -4039,7 +4045,7 @@ function renderKey(){
   $k("k-go").addEventListener("click",()=>{ CALC_SRC=c.id; try{localStorage.setItem(KEY+":calc-src",CALC_SRC)}catch(e){} location.hash="#calc"; });
   kRows(c);
 }
-function kClOpt(c){ const o=document.querySelector(`#k-cl option[value="${c.id}"]`); if(o) o.textContent=`${kName(c)}（${c.rows.length} 張）`; }
+function kClOpt(c){ const o=document.querySelector(`#k-cl option[value="${c.id}"]`); if(o) o.textContent=`${kName(c)}（${kPolN(c)} 張）`; }
 const kInitial=s=>(s||"?").replace(/^(臺灣|台灣)/,"台")[0];
 async function kRows(c,opts){
   if(!opts&&window.K_CTX&&K_CTX.c===c&&document.body.contains(K_CTX.box)) opts=K_CTX;
@@ -4151,22 +4157,22 @@ let K_FOLD={}; try{K_FOLD=JSON.parse(localStorage.getItem(KEY+":kfold"))||{}}cat
 function kFold(key,title,sub,inner){ return `<details class="sim-fold kfold" data-kf="${key}" ${K_FOLD[key]?"open":""}><summary><span class="sf-ic">▶</span><span><b>${title}</b><small>${sub}</small></span></summary>${inner}</details>`; }
 function kFoldWire(box){ box.querySelectorAll("details[data-kf]").forEach(d=>d.addEventListener("toggle",()=>{ K_FOLD[d.dataset.kf]=d.open; try{localStorage.setItem(KEY+":kfold",JSON.stringify(K_FOLD))}catch(e){} })); }
 /* ---------- 建檔下方：理賠內容（隨輸入即時更新）＋建議補強的缺口 ---------- */
-const K_ROWS=[["住院醫療","bed",[["day","住院日額","元／日"],["misc","住院雜費實支實付上限","元"]]],["手術保障","knife",[["surg","住院手術（盲腸炎情境）","元"]]],["重大傷病","shield",[["cancer","癌症一次金","元"],["major","重大傷病／重大疾病一次金","元"]]],["長期照顧","home",[["ltc","長照每期給付","元／期"]]],["失能保障","chair",[["disab","第 1 級失能","元"]]],["意外保障","acc",[["acc","車禍骨折情境的意外專屬給付","元"],["accDeath","意外身故加給","元"]]],["身故","shield",[["death","身故保險金","元"]]]];
+const K_ROWS=[["住院醫療","bed",[["day","住院日額","元／日"],["misc","住院雜費實支實付上限","元"]]],["手術保障","knife",[["surg","住院手術（盲腸炎情境）","元"]]],["重大傷病","shield",[["cancer","癌症一次金","元"],["major","重大傷病／重大疾病一次金","元"]]],["長期照顧","home",[["ltc","長照每月給付（每年給付的已換算成每月）","元／月"]]],["失能保障","chair",[["disab","第 1 級失能","元"]]],["意外保障","acc",[["acc","車禍骨折情境的意外專屬給付","元"],["accDeath","意外身故加給","元"]]],["身故","shield",[["death","身故保險金","元"]]]];
 const K_GAP_TYPES={"住院日額":[0,3],"實支實付":[1],"手術":[2],"癌症一次金":[4],"重大傷病":[5,6],"失能":[8,14],"長照":[7],"意外":[9,14]};
 const kShort=n=>n.replace(/^(臺灣|台灣|中華|三商美邦|第一金|合作金庫|法國巴黎|中國信託|英國保誠|新光|國泰|富邦|南山|全球|遠雄|台銀|臺銀|凱基|安聯|保誠|宏泰|元大|安達|友邦|保德信|台新|新安東京|明台|兆豐|和泰|華南|泰安|第一|國寶|蘇黎世|美國|康健|新光)?(人壽|產物|產險)?(保險股份有限公司)?/,"").replace(/(健康|傷害)?保險(附約|附加條款)?(\(.*?\)|（.*?）)?$/,"")||n;
 /* ---------- 各張保單給付明細（含條款細項，像保單 DM 的給付表） ---------- */
 function kBenUnit(f){ return f==="每日"?"元／日":f==="每月"?"元／月":f==="每年"?"元／年":"元"; }
 async function kBenHTML(c){ const out=[];
-  for(const r of c.rows){ if(r.cust||r.proj!=null) continue; const p=P[r.i]; if(!p||!p.hd) continue; const n=Math.floor(p.i/200);
+  for(const r of c.rows){ if(r.proj!=null||r.cust){ const bk=(await rvBookRows({rows:[r],age:c.age,s:c.s}))[0]; if(bk) out.push(`<article class="kb-pol"><h5>${esc(bk.name)}${bk.cfg?`<small>${esc(bk.cfg)}</small>`:""}</h5>${bk.items.map(it=>`<div class="kb-it"><div class="kb-r"><span class="kb-n">${esc(it.n)}</span><span class="kb-a">${esc(it.a)}</span></div>${it.c?`<p class="kb-d">${esc(it.c)}</p>`:""}</div>`).join("")}</article>`); continue; } const p=P[r.i]; if(!p||!p.hd) continue; const n=Math.floor(p.i/200);
     const X=(await loadShard(n)||{})[p.i]; if(!X||!X.ben||!X.ben.length) continue; const R=p.hr?((await loadRate(n))||{})[p.i]:null;
     let st; try{ st=mineSt(p,X,R,{s:c.s,age:c.age,plan:r.plan||"",amt:r.amt||0,y:r.y||"",d:r.d||""}).st; }catch(e){ continue; }
-    const hasFc=X.ben.some(b=>b.fc); const main=hasFc?X.ben.filter(b=>b.fc):X.ben; const rest=hasFc?X.ben.filter(b=>!b.fc):[];
+    const hasFc=X.ben.some(b=>b.fc); const bcat=b=>{ const n=(b.fc||"")+b.n; return /長期照[顧護]|長照|失智/.test(n)?"ltc":/失能|殘廢/.test(n)?"disab":/癌/.test(n)?"cancer":/重大|特定傷病|重症/.test(n)?"major":/身故|喪葬/.test(n)?"death":/手術/.test(n)?"surg":/住院|病房|日額|雜費|實支/.test(n)?"hosp":/祝壽|滿期|生存|還本/.test(n)?"live":"other"; }; const fcCats=new Set(X.ben.filter(b=>b.fc).map(bcat)); const main=hasFc?X.ben.filter(b=>b.fc||(!fcCats.has(bcat(b))&&!["live","other"].includes(bcat(b)))):X.ben; const rest=hasFc?X.ben.filter(b=>!b.fc&&!main.includes(b)):[];
     const amt=b=>{ let A=null; try{ A=itemAmount(b,st,benFreq(b),X.ben); }catch(e){} return A>0?A:null; };
-    const item=b=>{ const A=amt(b), f=benFreq(b); const subs=(b.sub||[]).filter(s=>s&&s.n); const cond=subs.length>1&&subs.every(s=>s.m===1);
+    const item=b=>{ const A=amt(b), f=benFreq(b); const subs=(b.sub||[]).filter(s=>s&&s.n&&!(s.m===1&&(s.n===b.n||s.n===b._pn||s.n===b.cn))); const cond=subs.length>1&&subs.every(s=>s.m===1);
       const chips=(b.r||[]).filter(z=>!/^保額 × |^日額 × |^每單位/.test(z)||A==null).slice(0,3);
       return `<div class="kb-it"><div class="kb-r"><span class="kb-n">${esc(b.cn||b.n)}</span><span class="kb-a">${A!=null?`${fmtN(A)} <i>${kBenUnit(f)}</i>`:`<small>${esc(chips.join("・")||"依條款")}</small>`}</span></div>
-        ${b.fd?`<p class="kb-d">${esc(b.fd)}</p>`:""}${A!=null&&chips.length?`<p class="kb-d">${esc(chips.join("・"))}</p>`:""}
-        ${subs.length?`${cond?`<p class="kb-d">符合下列任一項：</p>`:""}<ul class="kb-sub">${subs.map(s=>`<li><span>${esc(s.n)}</span><span>${A!=null&&s.m>0&&!cond?`${fmtN(Math.round(A*s.m))} <i>${kBenUnit(f)}</i>`:""}</span></li>`).join("")}</ul>`:""}</div>`; };
+        ${b.ageMin!=null||b.ageMax!=null?`<p class="kb-d kb-age">⚠ ${b.ageMin!=null?`保險年齡 ${b.ageMin} 歲（含）以後才適用`:""}${b.ageMax!=null?`保險年齡 ${b.ageMax} 歲前才適用`:""}${(b.ageMin!=null&&+c.age<b.ageMin)||(b.ageMax!=null&&+c.age>=b.ageMax)?`（${c.age} 歲目前不適用）`:""}</p>`:""}${b.ei?`<p class="kb-d">與實支實付二擇一，理賠時取較多的一種</p>`:""}${p.type===7&&/分期|扶助/.test(b.n)&&X.ben.some(o=>o!==b&&/分期|扶助/.test(o.n)&&(/長期照/.test(o.n)!==/長期照/.test(b.n)))?`<p class="kb-d kb-age">⚠ ${/長期照/.test(b.n)?"與失能分期擇一，只領一種":"與長照分期擇一，只領一種"}</p>`:""}${st&&b.dv&&st.pi>=0&&b.dv[st.pi]>0?`<p class="kb-d kb-age">⚠ 自負額 ${fmtN(b.dv[st.pi])} 元${f==="每日"?"／日":""}，超過才賠</p>`:""}${b.fd?`<p class="kb-d">${esc(b.fd)}</p>`:""}${A!=null&&chips.length?`<p class="kb-d">${esc(chips.join("・"))}</p>`:""}
+        ${subs.length?`${cond?`<p class="kb-d">符合下列任一項：</p>`:""}<ul class="kb-sub">${subs.map(s=>`<li><span>${esc(s.n)}</span><span>${A!=null&&s.m>0&&!cond?`${fmtN(Math.round(A*s.m))} <i>${/總額|累計/.test(s.n)?"元":kBenUnit(f)}</i>`:""}</span></li>`).join("")}</ul>`:""}</div>`; };
     const groups=[]; for(const b of main){ const g=hasFc?b.fc:""; let G=groups.find(x=>x.g===g); if(!G){ G={g,L:[]}; groups.push(G); } G.L.push(b); }
     const amtTxt=st.amt>0&&!X.plans?.length?`${st.unit?"投保 ":""}${limFmt(st.amt,st)}`:(st.plan||"");
     out.push(`<article class="kb-pol"><h5>${esc(p.name)}${amtTxt?`<small>${esc(amtTxt)}</small>`:""}</h5>
@@ -4316,20 +4322,21 @@ const RV_BK_COL=["pk","bl","or","gr","pu","te"];
 const rvW=v=>v>=10000?(v%10000===0?fmtN(v/10000):(+(v/10000).toFixed(2)))+" 萬元":fmtN(v)+" 元";
 async function rvBookRows(c){ const out=[];
   for(const r of c.rows){
-    if(r.cust||r.proj!=null){ const cu=r.cust||projCust(r,c.age,c.s)||{}; out.push({r,name:cu.name||"自己輸入的保單",co:cu.co||"",code:"",cfg:"",items:(cu._ben||cu.ben||[]).slice(0,14).map(b=>({n:b.n||"",a:b.amt?rvW(+b.amt):(b.r||[]).join("・")||"依條款",c:""}))}); continue; }
+    if(r.proj!=null){ const cu=projCust(r,c.age,c.s)||{}; const pl=cu._plan||{items:[]}; out.push({r,name:cu.name||"產險專案",co:cu.co||"",code:"",cfg:pl.n||"",items:(pl.items||[]).filter(([n,a])=>a>0).map(([n,a,u])=>({n:String(n).replace(/保險金(?=$|（|\()/,""),a:String(pjAmt(a,u)).replace(/<[^>]+>/g,""),c:""})).filter((it,k,A)=>A.findIndex(z=>z.n===it.n&&z.a===it.a)===k).slice(0,16)}); continue; }
+    if(r.cust){ const cu=r.cust; const X=custX(cu); out.push({r,name:cu.name||"自己輸入的保單",co:cu.co||"自己輸入",code:"",cfg:cu.prem>0?`年繳 ${fmtN(cu.prem)} 元`:"",items:(X.ben||[]).slice(0,14).map(b=>{ const v=(b.pv||[])[0]||0; const f=benFreq(b); return {n:String(b.n).replace(/保險金(?=$|（|\()/,""),a:v>0?(kBenUnit(f)==="元"?rvW(v):`${fmtN(v)} ${kBenUnit(f)}`):"依條款",c:(b.r||[]).filter(z=>/最多/.test(z)).join("・")}; })}); if(!out[out.length-1].items.length) out[out.length-1].items=[{n:"給付內容",a:"未填金額",c:"可在保單分頁修改"}]; continue; }
     const p=P[r.i]; if(!p) continue; const n=Math.floor(p.i/200); const X=(await loadShard(n)||{})[p.i];
     const base={r,name:p.name,co:CO[p.co]||p.co,code:(p.codes||[])[0]||"",cfg:"",items:[]};
     if(!X||!X.ben||!X.ben.length){ base.items=X&&X.rn?[{n:"附加約定",a:"不另外給付",c:X.rn}]:[{n:"給付內容",a:"尚未整理",c:"請看條款原文"}]; out.push(base); continue; }
     const R=p.hr?((await loadRate(n))||{})[p.i]:null; let st=null;
     try{ st=mineSt(p,X,R,{s:c.s,age:c.age,plan:r.plan||"",amt:r.amt||0,y:r.y||"",d:r.d||""}).st; }catch(e){}
     if(st) base.cfg=st.amt>0&&!X.plans?.length?limFmt(st.amt,st):(st.plan||"");
-    const hasFc=X.ben.some(b=>b.fc); const main=hasFc?X.ben.filter(b=>b.fc):X.ben; base.waive=X.ben.some(b=>/豁免/.test(b.n||""))||(X.facts||[]).some(z=>/豁免/.test(z.join("")));
+    const hasFc=X.ben.some(b=>b.fc); const bcat=b=>{ const n=(b.fc||"")+b.n; return /長期照[顧護]|長照|失智/.test(n)?"ltc":/失能|殘廢/.test(n)?"disab":/癌/.test(n)?"cancer":/重大|特定傷病|重症/.test(n)?"major":/身故|喪葬/.test(n)?"death":/手術/.test(n)?"surg":/住院|病房|日額|雜費|實支/.test(n)?"hosp":/祝壽|滿期|生存|還本/.test(n)?"live":"other"; }; const fcCats=new Set(X.ben.filter(b=>b.fc).map(bcat)); const main=hasFc?X.ben.filter(b=>b.fc||(!fcCats.has(bcat(b))&&!["live","other"].includes(bcat(b)))):X.ben; base.waive=X.ben.some(b=>/豁免/.test(b.n||""))||(X.facts||[]).some(z=>/豁免/.test(z.join("")));
     for(const b of main){ let A=null, f=benFreq(b); try{ A=st?itemAmount(b,st,f,X.ben):null; }catch(e){}
       const chips=(b.r||[]).filter(z=>!/^保額 × |^日額 × |^每單位/.test(z));
-      const amt=A>0?(kBenUnit(f)==="元"?rvW(A):`${fmtN(A)} ${kBenUnit(f)}`):(chips[0]||"依條款");
-      let cond=(A>0?chips.slice(0,2):chips.slice(1,3)).filter(z=>z.length<=16).join("・"); if(!cond&&b.fd&&b.fd.length<=16) cond=b.fd; { const ag=[b.ageMin!=null?`${b.ageMin} 歲（含）以後才適用`:"",b.ageMax!=null?`${b.ageMax} 歲前才適用`:""].filter(Boolean).join("・"); if(ag){ const now=+c.age||0; const off=(b.ageMin!=null&&now<b.ageMin)||(b.ageMax!=null&&now>=b.ageMax); cond=(off?"⚠ 目前不適用："+ag:ag)+(cond?"・"+cond:""); } }
+      const tot=/最高總額|總額|累計最高|最高給付總/.test(b.n); const amt=A>0?((tot||kBenUnit(f)==="元")?rvW(A):`${fmtN(A)} ${kBenUnit(f)}`):(chips[0]||"依條款");
+      let cond=(A>0?chips.slice(0,2):chips.slice(1,3)).filter(z=>z.length<=16).join("・"); if(!cond&&b.fd&&b.fd.length<=16) cond=b.fd; if(b.ei) cond="與實支實付二擇一，理賠時取較多的一種"+(cond?"・"+cond:""); if(p.type===7&&/分期|扶助/.test(b.n)&&X.ben.some(o=>o!==b&&/分期|扶助/.test(o.n)&&(/長期照/.test(o.n)!==/長期照/.test(b.n)))) cond=(/長期照/.test(b.n)?"與失能分期擇一，只領一種":"與長照分期擇一，只領一種")+(cond?"・"+cond:""); { const dd=st&&b.dv&&st.pi>=0?b.dv[st.pi]:0; if(dd>0) cond=`⚠ 自負額 ${f==="每日"?fmtN(dd)+" 元／日":rvW(dd)}，超過才賠`+(cond?"・"+cond:""); } { const ag=[b.ageMin!=null?`${b.ageMin} 歲（含）以後才適用`:"",b.ageMax!=null?`${b.ageMax} 歲前才適用`:""].filter(Boolean).join("・"); if(ag){ const now=+c.age||0; const off=(b.ageMin!=null&&now<b.ageMin)||(b.ageMax!=null&&now>=b.ageMax); cond=(off?"⚠ 目前不適用："+ag:ag)+(cond?"・"+cond:""); } }
       base.items.push({n:String(b.cn||b.n).replace(/保險金(?=$|（|\()/,""),a:amt,c:cond});
-      const subs=(b.sub||[]).filter(s=>s&&s.n&&s.m>0&&s.m!==1); if(A>0&&subs.length&&subs.length<=4) for(const s of subs) base.items.push({n:"　└ "+String(s.n).replace(/保險金(?=$|（|\()/,""),a:kBenUnit(f)==="元"?rvW(Math.round(A*s.m)):`${fmtN(Math.round(A*s.m))} ${kBenUnit(f)}`,c:""}); }
+      const subs=(b.sub||[]).filter(s=>s&&s.n&&s.m>0&&s.m!==1); if(A>0&&subs.length&&subs.length<=4) for(const s of subs) base.items.push({n:"　└ "+String(s.n).replace(/保險金(?=$|（|\()/,""),a:(kBenUnit(f)==="元"||/總額|累計最高/.test(s.n))?rvW(Math.round(A*s.m)):`${fmtN(Math.round(A*s.m))} ${kBenUnit(f)}`,c:""}); }
     out.push(base); }
   return out; }
 const rvCat=n=>/實支|醫療費用/.test(n)?"實支實付":/癌/.test(n)?"癌症保障":/長期照顧|長照|失智/.test(n)?"長期照顧":/重大傷病|重大疾病|特定傷病|重症/.test(n)?"重大傷病":/豁免/.test(n)?"豁免保費":/意外|傷害/.test(n)?"意外保障":/失能/.test(n)?"失能保障":/住院|日額|定額|醫療|手術/.test(n)?"住院醫療":/壽險|終身保險|定期保險|養老/.test(n)?"壽險保障":"保障內容";
@@ -4376,14 +4383,14 @@ function rvGo(k){ RV_PG=k; rvSave(); document.querySelectorAll("#rv [data-rvpg]"
   const rv=document.getElementById("rv"); if(rv&&rv.classList.contains("show")) rv.scrollTop=0; }
 function rvShowFit(){ const rv=document.getElementById("rv"), bk=document.getElementById("rv-book"); if(!rv||!bk) return; bk.style.zoom=""; if(!rv.classList.contains("show")) return; const w=bk.scrollWidth; const avail=rv.clientWidth-40; if(w>avail) bk.style.zoom=(avail/w).toFixed(3); }
 function rvShow(){ const rv=document.getElementById("rv"); if(!rv) return; if(!document.getElementById("rv-book")){ alert("請先加入保單，等計算完成再開始展示。"); return; }
-  rv.classList.add("show"); document.body.classList.add("rv-showing");
+  rv.classList.add("show"); document.body.classList.add("rv-showing"); try{ history.pushState(Object.assign({},history.state||{},{rvshow:1}),"",location.hash||"#mine"); }catch(e){}
   let n=document.getElementById("rv-shnav"); if(!n){ n=document.createElement("div"); n.id="rv-shnav"; n.innerHTML=`<button type="button" data-d="-1" aria-label="上一頁">◀ 上一頁</button><span class="t"></span><button type="button" data-d="1" aria-label="下一頁">下一頁 ▶</button><button type="button" class="x" aria-label="結束展示">✕ 結束</button>`; rv.appendChild(n);
     n.querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>{ const i=RV_PGS.findIndex(x=>x[0]===RV_PG)+(+b.dataset.d); if(RV_PGS[i]) rvGo(RV_PGS[i][0]); }));
     n.querySelector(".x").addEventListener("click",rvShowEnd); }
   rvGo(RV_PGS.some(x=>x[0]===RV_PG)?RV_PG:"book");
   try{ if(rv.requestFullscreen) rv.requestFullscreen().catch(()=>{}); }catch(e){}
   setTimeout(rvShowFit,300); }
-function rvShowEnd(){ const rv=document.getElementById("rv"); if(rv) rv.classList.remove("show"); document.body.classList.remove("rv-showing"); const n=document.getElementById("rv-shnav"); if(n) n.remove(); const bk=document.getElementById("rv-book"); if(bk) bk.style.zoom="";
+function rvShowEnd(fromPop){ if(!fromPop&&history.state&&history.state.rvshow){ try{ window._mcIgnorePop=1; history.back(); }catch(e){} } const rv=document.getElementById("rv"); if(rv) rv.classList.remove("show"); document.body.classList.remove("rv-showing"); const n=document.getElementById("rv-shnav"); if(n) n.remove(); const bk=document.getElementById("rv-book"); if(bk) bk.style.zoom="";
   if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }
 document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement&&document.body.classList.contains("rv-showing")) rvShowEnd(); else rvShowFit(); });
 document.addEventListener("keydown",e=>{ if(!document.body.classList.contains("rv-showing")) return; const i=RV_PGS.findIndex(x=>x[0]===RV_PG);
@@ -4403,16 +4410,16 @@ async function rvPages(c,G,rowName,cos){
   const D=[
    {k:"major",col:"pre",n:"重大傷病",u:"一次金",ic:"major",v:M.major||0,t:ND.major,f:v=>rvW(v)},
    {k:"cancer",col:"pre",n:"癌症",u:"一次金",ic:"cancer",v:M.cancer||0,t:ND.cancer,f:v=>rvW(v)},
-   {k:"spec",col:"pre",n:"特定傷病",u:"一次金",ic:"spec",v:spec,t:500000,f:v=>rvW(v)},
+   {k:"spec",col:"pre",n:"特定傷病",u:"一次金（參考）",ic:"spec",v:spec,t:0,f:v=>rvW(v)},
    {k:"day",col:"mid",n:"住院日額",u:"",ic:"day",v:M.day||0,t:ND.day,f:v=>fmtN(v)+"元/日"},
-   {k:"misc",col:"mid",n:"醫療實支實付",u:"",ic:"misc",v:M.misc||0,t:ND.misc,f:v=>"最高 "+rvW(v)},
+   {k:"misc",col:"mid",n:"醫療實支實付",u:M.miscDed?`自負額 ${rvW(M.miscDed)}：自費超過才賠`:"",ic:"misc",v:M.misc||0,t:ND.misc,f:v=>"最高 "+rvW(v)},
    {k:"accReal",col:"mid",n:"意外實支實付",u:"",ic:"accReal",v:M.accReal||0,t:ND.accReal,f:v=>"最高 "+rvW(v)},
-   {k:"surg",col:"mid",n:"手術",u:"",ic:"surg",v:M.surg||0,t:30000,f:v=>"約 "+rvW(v)},
-   {k:"ctx",col:"mid",n:"癌症治療",u:"(化療/放療/標靶)",ic:"ctx",v:ctx,t:300000,f:v=>"約 "+rvW(v)},
+   {k:"surg",col:"mid",n:"手術",u:"以盲腸炎住院手術為例（參考）",ic:"surg",v:M.surg||0,t:0,f:v=>"約 "+rvW(v)},
+   {k:"ctx",col:"mid",n:"癌症治療",u:"化療／放療／標靶（參考）",ic:"ctx",v:ctx,t:0,f:v=>"約 "+rvW(v)},
    {k:"disab",col:"post",n:"失能",u:"一次金",ic:"disab",v:M.disab||0,t:ND.disab,f:v=>rvW(v),alt:M.accDisab>0?"僅意外 "+rvW(M.accDisab):""},
    {k:"ltc",col:"post",n:"長期照顧",u:"(長照)",ic:"ltc",v:M.ltc||0,t:ND.ltc,f:v=>"每月 "+rvW(v)},
-   {k:"waive",col:"post",n:"保費豁免",u:"(失能/重大傷病等)",ic:"waive",v:waive?1:0,t:1,f:v=>v?"有":"沒有"}];
-  for(const d of D){ [d.lv,d.lt]=covLv(d.v,d.t); if(!d.v&&d.alt){ d.lv="low"; d.lt="僅意外"; } }
+   {k:"waive",col:"post",n:"保費豁免",u:"失能／重大傷病等（參考）",ic:"waive",v:waive?1:0,t:0,f:v=>v?"有":"沒有"}];
+  for(const d of D){ [d.lv,d.lt]=covLv(d.v,d.t); if(d.k==="misc"&&M.miscDed>0&&d.lv==="ok"){ d.lv="mid"; d.lt="有自負額"; } if(!(d.t>0)&&!(d.v>0)){ d.lv="na"; d.lt="沒有"; } if(!d.v&&d.alt){ d.lv="low"; d.lt="僅意外"; } }
   const need=(+c.need||0)*10000; const ls=need>0?Math.min(100,Math.round(life/need*100)):(life>0?Math.min(100,Math.round(life/ND.death*100)):0); const [llv,llt]=covLv(life,need||ND.death);
   const ads=Math.min(100,Math.round(((M.death||0)+(M.accDeath||0))/(need||ND.death)*100)); const [alv,alt]=covLv((M.death||0)+(M.accDeath||0),need||ND.death);
   const GA=covGaps(c,M); const gaps=GA.slice(0,3).map(g=>Object.assign({},g,{f:(D.find(d=>d.k===g.k)||{}).f})); const tl=!GA.length?"ok":GA.length>=3?"low":"mid";
@@ -4425,7 +4432,7 @@ async function rvPages(c,G,rowName,cos){
     <div class="dz-main">${["pre","mid","post"].map(k=>`<section class="dz-col dzc-${k}"><h4><img class="dz-hi" src="ic/${colH[k][0]}.webp" alt="">${colH[k][1]}<small>｜${colH[k][2]}</small></h4>${D.filter(d=>d.col===k).map(card).join("")}</section>`).join("")}
      <section class="dz-love"><h4><img class="dz-hi" src="ic/love.webp" alt="">愛與責任<small>｜壽險</small></h4><div class="dz-lb">
       <div class="dz-li dz-${llv}"><img class="dz-ic" src="ic/death.webp" alt=""><span class="dz-n"><b>一般身故</b><small>${life>0?rvW(life):"沒有"}</small></span><span class="dz-t">${llt}</span></div>
-      <div class="dz-li dz-${alv}"><img class="dz-ic" src="ic/accDeath.webp" alt=""><span class="dz-n"><b>意外身故</b><small>${(M.death||0)+(M.accDeath||0)>0?rvW((M.death||0)+(M.accDeath||0)):"沒有"}</small></span><span class="dz-t">${alt}</span></div>
+      <div class="dz-li dz-${alv}"><img class="dz-ic" src="ic/accDeath.webp" alt=""><span class="dz-n"><b>意外身故</b><small>含一般身故・${(M.death||0)+(M.accDeath||0)>0?rvW((M.death||0)+(M.accDeath||0)):"沒有"}</small></span><span class="dz-t">${alt}</span></div>
       <div class="dz-ls"><img class="dz-ic" src="ic/life.webp" alt=""><small>壽險保額（合計）</small><b>${life>0?rvW(life):"0 元"}</b></div>
       <div class="dz-need">${need>0?`<h5>家庭責任需求 vs 目前保額</h5><div class="dz-bar"><span>家庭責任需求</span><i style="--w:100%" class="n"></i><b>${rvW(need)}</b></div><div class="dz-bar"><span>目前保額</span><i style="--w:${Math.min(100,Math.round(life/need*100))}%" class="h"></i><b>${rvW(life)}</b></div>`:`<h5>家庭責任需求</h5><p class="fine">在「總覽」分頁的「調整建議額度」填入身故需求（房貸＋子女教育＋生活費），就會顯示缺口。</p>`}</div>
       ${need>0?`<div class="dz-gapbox ${need>life?"":"ok"}"><small>${need>life?"缺口":"已足夠"}</small><b>${need>life?rvW(need-life):"✓"}</b></div>`:""}</div></section></div></div></div>
@@ -4460,11 +4467,13 @@ async function rvPages(c,G,rowName,cos){
 let CALC_SRC=""; try{CALC_SRC=localStorage.getItem(KEY+":calc-src")||""}catch(e){}
 function kcList(c,onChange){ return c.rows.map(r=>{ if(r.proj!=null){ const pc=projCust(r)||{name:"",_ben:[]}; const cp=custPol(pc); cp._c=pc; cp._g=r.g; return cp; } if(r.cust){ const cp=custPol(r.cust); cp._c=r.cust; cp._g=r.g; return cp; } const p=Object.assign({},P[r.i]); p._cfg=r; p._save=()=>{ kcSave(); onChange&&onChange(); }; return p; }); }
 /* 商品挑選視窗：o={} 選主約；o={g,co,coName} 在這張保單加附約（公司鎖定） */
+/* 視窗開著時，瀏覽器「上一頁」只關視窗、留在原頁 */
+function dlgHist(dlg){ try{ history.pushState(Object.assign({},history.state||{},{dlg:1}),"",location.hash||"#mine"); }catch(e){ return; } dlg.addEventListener("close",()=>{ if(history.state&&history.state.dlg){ window._mcIgnorePop=1; history.back(); } },{once:true}); }
 function kPick(c,o){
   const rider=!!o.g, PR=!!o.prop;
   let dlg=document.getElementById("k-dlg"); if(!dlg){ dlg=document.createElement("dialog"); dlg.id="k-dlg"; dlg.className="rep-dlg kdlg"; document.body.appendChild(dlg); }
   const cos=[...new Set(P.filter(p=>!p.e&&p.form===0&&!!p.prop===PR).map(p=>p.co))].map(k=>[k,CO[k]||k]).sort((a,b)=>a[1].localeCompare(b[1],"zh-Hant"));
-  dlg.innerHTML=`<div class="rep-form"><div class="kdlg-h"><div><span class="kstep">${rider?"加附約":"第 1 步：選主約"}</span><h3>${rider?`${esc(o.coName)}的附約`:PR?"選擇產物保單主約":"選擇壽險保單主約"}</h3></div><button type="button" class="kdel" id="kp-x" aria-label="關閉">✕</button></div>
+  dlg.innerHTML=`<div class="rep-form"><div class="kdlg-h"><div><span class="kstep">${rider?"加附約":PR?"第 1 步：選產險保單":"第 1 步：選主約"}</span><h3>${rider?`${esc(o.coName)}的附約`:PR?"選擇產險保單（專案或條款商品）":"選擇壽險保單主約"}</h3></div><button type="button" class="kdel" id="kp-x" aria-label="關閉">✕</button></div>
     <input type="search" id="kp-q" placeholder="${rider?"輸入附約名稱關鍵字，例如 實支、手術、癌症":(PR?"輸入商品名稱，例如 傷害、旅行、安心":"輸入商品名稱或保單代號，例如 真心安、HSB")}" autocomplete="off">
     ${PR&&!rider&&PROJ.length?`<div class="kseg kp-mode" role="group"><button type="button" data-pm="proj" aria-pressed="true">⭐ 現售專案（選計劃）</button><button type="button" data-pm="pol" aria-pressed="false">條款商品</button></div>`:""}
     <div class="kp-f">${rider?`<span class="kp-lock">🔒 ${esc(o.coName)}</span>`:`<select id="kp-co"><option value="">全部${PR?"產物":"人壽"}公司</option>${cos.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join("")}</select>`}
@@ -4481,11 +4490,13 @@ function kPick(c,o){
     L.sort((a,b)=>(b.hr-a.hr)||((a.e?1:0)-(b.e?1:0))||a.name.length-b.name.length);
     const tot=L.length; dlg.querySelector("#kp-n").textContent=(q||co)?`${tot} 張`:""; L=L.slice(0,80);
     dlg.querySelector("#kp-list").innerHTML=(q||co)?(L.length?L.map(p=>`<button type="button" class="kp-it" data-i="${p.i}"><span><b>${esc(p.name)}</b><small>${rider?"":esc(CO[p.co]||p.co)+"・"}${FORM_LAB[p.form]||"主約"}・${TYPE_INFO[p.type].n}${p.codes.length?"・"+esc(p.codes.slice(0,2).join("/")):""}</small></span><span class="kp-tag">${p.e?`<span class="pill off">已停售</span>`:""}${p.hr?`<span class="pill on">可算保費</span>`:""}</span></button>`).join("")+(tot>80?`<p class="fine">還有 ${tot-80} 張，請輸入更精確的名稱</p>`:""):`<div class="empty">找不到。舊保單可以關掉視窗，用「自己輸入」。</div>`):`<p class="fine">輸入商品名稱、保單代號，或先選一家公司。</p>`;
-    dlg.querySelectorAll(".kp-it").forEach(b=>b.addEventListener("click",()=>{ c.rows.push({i:+b.dataset.i,g:rider?o.g:kgid()}); kcSave(); dlg.close(); kRows(c); }));
+    dlg.querySelectorAll(".kp-it").forEach(b=>b.addEventListener("click",async()=>{ const p=P[+b.dataset.i]; let ok=true;
+      try{ const X=p&&p.hd?(await loadShard(Math.floor(p.i/200))||{})[p.i]:null; let ia=X&&X.ia; if(!ia&&p&&p.hr){ const R=((await loadRate(Math.floor(p.i/200)))||{})[p.i]; const ages=[]; ((R&&R.c)||[]).forEach(z=>Object.keys(z.a||{}).forEach(k=>{ if(/^\d+$/.test(k)) ages.push(+k); })); if(ages.length) ia=[Math.min(...ages),Math.max(...ages)]; } const age=+c.age||0; if(ia&&(age<ia[0]||age>ia[1])) ok=confirm(`「${p.name}」的投保年齡是 ${ia[0]}～${ia[1]} 歲，${kName(c)}目前 ${age} 歲。\n\n・新投保：這個年齡不能投保。\n・已經持有的舊保單：按「確定」加入，再填投保日期，保費會依當時年齡計算。\n\n仍要加入嗎？`); }catch(e){}
+      if(!ok) return; c.rows.push({i:+b.dataset.i,g:rider?o.g:kgid()}); kcSave(); dlg.close(); kRows(c); }));
   };
   dlg.querySelector("#kp-q").addEventListener("input",draw); dlg.querySelector("#kp-old").addEventListener("input",draw); if(!rider) dlg.querySelector("#kp-co").addEventListener("input",draw);
   dlg.querySelector("#kp-x").addEventListener("click",()=>dlg.close());
-  draw(); dlg.showModal(); setTimeout(()=>dlg.querySelector("#kp-q").focus(),50);
+  draw(); dlg.showModal(); dlgHist(dlg); setTimeout(()=>dlg.querySelector("#kp-q").focus(),50);
 }
 /* 自己輸入（沿用理賠試算的自訂保單表單）；rider={g,co} 時是加在某張保單下的附約 */
 function kCustOpen(c,k,rider){
@@ -4501,7 +4512,7 @@ function kCustOpen(c,k,rider){
   dlg.onclick=e=>{const d=e.target.closest("[data-del]"); if(d) d.closest(".ck-row").remove();};
   dlg.querySelector("#cust-form").addEventListener("submit",e=>{ e.preventDefault(); const c2=custRead(); if(!c2.items.length){alert("至少要填一個有金額的給付項目");return;} c2.prem=+dlg.querySelector("#kc-prem").value||0; c2.prop=rider?!!rider.prop:kp;
     if(k!=null) c.rows[k]={cust:c2,g:c.rows[k].g}; else c.rows.push({cust:c2,g:rider?rider.g:kgid()}); kcSave(); dlg.close(); kRows(c); });
-  dlg.showModal();
+  dlg.showModal(); dlgHist(dlg);
 }
 if((location.hash.slice(1)||"")==="key") renderKey();
 
@@ -4550,7 +4561,7 @@ async function kClaimRun(c){
   const exp=SIM.room*SIM.days+SIM.misc+SIM.surgFee+SIM.surgOutFee; const selfCost=simSelfCost();
   const capped=exp>0&&realPay>exp; const grandCap=capped?grand-(realPay-exp):grand;
   const whyL=Object.entries(why).sort((a,b)=>b[1].n-a[1].n).slice(0,10);
-  K_LAST_CLM={id:c.id,grand:grandCap,per,selfCost,desc:simDesc(SIM)};
+  K_LAST_CLM={id:c.id,grand:grandCap,per,selfCost,desc:simDesc(SIM),hosp:!!((SIM.days>0||SIM.surgIn||SIM.surgOut)&&!SIM.ltc&&!SIM.disab&&!SIM.death)};
   out.innerHTML=`<div class="sim-total"><span>${list.length} 項保單合計可領（約）</span><b>${fmtN(grandCap)} 元</b>${per?`<small>另外每期 ${fmtN(per)} 元（分期／長照給付）</small>`:""}${selfCost?`<small>這次預估自費 ${fmtN(selfCost)} 元，${grandCap>=selfCost?"保單合計足夠支付":`缺口 ${fmtN(selfCost-grandCap)} 元要自己付`}</small>`:""}${capped?`<small class="kcs-cap">損害填補原則：各張實支實付合計 ${fmtN(realPay)} 元，但實際自費只有 ${fmtN(exp)} 元，113 年 10 月後投保的實支實付保單只賠到實際花費，已以 ${fmtN(exp)} 元計。若是之前投保、可副本理賠的舊保單，合計最高可領 ${fmtN(grand)} 元。</small>`:""}${SIM.excl?`<small class="kcs-cap">目前選了「${esc((SIM_EXCL.find(z=>z[0]===SIM.excl)||[])[1]||SIM.excl)}」，各張保單依除外事項判斷。</small>`:""}</div>
     <div class="kcs-list">${parts.join("")}</div>
     ${whyL.length?`<div class="kcs-why"><h4>為什麼有些項目這次不賠？</h4><ul>${whyL.map(([k2,v])=>`<li><b>${esc(k2)}</b><small>${[...v.t].join("、")}・${v.n} 項</small></li>`).join("")}</ul></div>`:""}
@@ -4577,14 +4588,15 @@ function mcName(r){ return r.proj!=null?((PROJ[r.proj]||{}).name||"產險專案"
 let MC_HL=null;
 /* 客戶頁：點進一位客戶，上方小分頁切換 總覽／理賠試算／建檔修改／建議書／資產／三階段健診卡／連結 */
 let MC_OPEN=null, MC_TAB="ov"; try{ const o=JSON.parse(localStorage.getItem(KEY+":mc-open")||"null"); if(o){ MC_OPEN=o.id; MC_TAB=o.tab||"ov"; } }catch(e){}
-window.mcOpen=id=>{ MC_OPEN=id; MC_TAB="ov"; mcSaveOpen(); renderClients(); window.scrollTo({top:0}); };
-function mcOpen(id,tab){ MC_OPEN=id; MC_TAB=tab||"ov"; mcSaveOpen(); if(location.hash==="#mine"){ try{renderClients();}catch(e){} window.scrollTo({top:0}); } else location.hash="#mine"; }
+function mcOpen(id,tab){ MC_OPEN=id; MC_TAB=tab||"ov"; mcSaveOpen(); if(location.hash!=="#mine"){ try{ history.pushState({mc:id},"","#mine"); }catch(e){ location.hash="#mine"; } route(); } else { mcPush(id); try{renderClients();}catch(e){} } window.scrollTo({top:0}); }
+function mcDropEmpty(){ const before=KC.length; KC=KC.filter(x=>x.tmp||x.name||(x.rows||[]).length||(x.assets||[]).length||(x.cars||[]).length); if(KC.length!==before) kcSave(); }
+function mcClose(){ if(window.asTargetOff) asTargetOff(); MC_OPEN=null; mcDropEmpty(); mcSaveOpen(); try{ history.replaceState({},"","#mine"); }catch(e){} renderClients(); }
 function mcSaveOpen(){ try{ localStorage.setItem(KEY+":mc-open",JSON.stringify(MC_OPEN?{id:MC_OPEN,tab:MC_TAB}:null)); }catch(e){} }
 function mcBarShow(on){ const bar=document.querySelector(".mc-bar"), intro=document.querySelector('[data-view="mine"] > .intro'); if(bar) bar.hidden=!on; if(intro) intro.hidden=!on; }
 const MC_TABS=[["ov","📋 總覽"],["life","🩺 壽險保單"],["prop","🏠 產險保單"],["book","📖 存摺・儀表板"],["claim","🧾 理賠試算"],["asset","💰 資產"],["card","❤️ 健診卡"]];
-function mcRadar(ax){ const n=ax.length, cx=110, cy=104, R=78, pt=(i,r)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [cx+Math.cos(a)*R*r, cy+Math.sin(a)*R*r]; };
+function mcRadar(ax){ const n=ax.length, cx=130, cy=104, R=74, pt=(i,r)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [cx+Math.cos(a)*R*r, cy+Math.sin(a)*R*r]; };
   const ring=f=>ax.map((_,i)=>pt(i,f).join(",")).join(" ");
-  return `<svg viewBox="0 0 220 210" class="mcp-radar" role="img" aria-label="保障雷達圖">${[.25,.5,.75,1].map(f=>`<polygon points="${ring(f)}" class="g"/>`).join("")}${ax.map((_,i)=>`<line x1="${cx}" y1="${cy}" x2="${pt(i,1)[0]}" y2="${pt(i,1)[1]}" class="g"/>`).join("")}
+  return `<svg viewBox="0 0 260 210" class="mcp-radar" role="img" aria-label="保障雷達圖">${[.25,.5,.75,1].map(f=>`<polygon points="${ring(f)}" class="g"/>`).join("")}${ax.map((_,i)=>`<line x1="${cx}" y1="${cy}" x2="${pt(i,1)[0]}" y2="${pt(i,1)[1]}" class="g"/>`).join("")}
     <polygon points="${ax.map((x,i)=>pt(i,Math.max(.04,x.r)).join(",")).join(" ")}" class="v"/>${ax.map((x,i)=>{ const p=pt(i,1.2); return `<text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" class="${x.r<.5?"bad":x.r<1?"mid":""}">${x.n}</text>`; }).join("")}</svg>`; }
 function mcGauge(s){ const a=Math.max(0,Math.min(100,s))/100, L=Math.PI*80; return `<svg viewBox="0 0 200 118" class="mcp-gauge"><path d="M20 100 A80 80 0 0 1 180 100" class="t"/><path d="M20 100 A80 80 0 0 1 180 100" class="v ${s<60?"bad":s<85?"mid":"ok"}" stroke-dasharray="${L*a} ${L}"/><text x="100" y="84" text-anchor="middle" class="n">${s}</text><text x="100" y="106" text-anchor="middle" class="u">保障分數</text></svg>`; }
 document.addEventListener("cv-score",e=>{ const d=e.detail; const el=document.getElementById("mcp-score"); if(!el||el.dataset.id!==d.id) return;
@@ -4598,13 +4610,15 @@ function mcGapHead(c){ const lt=document.querySelector(".mcp-gap"); if(!lt) retu
 function renderClientPage(box,c){
   mcBarShow(false); box.classList.add("mcp-on"); const sc=c.cvs;
   if(!MC_TABS.some(t=>t[0]===MC_TAB)) MC_TAB="ov";
-  box.innerHTML=`<div class="mcp"><button type="button" class="mcp-back" id="mcp-back">‹ 返回客戶列表</button>
-    <div class="mcp-head"><span class="kbadge mcp-av">${esc((c.name||"客")[0])}</span><div class="mcp-id"><h2>${esc(kName(c))}</h2><small>${c.age} 歲${c.s}性｜${kPolN(c)} 張保單${window.assetSummary&&assetSummary(c)?"｜"+esc(assetSummary(c)):""}</small></div>
-      <span class="mcp-gap ${!sc?"n":sc.gap>=3?"r":sc.gap?"y":"g"}"><i></i>${!sc?(c.rows.length?"保障計算中":"還沒有保單"):sc.gap?`保障缺口 ${sc.gap} 項`:"保障完整"}</span><button type="button" class="kdel sm" id="mcp-del" aria-label="刪除客戶" title="刪除客戶">✕</button></div>
+  box.innerHTML=`<div class="mcp"><button type="button" class="mcp-back" id="mcp-back">‹ 回客戶列表</button>
+    <div class="mcp-head"><span class="kbadge mcp-av">${esc((c.name||"客")[0])}</span><div class="mcp-id"><h2>${esc(kName(c))}</h2><small>${c.age} 歲（保險年齡）${c.s}性｜${kPolN(c)} 張保單${window.assetSummary&&assetSummary(c)?"｜"+esc(assetSummary(c)):""}</small></div>
+      <span class="mcp-gap ${!sc?"n":sc.gap>=3?"r":sc.gap?"y":"g"}"><i></i>${!sc?(c.rows.length?"保障計算中":"還沒有保單"):sc.gap?`保障缺口 ${sc.gap} 項`:"保障完整"}</span><button type="button" class="mcp-delb" id="mcp-del" title="刪除這位客戶">🗑 刪除客戶</button></div>
     <div class="mcp-tabs" role="tablist">${MC_TABS.map(([k,n])=>`<button type="button" role="tab" data-mct="${k}" aria-selected="${k===MC_TAB}">${n}</button>`).join("")}</div>
     <div class="mcp-body" id="mcp-body"></div></div>`;
-  box.querySelector("#mcp-back").onclick=()=>{ if(window.asTargetOff) asTargetOff(); MC_OPEN=null; mcSaveOpen(); renderClients(); };
-  box.querySelector("#mcp-del").onclick=()=>{ if(confirm(`確定刪除客戶「${kName(c)}」？（建議先下載備份檔）`)){ if(window.asTargetOff) asTargetOff(); KC=KC.filter(x=>x.id!==c.id); if(KCUR===c.id) KCUR=KC[0]?KC[0].id:null; kcSave(); MC_OPEN=null; mcSaveOpen(); renderClients(); } };
+  box.querySelector("#mcp-back").onclick=()=>{ mcClose(); window.scrollTo({top:0}); };
+  box.querySelector("#mcp-del").onclick=()=>{ if(confirm(`確定刪除客戶「${kName(c)}」和這位客戶的 ${kPolN(c)} 張保單？\n刪除後 10 秒內可以按「復原」。`)){ if(window.asTargetOff) asTargetOff(); const pos=KC.indexOf(c); KC=KC.filter(x=>x.id!==c.id); if(KCUR===c.id) KCUR=KC[0]?KC[0].id:null; kcSave(); MC_OPEN=null; mcSaveOpen(); renderClients();
+      let bar=document.getElementById("k-undo"); if(!bar){ bar=document.createElement("div"); bar.id="k-undo"; document.body.appendChild(bar); } bar.innerHTML=`<span>已刪除客戶「${esc(kName(c))}」</span><button type="button">↩ 復原</button>`; bar.classList.add("show"); clearTimeout(kUndo._t);
+      bar.querySelector("button").onclick=()=>{ if(!KC.includes(c)) KC.splice(Math.max(0,pos),0,c); kcSave(); bar.classList.remove("show"); renderClients(); toast("已復原客戶"); }; kUndo._t=setTimeout(()=>bar.classList.remove("show"),10000); } };
   box.querySelectorAll("[data-mct]").forEach(b=>b.onclick=()=>{ MC_TAB=b.dataset.mct; mcSaveOpen(); box.querySelectorAll("[data-mct]").forEach(x=>x.setAttribute("aria-selected",x===b)); mcTab(c); });
   mcTab(c); mcCalcGap(c); }
 /* 客戶頁：每 5 年保費變化（自然費率／一年期附約會隨年齡調高） */
@@ -4622,7 +4636,7 @@ function mcGrowHTML(c,KS){ const L=KS.filter(x=>x.p>0||(x.at&&x.at(c.age)>0)); i
   </tbody></table></div><p class="fine">保費依各商品費率表、以該年齡重新查表估算；保險公司調整費率、職業或體況加費時，實際保費會不同。超過投保或續保年齡上限的年度顯示「－」。</p></section>`; }
 function mcTab(c){ const body=document.getElementById("mcp-body"); if(!body) return; if(window.asTargetOff) asTargetOff(); window.K_CTX=null; const t=MC_TAB, none=!c.rows.length;
   const panel=(ic,h,p,btn,id)=>`<div class="mcp-pn"><div class="mcp-pn-ic">${ic}</div><h3>${h}</h3><p>${p}</p>${btn?`<button type="button" class="btn" id="${id}">${btn}</button>`:""}</div>`;
-  const head=()=>{ mcGapHead(c); clearTimeout(head._t); head._t=setTimeout(()=>mcCalcGap(c),400); const sm=document.querySelector(".mcp-id small"); if(sm) sm.textContent=`${c.age} 歲${c.s}性｜${kPolN(c)} 張保單${window.assetSummary&&assetSummary(c)?"｜"+assetSummary(c):""}`; const h=document.querySelector(".mcp-id h2"); if(h) h.textContent=kName(c); };
+  const head=()=>{ mcGapHead(c); clearTimeout(head._t); head._t=setTimeout(()=>mcCalcGap(c),400); const sm=document.querySelector(".mcp-id small"); if(sm) sm.textContent=`${c.age} 歲（保險年齡）${c.s}性｜${kPolN(c)} 張保單${window.assetSummary&&assetSummary(c)?"｜"+assetSummary(c):""}`; const h=document.querySelector(".mcp-id h2"); if(h) h.textContent=kName(c); };
   if(t==="ov"){ body.innerHTML=`<details class="mcp-info"><summary>✏️ 基本資料<small>姓名、生日、年齡、性別、職業類別</small></summary><div class="mcp-info-g">
       <label><span>姓名</span><input type="text" data-bi="name" value="${esc(c.name||"")}" placeholder="例如 王小明"></label>
       <label><span>出生日期（民國）</span><input data-bi="bd" inputmode="numeric" placeholder="例：85/03/15" value="${esc(c.bd||"")}"></label>
@@ -4631,15 +4645,15 @@ function mcTab(c){ const body=document.getElementById("mcp-body"); if(!body) ret
       <label><span>職業類別</span><select data-bi="job">${["1","2","3","4","5","6"].map(v=>`<option value="${v}" ${String(c.job||1)===v?"selected":""}>第 ${v} 類</option>`).join("")}</select></label>
       </div><p class="fine">改完會自動存檔；年齡、性別、職業會影響保費和保障計算。</p></details>
     <div class="mcp-score" id="mcp-score" data-id="${c.id}"><p class="as-note">保障計算中…</p></div><div class="mcp-cv" id="mcp-cv"></div>`;
-    body.querySelectorAll("[data-bi]").forEach(inp=>inp.addEventListener("change",()=>{ const k=inp.dataset.bi, v=inp.value.trim();
-      if(k==="name") c.name=v; else if(k==="s") c.s=v; else if(k==="job") c.job=v;
-      else if(k==="age") c.age=v===""?30:Math.max(0,Math.min(110,+v));
-      else if(k==="bd"){ c.bd=v; const bd=rocD(v); if(bd){ const a=insAge(bd,rocToday()); if(a!=null){ c.age=a; const ai=body.querySelector('[data-bi="age"]'); if(ai) ai.value=a; } } }
-      kcSave(); head(); toast("✓ 已儲存基本資料"); if(k!=="name"){ const cv=body.querySelector("#mcp-cv"); if(cv&&window.clientViewIn) clientViewIn(cv,c); } }));
-    if(none){ body.querySelector("#mcp-score").innerHTML=`<p class="as-note">這位客戶還沒有保單，到「壽險保障」或「產險保障」分頁新增保單。</p>`; }
+    body.querySelectorAll("[data-bi]").forEach(inp=>inp.addEventListener("change",()=>{ const k=inp.dataset.bi, v=inp.value.trim(); let warn="";
+      if(k==="name"){ c.name=v; const du=KC.filter(x=>x!==c&&!x.tmp&&x.name&&x.name===v); if(du.length) warn=(`⚠ 已經有 ${du.length} 位同名客戶「${v}」（${du.map(x=>x.age+" 歲"+(x.bd?"・生日 "+x.bd:"")).join("、")}）。如果是同一人，請回列表開原本那位；不是同一人，建議填生日方便分辨。`); } else if(k==="s") c.s=v; else if(k==="job") c.job=v;
+      else if(k==="age"){ const bd=rocD(c.bd); const ba=bd?insAge(bd,rocToday()):null; const na=v===""?30:Math.max(0,Math.min(110,+v)); if(ba!=null&&na!==ba){ warn=(`⚠ 依生日 ${c.bd} 算出是 ${ba} 歲（保險年齡），年齡已改回；要改年齡請先修改生日`); inp.value=ba; c.age=ba; } else c.age=na; }
+      else if(k==="bd"){ const bd=rocD(v); if(v&&(!bd||bd>rocToday())){ toast("⚠ 看不懂這個生日，請用民國年／月／日，例如 45/03/01 或 450301"); inp.value=c.bd||""; return; } c.bd=bd?`${Math.floor(bd/10000)}/${String(Math.floor(bd/100)%100).padStart(2,"0")}/${String(bd%100).padStart(2,"0")}`:v; if(bd){ inp.value=c.bd; const a=insAge(bd,rocToday()); if(a!=null){ c.age=a; const ai=body.querySelector('[data-bi="age"]'); if(ai) ai.value=a; } } }
+      kcSave(); head(); toast(warn||"✓ 已儲存基本資料"); if(warn){ let w=body.querySelector(".mcp-warn"); if(!w){ w=document.createElement("p"); w.className="mcp-warn"; const g=body.querySelector(".mcp-info-g"); if(g) g.after(w); } w.textContent=warn; } else { const w=body.querySelector(".mcp-warn"); if(w) w.remove(); } if(k!=="name"){ const cv=body.querySelector("#mcp-cv"); if(cv&&window.clientViewIn) clientViewIn(cv,c); } }));
+    if(none){ body.querySelector("#mcp-score").innerHTML=`<p class="as-note">這位客戶還沒有保單，到「壽險保單」或「產險保單」分頁，用「📸 拍照加保單」或「＋ 新增保單」加入。</p>`; }
     if(window.clientViewIn) clientViewIn(body.querySelector("#mcp-cv"),c); else body.querySelector("#mcp-cv").innerHTML='<p class="as-note">載入中，請稍候再點一次。</p>'; return; }
   if(t==="life"||t==="prop"){ const pr=t==="prop";
-    body.innerHTML=`<div class="mcp-pol"><div class="mcp-pol-h"><div><b>${pr?"產險保障":"壽險保障"}</b><small>${pr?"意外險、傷害醫療、旅平、車險等產物保單":"壽險、醫療、癌症、重大傷病、長照、失能等人壽公司保單"}</small></div><div class="mcp-pol-t"><small>年繳保費合計</small><b id="mcp-tot">…</b><small id="mcp-totn"></small></div></div>
+    body.innerHTML=`<div class="mcp-pol"><div class="mcp-pol-h"><div><b>${pr?"產險保單":"壽險保單"}</b><small>${pr?"意外險、傷害醫療、旅平、車險等產物保單":"壽險、醫療、癌症、重大傷病、長照、失能等人壽公司保單"}</small></div><div class="mcp-pol-t"><small>年繳保費合計</small><b id="mcp-tot">…</b><small id="mcp-totn"></small></div></div>
       <div class="mcp-pol-rows" id="mcp-rows"></div><div id="mcp-grow"></div>
       <div class="kadd mcp-add"><button type="button" class="kbig snap" id="mcp-snap"><span class="kplus">📸</span><span><b>拍照加保單</b><small>拍保單或建議書，AI 自動讀出來</small></span></button><button type="button" class="kbig${pr?" prop":""}" id="mcp-add"><span class="kplus">＋</span><span><b>${pr?"新增產物保單":"新增壽險保單"}</b><small>${pr?"產險公司：意外險、傷害醫療、旅平等":"人壽公司：先選主約，再加附約"}</small></span></button><button type="button" class="kbig alt" id="mcp-cust"><span class="kplus">✎</span><span><b>自己輸入</b><small>舊保單、資料庫找不到的保單</small></span></button></div>
       <p class="fine">修改計劃、保額、年期、投保日期或實繳保費後會自動存檔，總覽、存摺和儀表板也會跟著更新。</p></div>`;
@@ -4653,7 +4667,7 @@ function mcTab(c){ const body=document.getElementById("mcp-body"); if(!body) ret
     const ob=document.querySelector('section[data-view="rv"] #rv-box'); if(ob) ob.innerHTML="";
     KCUR=c.id; kcSave(); body.innerHTML=`<div class="mcp-rv" id="rv-box"></div>`; try{ renderRv(); }catch(e){ console.error(e); body.innerHTML='<p class="as-note">載入失敗，請重新整理再試一次。</p>'; } return; }
   if(t==="asset"){ if(window.assetIn) assetIn(body,c); else body.innerHTML='<p class="as-note">資產功能載入中，請稍候再點一次。</p>'; return; }
-  if(t==="claim"){ if(none){ body.innerHTML=panel("🧾","保單理賠","這位客戶還沒有保單，先到「壽險保障」或「產險保障」新增保單。"); return; }
+  if(t==="claim"){ if(none){ body.innerHTML=panel("🧾","保單理賠","這位客戶還沒有保單，先到「壽險保單」或「產險保單」分頁新增。"); return; }
     const cs=document.getElementById("calc-sim"); if(cs) cs.innerHTML=""; const cm=document.getElementById("calc-sim-map"); if(cm) cm.innerHTML="";
     body.innerHTML=`<div class="mcp-pol-h"><div><b>保單理賠試算</b><small>選擇住院、手術、癌症、意外等情境，算出${esc(kName(c))}每張保單和合計可以領多少，附算式</small></div></div><div id="mcp-claim"></div><p class="fine disc-top">⚠ 試算依公開條款與網站預設情境估算，僅供業務規劃參考，實際理賠金額以保險公司審核結果為準。</p>`;
     renderMineSim(kcList(c,()=>mcTab(c)),"mcp-claim",`${esc(kName(c))}的理賠試算`,{s:c.s,age:c.age}); return; }
@@ -4665,20 +4679,33 @@ function renderClients(){
   const hl=t=>{ if(!q) return esc(t); const i=t.toLowerCase().indexOf(q); return i<0?esc(t):esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length)); };
   const L=KC.filter(c=>!c.tmp&&(c.rows.length||c.name)).filter(c=>{ if(!q) return true; if((c.name||"").toLowerCase().includes(q)) return true; return c.rows.some(r=>mcName(r).toLowerCase().includes(q)); });
   const n=document.getElementById("mc-n"); if(n) n.textContent=q?`${L.length} 位符合`:`共 ${L.length} 位客戶`;
-  const addCard=q?"":`<button type="button" class="mc-addc" id="mc-addc"><span class="kplus">＋</span><b>新增客戶</b><small>建立新客戶，開始建檔保單</small></button>`;
+  const addCard=q?"":`<button type="button" class="mc-addc" id="mc-addc"><span class="kplus">＋</span><b>新增客戶</b><small>建立新客戶，開始加入保單</small></button>`;
   if(MC_OPEN){ const oc=KC.find(x=>x.id===MC_OPEN); if(oc){ renderClientPage(box,oc); return; } MC_OPEN=null; }
   mcBarShow(true); box.classList.remove("mcp-on");
   box.innerHTML=addCard+(L.length?L.map(c=>{ const pols=c.rows.map(mcName); const show=q?pols.filter(t=>t.toLowerCase().includes(q)):pols; const sc=c.cvs;
     const lt=!sc?["n","尚未計算"]:sc.gap>=3?["r",`缺口 ${sc.gap} 項`]:sc.gap>0?["y",`缺口 ${sc.gap} 項`]:["g","保障完整"];
-    return `<button type="button" class="mc-c mc-cc${c.id===MC_HL?" mc-new":""}" data-mcid="${c.id}"><div class="mc-h"><span class="kbadge">${esc((c.name||"客")[0])}</span><div><b>${hl(kName(c))}</b><small>${c.age} 歲${c.s}性・${kPolN(c)} 張保單</small></div><span class="mc-go">›</span></div>
+    return `<button type="button" class="mc-c mc-cc${c.id===MC_HL?" mc-new":""}" data-mcid="${c.id}"><div class="mc-h"><span class="kbadge">${esc((c.name||"客")[0])}</span><div><b>${hl(kName(c))}</b><small>${c.age} 歲${c.s}性${c.bd?`・生日 ${esc(c.bd)}`:""}・${kPolN(c)} 張保單</small></div><span class="mc-go">›</span></div>
       ${window.assetSummary&&assetSummary(c)?`<div class="mc-asum">💰 ${esc(assetSummary(c))}</div>`:""}${q&&show.length?`<div class="mc-pols">${show.slice(0,3).map(t=>`<span>・${hl(t)}</span>`).join("")}</div>`:""}
       <div class="mc-foot"><span class="mc-lt ${lt[0]}"><i></i>${lt[1]}</span><span class="fine">點開看總覽、壽險、產險、資產…</span></div></button>`; }).join("")
-    :`<div class="empty">${q?"找不到符合的客戶。":"還沒有建檔過的客戶。按左邊「＋ 新增客戶」開始。"}</div>`);
-  box.querySelectorAll("[data-mcid]").forEach(el=>el.addEventListener("click",()=>{ MC_OPEN=el.dataset.mcid; mcSaveOpen(); renderClients(); window.scrollTo({top:0,behavior:"smooth"}); }));
-  const ac=document.getElementById("mc-addc"); if(ac) ac.addEventListener("click",()=>{ const nc=kcNew(""); MC_OPEN=nc.id; MC_TAB="ov"; mcSaveOpen(); renderClients(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>{ const d=document.querySelector(".mcp-info"); if(d) d.open=true; const n=document.querySelector('[data-bi="name"]'); if(n) n.focus(); },120); });
+    :`<div class="empty">${q?"找不到符合的客戶。":"還沒有客戶。按「＋ 新增客戶」開始。"}</div>`);
+  box.querySelectorAll("[data-mcid]").forEach(el=>el.addEventListener("click",()=>{ MC_OPEN=el.dataset.mcid; mcSaveOpen(); mcPush(MC_OPEN); renderClients(); window.scrollTo({top:0,behavior:"smooth"}); }));
+  const ac=document.getElementById("mc-addc"); if(ac) ac.addEventListener("click",()=>{ const nc=kcNew(""); MC_OPEN=nc.id; MC_TAB="ov"; mcSaveOpen(); mcPush(nc.id); renderClients(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>{ const d=document.querySelector(".mcp-info"); if(d) d.open=true; const n=document.querySelector('[data-bi="name"]'); if(n) n.focus(); },120); });
   if(MC_HL){ const el=box.querySelector(`[data-mcid="${MC_HL}"]`); if(el) setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),80); MC_HL=null; }
 }
 { const q=document.getElementById("mc-q"); if(q) q.addEventListener("input",renderClients); }
+/* 我的客戶：備份／匯入（和原本建檔頁的備份檔格式相同） */
+function kcBackupTxt(){ const codes=KC.filter(x=>!x.tmp&&(x.rows.length||x.name)).map(x=>kcEncode(x)).filter(Boolean); const ext=KC.filter(x=>!x.tmp&&(x.rows.length||x.name)).map(x=>({n:x.name||"",s:x.s,age:x.age,bd:x.bd||"",a:x.assets||[]})); return {n:Math.max(codes.length,ext.length),txt:JSON.stringify({app:"醫療險保單大全",v:2,date:new Date().toISOString().slice(0,10),codes,ext},null,1)}; }
+function kcImportTxt(t){ const j=JSON.parse(t); const codes=Array.isArray(j)?j:(j.codes||[]); let nNew=0,nUp=0;
+  const ext=j.ext||[]; const used=new Set(); const same=(x,n,s,age,bd)=>x.name===n&&!used.has(x)&&(bd&&x.bd?x.bd===bd:(+x.age===+age&&x.s===s));
+  const plan=[]; codes.forEach((code,ci)=>{ const d=kcDecode(String(code).replace(/^.*#kc~/,"")); if(!d) return; const e=ext.find(z=>z.n===d.name&&+z.age===+d.age&&z.s===d.s&&!z._u)||null; if(e) e._u=1; const bd=(e&&e.bd)||""; const ex=KC.find(x=>!x.tmp&&same(x,d.name,d.s,d.age,bd)); if(ex) used.add(ex); plan.push({d,e,bd,ex}); });
+  const up=plan.filter(p=>p.ex); if(up.length&&!confirm(`備份檔裡有 ${up.length} 位客戶和這台裝置上的客戶相同（姓名、生日或年齡都一樣）：\n${up.map(p=>"・"+p.d.name).join("\n")}\n\n按「確定」用備份檔的保單覆蓋他們；按「取消」只新增其他客戶、不動現有資料。`)) up.forEach(p=>p.skip=1);
+  for(const p of plan){ if(p.skip) continue; let x=p.ex; if(x){ nUp++; } else { x=kcNew(p.d.name); nNew++; } x.s=p.d.s; x.age=p.d.age; x.rows=p.d.rows; if(p.bd) x.bd=p.bd; if(p.e) x.assets=p.e.a||[]; }
+  for(const e2 of ext){ if(e2._u) continue; let x=KC.find(k=>!k.tmp&&same(k,e2.n,e2.s,e2.age,e2.bd)); if(!x){ x=kcNew(e2.n); x.s=e2.s||"男"; x.age=e2.age||30; nNew++; } x.assets=e2.a||[]; if(e2.bd) x.bd=e2.bd; }
+  kcSave(); return {nNew,nUp}; }
+{ const b=document.getElementById("mc-bk"); if(b) b.addEventListener("click",()=>{ const o=kcBackupTxt(); if(!o.n){ toast("還沒有客戶資料可以備份"); return; } const blob=new Blob([o.txt],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`客戶保單備份-${new Date().toISOString().slice(0,10)}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast(`✓ 已下載 ${o.n} 位客戶的備份檔，請存到雲端硬碟或傳給自己保存`); });
+  const im=document.getElementById("mc-im"), f=document.getElementById("mc-imf"); if(im&&f){ im.addEventListener("click",()=>f.click()); f.addEventListener("change",e=>{ const file=e.target.files[0]; if(!file) return; const rd=new FileReader(); rd.onload=()=>{ try{ const r=kcImportTxt(rd.result); MC_OPEN=null; mcSaveOpen(); renderClients(); toast(`匯入完成：新增 ${r.nNew} 位、更新 ${r.nUp} 位客戶`); }catch(err){ toast("備份檔格式無法讀取"); } e.target.value=""; }; rd.readAsText(file); }); } }
+/* 在客戶頁時，按上方「我的客戶」回到客戶列表 */
+document.querySelectorAll('nav a[data-tab="mine"]').forEach(a=>a.addEventListener("click",e=>{ if(location.hash==="#mine"&&MC_OPEN){ e.preventDefault(); mcClose(); window.scrollTo({top:0,behavior:"smooth"}); } }));
 
 /* 封面與插圖（依風格） */
 const PP_IMG=(th,n,cls)=>`<img class="pp-im ${cls||""}" src="ppimg/${th}_${n}.webp" alt="">`;
@@ -4820,7 +4847,7 @@ async function propHTML(c,o){
     const form=isCust||isPj?"":kForm(r)===0?"主約":"附約"; const tn=p&&TYPE_INFO[p.type]?TYPE_INFO[p.type].n:(isPj?"產險":"自訂");
     const pv=K_PV.get(r)||{}; const prem=isCust?(+r.cust.prem||0):isPj?(((projCust(r,c.age,c.s)||{}).prem)||0):(pv.prem||0); if(prem>0) tot+=prem; else miss++;
     const amtTxt=pv.amt>0?(pv.unit?`${fmtN(pv.amt)} 單位`:`${fmtN(pv.amt)} 元`):(pv.plan||r.plan||"");
-    const cat=isPj||(p&&p.prop)?"prop":"life"; if(prem>0) catTot[cat]+=prem;
+    const cat=isPj||(p&&p.prop)||(r.cust&&(r.cust.prop||/產/.test(r.cust.co||"")))?"prop":"life"; if(prem>0) catTot[cat]+=prem;
     catRows[cat].push(`<tr><td><span class="pp-tag ${form==="主約"?"main":"rider"}">${form||(cat==="prop"?"產險":"—")}</span></td><td><b>${esc(name)}</b><small>${esc(co)}・${esc(tn)}</small></td><td>${esc(amtTxt||"—")}</td><td>${esc(pv.y||r.y||"—")}</td><td class="num">${prem>0?fmtN(prem):"未提供"}</td></tr>`);
     if(p) intro.push({kind:cat,r,p,name,co,form,tn,amtTxt,prem,y:pv.y||r.y||""});
     else if(isPj){ const pc=projCust(r,c.age,c.s)||{}; intro.push({kind:"pj",r,name,co:(pc._proj&&pc._proj.co)||co,form:"產險",tn,prem,pc}); }
@@ -4833,7 +4860,7 @@ async function propHTML(c,o){
   // 保障重點數字
   const item=r=>r.proj!=null?{cust:"pj",custObj:projCust(r,c.age,c.s)||{_ben:[]}}:r.cust?{cust:r.cust.id||"c",custObj:r.cust}:{i:r.i,plan:r.plan||"",amt:r.amt||0,y:r.y||"",d:r.d||"",pa:r.pa||0};
   let M={}; try{ M=(await bundleCalc({items:c.rows.map(item)},who)).M||{}; }catch(e){}
-  const keyN=[["住院每天（日額）",M.day,"元／日"],["住院雜費實支上限",M.misc,"元"],["住院手術（最高）",Math.max(M.surgMax||0,M.surg||0),"元"],["癌症一次金",M.cancer,"元"],["重大傷病／重疾",M.major,"元"],["身故保障",(M.death||0),"元"],["意外身故（含一般身故）",(M.accDeath||0)>0?(M.death||0)+(M.accDeath||0):0,"元"],["意外實支實付",M.accReal,"元"]].filter(x=>x[1]>0);
+  const keyN=[["住院每天（日額）",M.day,"元／日"],[M.miscDed?"住院雜費實支上限（自負額型）":"住院雜費實支上限",M.misc,"元"],["住院手術（最高）",Math.max(M.surgMax||0,M.surg||0),"元"],["癌症一次金",M.cancer,"元"],["重大傷病／重疾",M.major,"元"],["第 1 級失能一次金",M.disab,"元"],["長照每月（約）",M.ltc,"元／月"],["身故保障",(M.death||0),"元"],["意外身故（含一般身故）",(M.accDeath||0)>0?(M.death||0)+(M.accDeath||0):0,"元"],["意外實支實付",M.accReal,"元"]].filter(x=>x[1]>0);
   // 每張保單介紹與細項
   const benAll=await kBenHTML(c); const box=document.createElement("div"); box.innerHTML=benAll; const benBy={}; box.querySelectorAll(".kb-pol").forEach(a=>{ const h=a.querySelector("h5"); const nm=h?h.firstChild.textContent.trim():""; h&&h.remove(); benBy[nm]=a.innerHTML; });
   const introH=intro.map((x,i)=>{
@@ -4856,7 +4883,7 @@ async function propHTML(c,o){
   const TH=["warm","note","nordic"].includes(o.theme)?o.theme:"warm"; const TITLE=(c.cars||[]).length||intro.some(x=>x.kind==="prop"||x.kind==="pj")?"保障規劃建議書":"醫療保障規劃建議書";
   return `<article class="report pp pp-t-${TH}">
     ${propCover(TH,o,TITLE,dateStr)}
-    <section class="pp-page">${propH2(TH,"01","規劃總覽")}<div class="pp-cover-sum pp-sumstrip"><div><small>規劃保單</small><b>${c.rows.length+(c.cars||[]).length}</b><i>張</i></div><div><small>年繳保費合計</small><b>${tot>0?fmtN(tot):"—"}</b><i>元</i></div><div><small>被保險人</small><b>${c.age}</b><i>歲${esc(c.s)}性</i></div></div>${o.note?`<p class="pp-note">${esc(o.note)}</p>`:""}
+    <section class="pp-page">${propH2(TH,"01","規劃總覽")}<div class="pp-cover-sum pp-sumstrip"><div><small>規劃保單</small><b>${kPolN(c)+(c.cars||[]).length}</b><i>張</i></div><div><small>年繳保費合計</small><b>${tot>0?fmtN(tot):"—"}</b><i>元</i></div><div><small>被保險人</small><b>${c.age}</b><i>歲${esc(c.s)}性</i></div></div>${o.note?`<p class="pp-note">${esc(o.note)}</p>`:""}
       <table class="pp-tbl"><thead><tr><th></th><th>保單名稱</th><th>保額／計劃</th><th>年期</th><th class="num">年繳保費</th></tr></thead><tbody>${rowsH.join("")}<tr class="pp-sum"><td></td><td colspan="3">年繳保費合計${miss?`（另 ${miss} 張未提供保費）`:""}</td><td class="num">${tot>0?fmtN(tot)+" 元":"—"}</td></tr></tbody></table>
       ${keyN.length?`${propH2(TH,"02","保障重點")}<div class="pp-keys">${keyN.map(([n,v,u])=>`<div><small>${esc(n)}</small><b>${fmtN(v)}</b><i>${u}</i></div>`).join("")}</div>`:""}</section>
     <section class="pp-page pp-intro">${propH2(TH,keyN.length?"03":"02","保單內容介紹")}<p class="pp-lead">主約在前、附約在後；金額依建議的計劃與保額換算，細項照條款列出。</p>${introH}</section>
@@ -4875,8 +4902,8 @@ async function propCalcPV(c){
     const ys=R&&R.c?[...new Set(R.c.map(z=>z.y).filter(Boolean))]:[];
     K_PV.set(r,{prem:st.prem||0,y:r.y||st.y||ys[0]||(p.term===1?"一年期":""),plan:st.plan||r.plan||"",amt:st.amt||r.amt||0,unit:!!st.unit}); }
 }
-function propPremSum(c){ const t={life:0,prop:0,car:0}, n={life:0,prop:0,car:0}; let miss=0;
-  for(const r of c.rows){ const isPj=r.proj!=null, p=r.cust||isPj?null:P[r.i]; const cat=isPj||(p&&p.prop)||(r.cust&&/產/.test(r.cust.co||""))?"prop":"life"; n[cat]++;
+function propPremSum(c){ const t={life:0,prop:0,car:0}, n={life:0,prop:0,car:0}; let miss=0; const gs={life:new Set(),prop:new Set()};
+  for(const r of c.rows){ const isPj=r.proj!=null, p=r.cust||isPj?null:P[r.i]; const cat=isPj||(p&&p.prop)||(r.cust&&(r.cust.prop||/產/.test(r.cust.co||"")))?"prop":"life"; if(!gs[cat].has(r.g||r)){ gs[cat].add(r.g||r); n[cat]++; }
     const v=r.cust?(+r.cust.prem||0):isPj?(((projCust(r,c.age,c.s)||{}).prem)||0):((K_PV.get(r)||{}).prem||0); if(v>0) t[cat]+=v; else miss++; }
   for(const x of (c.cars||[])){ n.car++; if(+x.prem>0) t.car+=+x.prem; else miss++; }
   return {t,n,miss,tot:t.life+t.prop+t.car}; }
@@ -4889,12 +4916,12 @@ function shSave(o){ try{ sessionStorage.setItem(PROP_KEY+":sheet",JSON.stringify
 function renderSheet(){
   const box=document.getElementById("sheet-box"); if(!box) return;
   const ok=KC.filter(c=>c.rows.length||(c.cars||[]).length);
-  if(!ok.length){ box.innerHTML=`<div class="sh-empty">${PP_IMG("warm","clip","sh-empty-im")}<h3>還沒有可以試算的客戶</h3><p>先到「建檔」輸入客戶的年齡、性別，再加入壽險、產險或車險保單，回到這裡就能看保費試算、挑風格、產生精美建議書。</p><a class="btn" href="#key">前往建檔</a> <button type="button" class="btn ghost" id="sh-tmp0">📝 開一份臨時建議書</button><p class="fine">臨時建議書不會存進「我的客戶」，適合先試算給客戶看。</p></div>`; box.querySelector("#sh-tmp0").addEventListener("click",()=>shTmpOpen()); return; }
+  if(!ok.length){ box.innerHTML=`<div class="sh-empty">${PP_IMG("warm","clip","sh-empty-im")}<h3>還沒有可以試算的客戶</h3><p>先到「我的客戶」新增客戶，輸入年齡、性別，再加入壽險、產險或車險保單，回到這裡就能看保費試算、挑風格、產生精美建議書。</p><a class="btn" href="#mine">前往我的客戶</a> <button type="button" class="btn ghost" id="sh-tmp0">📝 開一份臨時建議書</button><p class="fine">臨時建議書不會存進「我的客戶」，適合先試算給客戶看。</p></div>`; box.querySelector("#sh-tmp0").addEventListener("click",()=>shTmpOpen()); return; }
   if(!SH_CID||!ok.find(c=>c.id===SH_CID)) SH_CID=(ok.find(c=>c.id===KCUR)||ok[0]).id;
   const o=shState(); const opts=sel=>Object.entries(PROP_CASE_DEF).map(([k,t])=>`<option value="${k}" ${k===sel?"selected":""}>${esc(t)}</option>`).join("");
   box.innerHTML=`<div class="sh-grid"><aside class="sh-side">
-    <div class="sh-card"><h4><span>1</span>選客戶</h4><select id="sh-c">${ok.map(c=>`<option value="${c.id}" ${c.id===SH_CID?"selected":""}>${esc(kName(c))}・${c.age} 歲${esc(c.s)}・${c.rows.length+(c.cars||[]).length} 張</option>`).join("")}</select>
-      <div class="sh-links"><button type="button" class="linkbtn" id="sh-edit">${(KC.find(c=>c.id===SH_CID)||{}).tmp?"✎ 修改這份臨時建議書":"✎ 修改這位客戶的保單"}</button><a class="linkbtn" href="#key" id="sh-new">＋ 新增客戶</a></div>
+    <div class="sh-card"><h4><span>1</span>選客戶</h4><select id="sh-c">${ok.map(c=>`<option value="${c.id}" ${c.id===SH_CID?"selected":""}>${esc(kName(c))}・${c.age} 歲${esc(c.s)}${c.bd?"・"+esc(c.bd):""}・${kPolN(c)+(c.cars||[]).length} 張</option>`).join("")}</select>
+      <div class="sh-links"><button type="button" class="linkbtn" id="sh-edit">${(KC.find(c=>c.id===SH_CID)||{}).tmp?"✎ 修改這份臨時建議書":"✎ 修改這位客戶的保單"}</button><a class="linkbtn" href="#mine" id="sh-new">＋ 新增客戶</a></div>
       <div class="sh-tmp"><button type="button" class="linkbtn" id="sh-tmp">${(KC.find(c=>c.id===SH_CID)||{}).tmp?"📝 清空，重開一份":kcDraft()?"📝 打開臨時建議書":"📝 開一份臨時建議書（不存客戶）"}</button>${(KC.find(c=>c.id===SH_CID)||{}).tmp?`<button type="button" class="linkbtn" id="sh-keep">⭳ 存成正式客戶</button>`:""}</div></div>
     <div class="sh-card"><h4><span>2</span>選風格</h4><div class="sh-ths">${SH_TH.map(([k,n,d])=>`<button type="button" class="sh-th ${k===o.theme?"on":""}" data-th="${k}"><span class="sh-th-im sh-th-${k}">${k==="nordic"?"<i></i><i></i><i></i><b>建議書</b>":PP_IMG(k,"hero","")}</span><b>${n}</b><small>${d}</small></button>`).join("")}</div></div>
     <div class="sh-card"><h4><span>3</span>封面資料</h4>
@@ -4933,7 +4960,7 @@ async function shPreview(c,o){ if(!c) return; const seq=++SH_SEQ; shSave(o);
   if(sumEl){ const CN={life:["壽險","人壽公司的主約、醫療附約"],prop:["產險","產物公司的意外、健康專案"],car:["車險","汽機車強制險與任意險"]};
     sumEl.innerHTML=`<div class="sh-sum-h"><div><small>${esc(kName(c))}・${c.age} 歲${esc(c.s)}性</small><h3>保費試算</h3></div><div class="sh-tot"><small>年繳合計</small><b>${S.tot>0?fmtN(Math.round(S.tot)):"—"}</b><i>元</i><span>約每月 ${S.tot>0?fmtN(Math.round(S.tot/12)):"—"} 元</span></div></div>
       <div class="sh-cats">${Object.keys(CN).map(k=>`<div class="sh-cat sh-cat-${k} ${S.n[k]?"":"off"}"><b>${CN[k][0]}</b><small>${S.n[k]?S.n[k]+" 張":"未規劃"}</small><em>${S.t[k]>0?fmtN(Math.round(S.t[k]))+" 元":S.n[k]?"未提供":"—"}</em><span class="sh-bar"><i style="width:${S.tot>0?Math.round(S.t[k]/S.tot*100):0}%"></i></span><p>${CN[k][1]}</p></div>`).join("")}</div>
-      ${S.miss?`<p class="fine">另有 ${S.miss} 項沒有費率表、無法自動算保費，可到建檔頁用「自己輸入」填保費。</p>`:""}`; }
+      ${S.miss?`<p class="fine">另有 ${S.miss} 項沒有費率表、無法自動算保費，可到客戶頁的保單分頁用「自己輸入」填保費。</p>`:""}`; }
   let html=""; try{ html=await propHTML(c,o); }catch(e){ console.error(e); html=`<p class="fine">預覽產生失敗：${esc(e.message||String(e))}</p>`; }
   if(seq!==SH_SEQ) return; const pv=document.getElementById("sheet-prev"); if(!pv) return; pv.innerHTML=html; shZoom(); }
 
@@ -4968,12 +4995,12 @@ function kCardDlg(c){
     const who={s:c.s,age:c.age,bd:c.bd||"",job:c.job||""};
     const item=r=>r.proj!=null?{cust:"pj",custObj:projCust(r,c.age,c.s)||{_ben:[]}}:r.cust?{cust:r.cust.id||"c",custObj:r.cust}:{i:r.i,plan:r.plan||"",amt:r.amt||0,y:r.y||"",d:r.d||"",pa:r.pa||0};
     let M={}; try{ M=(await bundleCalc({items:c.rows.map(item)},who)).M||{}; }catch(e){}
-    const clm=(typeof K_LAST_CLM!=="undefined"&&K_LAST_CLM&&K_LAST_CLM.id===c.id)?K_LAST_CLM:null;
+    const clm=(typeof K_LAST_CLM!=="undefined"&&K_LAST_CLM&&K_LAST_CLM.id===c.id&&K_LAST_CLM.hosp)?K_LAST_CLM:null;
     const cv=await kCardDraw({c,o,need,M,clm});
     const url=cv.toDataURL("image/png");
     out.innerHTML=`<img src="${url}" alt="三階段健診卡" style="width:100%;max-width:360px;display:block;margin:.6em auto;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.15)">
       <div class="actions"><button type="button" class="btn" id="cd-share">📲 分享到 LINE</button><button type="button" class="btn ghost" id="cd-dl">⬇ 下載圖片</button></div>
-      <p class="fine" id="cd-msg">${clm?"":"提醒：還沒做理賠試算，第二段「治療過程」只顯示保障內容。先在下方「理賠試算」設定情境，再回來產生會更完整。"}</p>`;
+      <p class="fine" id="cd-msg">${clm?"":"提醒：第二段「治療過程」目前只顯示保障內容。到客戶頁的「理賠試算」分頁選一個住院或手術情境（例如盲腸炎住院開刀），再回來產生會更完整。"}</p>`;
     const fname=`保障三階段健診_${(o.name||"客戶").replace(/\s+/g,"")}.png`;
     q("#cd-dl").addEventListener("click",()=>{ if(window.claude){ q("#cd-msg").textContent="這個預覽版無法下載檔案，正式網站可直接下載；也可以長按圖片另存。"; return; } const a=document.createElement("a"); a.href=url; a.download=fname; a.click(); });
     q("#cd-share").addEventListener("click",()=>{ cv.toBlob(async b=>{ const f=new File([b],fname,{type:"image/png"});
@@ -5000,12 +5027,12 @@ async function kCardDraw({c,o,need,M,clm}){
   const rank={缺口:3,偏低:2,足夠:1,有保障:1};
   const worst=a=>a.reduce((m,s)=>(rank[s.t]||0)>(rank[m.t]||0)?s:m,{t:"",c:C.gray});
   // 標題
-  rr(60,50,W-120,130,65,C.or); T(`${(o.name||"您").replace(/\s+/g,"")}的保障三階段健診｜${c.age} 歲`,W/2,135,52,"#fff",800,"center");
+  rr(60,50,W-120,130,65,C.or); { const tt=`${(o.name||"您").replace(/\s+/g,"")}的保障三階段健診｜${c.age} 歲`; let fs=52; x.font=`800 ${fs}px ${F}`; while(fs>28&&x.measureText(tt).width>W-200){ fs-=2; x.font=`800 ${fs}px ${F}`; } T(tt,W/2,135-(52-fs)/2,fs,"#fff",800,"center"); }
   rays(48,70,40); x.save(); x.translate(W,0); x.scale(-1,1); rays(48,70,40); x.restore();
   img("header",60,180,W-120,300);
   // 時間軸
   const TL=72, top=480; x.strokeStyle=C.or2; x.lineWidth=6; x.beginPath(); x.moveTo(TL,top+60); x.lineTo(TL,top+1370); x.stroke();
-  const bar=(X,Y,w,r,col)=>{ rr(X,Y,w,34,17,"#F2E4D6"); if(r>0) rr(X,Y,Math.max(34,w*Math.min(1,r)),34,17,col); const pc=Math.round(Math.min(r,9.99)*100)+"%"; T(pc,X+(r>0.12?Math.max(34,w*Math.min(1,r))/2:w/2),Y+26,24,r>0.12?"#fff":C.sub,800,"center"); };
+  const bar=(X,Y,w,r,col)=>{ rr(X,Y,w,34,17,"#F2E4D6"); if(r>0) rr(X,Y,Math.max(34,w*Math.min(1,r)),34,17,col); const pc=Math.round(Math.min(r,9.99)*100)+"%"; const fw=r>0?Math.max(34,w*Math.min(1,r)):0; x.font=`800 24px ${F}`; const tw=x.measureText(pc).width; if(fw>=tw+24) T(pc,X+fw/2,Y+26,24,"#fff",800,"center"); else T(pc,X+fw+10,Y+26,24,C.sub,800,"left"); };
   const pill=(Y,s)=>{ if(!s.t) return; rr(W-300,Y+18,200,72,36,s.c); T(s.t,W-200,Y+68,40,"#fff",800,"center");
     if(s.t==="缺口"||s.t==="偏低"){ img("siren",W-370,Y+14,80,80); } else img("check",W-366,Y+16,76,76); };
   const stageHead=(Y,no,title)=>{ x.fillStyle="#fff"; x.strokeStyle=C.or; x.lineWidth=6; x.beginPath(); x.arc(TL,Y+54,20,0,7); x.fill(); x.stroke();
@@ -5028,11 +5055,11 @@ async function kCardDraw({c,o,need,M,clm}){
   if(clm&&clm.selfCost>0){ const r=clm.grand/clm.selfCost; S2=st(r);
     rr(290,y+105,W-350,130,18,"#FFF6EA"); wrap("情境："+clm.desc.replace(/^情境：/,"")+`，花費 ${money(clm.selfCost)}`,310,y+143,W-390,26,C.ink,37,600);
     const pay=Math.min(clm.grand,clm.selfCost), gap=Math.max(0,clm.selfCost-clm.grand);
-    T(`保單可負擔 ${money(pay)}（${Math.round(Math.min(r,1)*100)}%）／自己付 ${money(gap)}`,290,y+275,28,C.ink,700); bar(290,y+292,W-350,r,S2.c===C.grn?C.or:S2.c);
+    T(`保單可負擔 ${money(pay)}（${Math.round(Math.min(r,1)*100)}%）／自己付 ${money(gap)}`,290,y+275,28,C.ink,700); bar(290,y+292,W-350,Math.min(r,1),S2.c===C.grn?C.or:S2.c);
     tip(y+345,"check",gap>0?`自己要付 ${money(gap)}，可考慮補強實支實付`:"住院與手術大致足夠");
-  } else { const has=(M.day||0)>0||(M.misc||0)>0; S2=has?{t:"足夠",c:C.grn}:{t:"缺口",c:C.red};
+  } else { const nd2=covNeedOf(c); const lv=[covLv(M.day||0,nd2.day)[0],covLv(M.misc||0,nd2.misc)[0]]; S2=lv.every(v=>v==="ok")?{t:"足夠",c:C.grn}:lv.some(v=>v==="no"||v==="low")?{t:"缺口",c:C.red}:{t:"偏低",c:C.yel};
     T(`住院日額：${(M.day||0)>0?money(M.day)+"／日":"沒有"}`,300,y+150,30,C.ink,700); T(`實支實付雜費上限：${(M.misc||0)>0?money(M.misc):"沒有"}`,300,y+200,30,C.ink,700);
-    T(`手術給付：${(M.surg||0)>0?money(M.surg):"沒有"}`,300,y+250,30,C.ink,700); tip(y+345,"check","設定理賠情境後，可算出這次自己要付多少"); }
+    T(`手術給付：${(M.surg||0)>0?money(M.surg):"沒有"}`,300,y+250,30,C.ink,700); tip(y+345,"check","住院、手術時可領的保障如上"); }
   pill(y,S2);
   // ③ 長期照顧
   y=top+930; card(y,440); stageHead(y,"3","長期照顧｜失能與長照");
@@ -5453,7 +5480,7 @@ function carClaimCalc(items,price,age){ const has=k=>items.find(i=>i.k===k); con
   if(!rows.length) return `<p class="fine">填上面的數字，就會逐項算出能賠多少。</p>`;
   return `<table class="ksc-dt cr-cltb"><thead><tr><th>項目</th><th>理賠</th><th>原因／計算</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.v>0?"":"nil"}"><td>${esc(r.n)}</td><td>${r.v>0?`<b>${fmtN(r.v)}</b>`:r.v<0?`<b class="neg">−${fmtN(-r.v)}</b>`:"不賠"}</td><td class="fine">${esc(r.why)}</td></tr>`).join("")}</tbody></table><p class="cr-cltot">保險公司合計約賠 <b>${fmtN(tot)}</b> 元${rows.some(r=>r.v<0)?`，自己還要付 <b class="neg">${fmtN(rows.filter(r=>r.v<0).reduce((s,r)=>s-r.v,0))}</b> 元`:""}</p><p class="fine">折舊以每年 15%、最低 20% 估算；實際理賠依保險公司認定、條款與自負額為準。</p>`; }
 /* ---------- 存進我的客戶 ---------- */
-function carSaveToClient(items,tot,carName){ if(typeof KC==="undefined"){ toast("建檔功能尚未載入"); return; }
+function carSaveToClient(items,tot,carName){ if(typeof KC==="undefined"){ toast("客戶資料功能尚未載入"); return; }
   const dlg=document.createElement("dialog"); dlg.className="kdlg"; dlg.innerHTML=`<form method="dialog"><h3>存到哪一位客戶？</h3><p class="fine">${esc(carName)}・年繳約 ${fmtN(tot)} 元</p><div class="kp-list">${KC.map(c=>`<button type="button" class="kp-it" data-c="${c.id}"><b>${esc(c.name||"未命名")}</b><small>${kPolN(c)} 張保單${(c.cars||[]).length?`・${c.cars.length} 台車`:""}</small></button>`).join("")}<button type="button" class="kp-it" data-c="new"><b>＋ 新客戶</b></button></div><menu><button class="btn ghost">取消</button></menu></form>`;
   document.body.appendChild(dlg); dlg.showModal(); dlg.addEventListener("close",()=>dlg.remove());
   dlg.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{ let c=KC.find(x=>x.id===b.dataset.c); if(!c){ c={id:kgid(),name:carName.slice(0,10)+" 車主",s:CS.s,age:CS.age,rows:[],cars:[]}; KC.push(c); } (c.cars=c.cars||[]).push({name:carName,kind:CS.kind,y:CS.y,prem:tot,items:items.map(i=>[i.n,i.amt,i.prem]),cs:JSON.parse(JSON.stringify(CS)),at:Date.now()}); kcSave(); dlg.close(); toast(`✓ 已存到「${c.name}」`); }));
@@ -6628,8 +6655,8 @@ document.addEventListener("click",e=>{ const m=document.getElementById("cd-modal
 (function(){ const _sr=simRun; simRun=function(X,st,S,pol){ const r=_sr(X,st,S,pol); try{ const w=warn227(X,S,pol); if(w&&r&&r.rows){ let hit=false; for(const row of r.rows){ if(row.pay>0&&(row.kind==="手術"||/手術/.test((row.b&&row.b.n)||""))){ row.note=(row.note?row.note+" ":"")+w; hit=true; } } if(hit) r.w227=w; } }catch(e){} return r; }; })();
 </script>
 
-<script src="sp.js?b=8f6c8a66"></script>
-<script src="asset.js?b=aa340357"></script>
-<script src="snap.js?b=ffa67d1b"></script>
+<script src="sp.js?b=695a283a"></script>
+<script src="asset.js?b=77be7dec"></script>
+<script src="snap.js?b=2b6667c1"></script>
 </body>
 </html>

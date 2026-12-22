@@ -224,17 +224,17 @@ function drawCV(){ const d=dlg(); const c=C; const rows=c.rows||[];
      <div class="as-sec">受益人</div>${benEditHTML(i,p)}</div>`; }).join("");
   d.innerHTML=`<div class="as-w"><div class="as-top"><h3>📋 ${E(c.name||"客戶")}・客戶總覽</h3><div class="as-act"><button type="button" class="btn ghost sm" data-cv-print>🖨 列印</button><button type="button" class="btn ghost sm" data-as-close>關閉</button></div></div>
    <div class="as-sum"><div><small>基本資料</small><b>${E(c.age||"—")} 歲・${E(c.s||"")}性</b>${c.bd?`<small>生日 ${E(c.bd)}</small>`:""}</div><div><small>醫療／壽險保單</small><b>${new Set(med.map(([r])=>r.g)).size} 張</b></div><div><small>產險／車險</small><b>${new Set(prp.map(([r])=>r.g)).size+cars.length} 張</b></div><div><small>儲蓄險</small><b>${A.length} 張</b></div><div><small>保單年繳保費合計</small><b id="cv-tot">計算中…</b></div></div>
-   <div class="as-act"><button type="button" class="btn sm" data-cv-go="calc">理賠試算</button><button type="button" class="btn ghost sm" data-cv-go="key">建檔修改</button><button type="button" class="btn ghost sm" data-cv-go="asset">💰 資產編輯</button></div>
+   <div class="as-act"><button type="button" class="btn sm" data-cv-go="calc">理賠試算</button><button type="button" class="btn ghost sm" data-cv-go="life">修改保單</button><button type="button" class="btn ghost sm" data-cv-go="asset">💰 資產編輯</button></div>
    <div id="cv-print">
    <h4 class="cv-h">🛡 保障總覽</h4><div id="cv-cover"><p class="as-note">計算中…</p></div>
    <h4 class="cv-h">🩺 醫療／壽險保單</h4>${med.length?med.map(([r,k])=>polRowHTML(r,k)).join(""):'<p class="as-note">沒有醫療保單。</p>'}
    <h4 class="cv-h">🏠 產險／車險</h4>${prp.length?prp.map(([r,k])=>polRowHTML(r,k)).join(""):""}${cars.map(x=>`<div class="cv-pol"><div><b>${E(x.name||"車險")}</b><small>${x.kind==="car"?"汽車":"機車"}</small></div><div class="cv-pp">${x.prem?`<b>${F(x.prem)}</b> 元`:""}</div></div>`).join("")}${!prp.length&&!cars.length?'<p class="as-note">沒有產險或車險。</p>':""}
-   <h4 class="cv-h">💰 儲蓄險（含受益人）</h4>${A.length?`<div class="as-sum"><div><small>累積已繳（台幣）</small><b>NT$ ${FW(tp)}</b></div><div><small>今年解約金・預定</small><b>NT$ ${FW(tg)}</b></div><div><small>今年解約金・宣告</small><b style="color:#3d5fb8">NT$ ${FW(td)}</b></div></div>${assetHTML}`:'<p class="as-note">還沒有儲蓄險，按上面「💰 資產編輯」新增。</p>'}
+   <h4 class="cv-h">💰 儲蓄險（含受益人）</h4>${A.length?`<div class="as-sum"><div><small>累積已繳（台幣）</small><b>NT$ ${FW(tp)}</b></div><div><small>今年解約金・預定</small><b>NT$ ${FW(tg)}</b></div><div><small>今年解約金・宣告</small><b style="color:#3d5fb8">NT$ ${FW(td)}</b></div></div>${assetHTML}`:'<p class="as-note">還沒有儲蓄險，到「資產」分頁新增。</p>'}
    </div><datalist id="as-names2">${names().map(n=>`<option value="${E(n)}">`).join("")}</datalist>
    <p class="as-note">受益人直接在這裡填，改完自動儲存。保費依費率表試算，有填「實繳保費」的以實繳為準。</p></div>`;
   wireCV(d); fillPrem(c,d); fillCover(c,d); }
 
-const COVK=[["day","住院日額","每天"],["misc","實支・住院雜費","每次上限"],["surgMax","手術（最高）","每次"],["cancer","癌症一次金",""],["major","重大傷病一次金",""],["disab","失能一次金",""],["ltc","長照","每月"],["death","身故",""],["accDeath","意外身故",""],["accDisab","意外失能（最高）",""],["accReal","意外醫療實支","每次"]];
+const COVK=[["day","住院日額","每天"],["misc","實支・住院雜費","每次上限"],["surgMax","手術（最高）","每次"],["cancer","癌症一次金",""],["major","重大傷病一次金",""],["disab","失能一次金",""],["ltc","長照","每月"],["death","身故",""],["accDeath","意外身故（另外加給）",""],["accDisab","意外失能（最高）",""],["accReal","意外醫療實支","每次"]];
 const COVG={hosp:"住院",surg:"手術",cancer:"癌症",major:"重大傷病",disab:"失能",ltc:"長照",death:"身故",acc:"意外",opd:"門診"};
 const NEED_DEF={day:3000,misc:200000,accReal:100000,cancer:1000000,major:1000000,disab:3000000,ltc:30000,death:3000000};
 const NEEDK=[["day","住院日額","元／天"],["misc","實支雜費上限","萬"],["accReal","意外醫療實支","萬"],["cancer","癌症一次金","萬"],["major","重大傷病一次金","萬"],["disab","失能一次金","萬"],["ltc","長照","元／月"],["death","身故","萬"]];
@@ -250,7 +250,7 @@ async function fillCover(c,d){ const box=d.querySelector("#cv-cover"); if(!box) 
 function renderCover(c,d,o){ const box=d.querySelector("#cv-cover"); if(!box||!o) return; const M=o.M||{}; const nd=covNeed(c);
   const wasOpen=!!(box.querySelector(".cv-need")||{}).open; let gap=0, ok=0;
   const sa=assetDeathSA(c);
-  const tiles=COVK.map(([k,n,u])=>{ const v=(+M[k]||0)+(k==="death"?sa:0), t=nd[k]||0; let cls=v?"":"cv-zero", sub=k==="death"&&sa?`<em class="mid">含儲蓄險身故約 ${FY(sa)}（被保人是本人的）</em>`:"";
+  const tiles=COVK.map(([k,n,u])=>{ const v=(+M[k]||0)+(k==="death"?sa:0), t=nd[k]||0; let cls=v?"":"cv-zero", sub=k==="death"&&sa?`<em class="mid">含儲蓄險身故約 ${FY(sa)}（被保人是本人的）</em>`:""; if(k==="misc"&&M.miscDed) sub+=`<em class="mid">自負額型：自費要先超過 ${FY(M.miscDed)} 才開始賠，最多賠 ${FY(M.miscLim||v)}</em>`;
     if(t){ if(v>=t){ ok++; sub+=`<em class="ok">建議 ${FY(t)}・✓ 足夠</em>`; } else { gap++; sub+=`<em class="${v/t<.5?"bad":"mid"}">建議 ${FY(t)}・還差 ${FY(t-v)}</em>`; if(v&&v/t<.5) cls="cv-low"; } }
     return `<div class="${cls}"><small>${n}${u?`（${u}）`:""}</small><b>${v?F(v)+" 元":"沒有"}</b>${sub}</div>`; }).join("");
   const its=M.items||{}; const det=Object.keys(its).filter(k=>(its[k]||[]).length).map(k=>`<details class="cv-det"><summary>${COVG[k]||k}（${its[k].length} 項）</summary>${its[k].map(x=>`<div class="cv-it"><span>${E(x.n)}<small>${E(x.pol)}</small></span><b>${x.A!=null?F(x.A)+" 元":"依條款"}${x.f?`<small>${E(x.f)}</small>`:""}</b></div>`).join("")}</details>`).join("");

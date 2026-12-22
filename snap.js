@@ -71,9 +71,9 @@ function v2(){ const w=SN.who; const opts=KC.map(c=>`<option value="${c.id}" ${c
       ${r.cands.length>1||cl!=="hi"?`<details ${cl!=="hi"?"open":""}><summary>前三名候選商品</summary>${r.cands.map((x,j)=>{ const [c2,t2]=conf(x.sc); return `<label class="sn-cand"><input type="radio" name="sn-c${k}" data-row="${k}" value="${j}" ${j===r.sel?"checked":""}><span>${esc(P[x.i].name)}</span><i class="sn-cf ${c2}">${Math.round(x.sc*100)}%</i></label>`; }).join("")}
         <label class="sn-cand"><input type="radio" name="sn-c${k}" data-row="${k}" value="-1" ${r.sel===-1?"checked":""}><span>不要存這一列</span></label></details>`:""}<div class="sn-srch"><input type="search" data-q="${k}" placeholder="🔍 不對？輸入商品名稱或代號換一張" value="${esc(r.q||"")}" autocomplete="off"><div class="sn-hits" data-hits="${k}"></div></div></div></article>`; }).join("")}
    <button type="button" class="btn ghost sn-addrow" id="sn-addrow">＋ 新增一列（辨識漏掉的保單）</button>
-   <div class="sn-act"><button type="button" class="btn ghost" id="sn-back">← 重拍</button><button type="button" class="btn sn-go" id="sn-save">✓ 確認存入建檔</button></div></section>`; }
+   <div class="sn-act"><button type="button" class="btn ghost" id="sn-back">← 重拍</button><button type="button" class="btn sn-go" id="sn-save">✓ 確認存入客戶資料</button></div></section>`; }
 function v3(){ const n=SN.saved||{n:0,m:0,r:0};
-  return `<section class="sn-card sn-done"><div class="sn-ok">✓</div><h3>建檔完成！</h3><p>已加入 <b>${n.n}</b> 張保單（主約 ${n.m}／附約 ${n.r}）</p>
+  return `<section class="sn-card sn-done"><div class="sn-ok">✓</div><h3>加入完成！</h3><p>已加入 <b>${n.n}</b> 張保單（主約 ${n.m}／附約 ${n.r}）</p>
    <a class="btn sn-go" href="#mine" data-rvgo="book">📖 回客戶頁看保險存摺</a><a class="btn" href="#mine" data-rvgo="dash">📊 看儀表板</a><button type="button" class="btn ghost" id="sn-again">📷 再拍一張</button>
    <p class="fine">計劃、保額若要細調，可到客戶頁的「壽險保單」修改。</p></section>`; }
 
@@ -95,7 +95,7 @@ async function runAI(){ const api=snapApi(); const b=$s("sn-go");
     /* 新版中繼站會把結果包在 __snap 裡，順便帶回這次用掉的 token 數 */
     let u=null; if(ej&&ej.__snap){ tx=String(ej.r||""); u=ej.u||null; }
     load(tx); snapLog(SN.imgs.length,u); }
-  catch(e){ alert("辨識失敗："+e.message); b.disabled=false; b.textContent="🤖 開始 AI 辨識"; } }
+  catch(e){ const m=String(e&&e.message||e); alert("辨識失敗："+(/fetch|network|Load failed|NetworkError/i.test(m)?"連不上辨識服務，請確認網路後再按一次；若一直失敗，可以先回客戶頁改用「＋ 新增保單」或「✎ 自己輸入」。":/timeout|逾時/i.test(m)?"辨識太久沒有回應，請換一張比較清楚的照片再試一次。":m)); b.disabled=false; b.textContent="🤖 開始 AI 辨識"; } }
 function save(){ let c=KC.find(x=>x.id===SN.cid);
   const nm=($s("sn-nm")||{}).value||SN.who.name, s=($s("sn-s")||{}).value||SN.who.s, age=+(($s("sn-age")||{}).value)||SN.who.age||30;
   if(!c){ c=kcNew(nm); } c.name=c.name||nm; c.s=s; c.age=age; KCUR=c.id;

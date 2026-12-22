@@ -121,7 +121,7 @@ function spHTML(D,o){
       <tr class="sp-tot"><td colspan="6">年繳保費合計</td><td class="n"><b>${D.prem>0?fmtN(D.prem)+" 元":"依公司試算"}</b></td></tr></table></div>
     ${D.prem>0?`<div class="sp-kpi"><div><small>每天約</small><b>${fmtN(Math.round(D.prem/365))} 元</b></div><div><small>繳費期間總繳</small><b>${spMan(D.tot)} 元</b></div><div><small>繳費年期</small><b>${m.yrs>1?m.yrs+" 年":esc(m.yv||"－")}</b></div></div>
     <h3>繳別換算</h3><div class="sp-card"><table class="sp-t"><tr><th>繳別</th><th class="n">每期保費（約）</th><th class="n">一年合計（約）</th></tr>${fac}</table>
-    <p class="sp-note">※ 半年繳、季繳、月繳依一般係數估算，各公司略有不同，以保險公司正式試算為準。月繳首期通常需繳 2 個月。</p></div>`:`<p class="sp-note">這張保單網站沒有費率可試算，請在建檔填入「實繳保費」，這裡就會顯示保費與繳別換算。</p>`}${ft("2")}</section>`;
+    <p class="sp-note">※ 半年繳、季繳、月繳依一般係數估算，各公司略有不同，以保險公司正式試算為準。月繳首期通常需繳 2 個月。</p></div>`:`<p class="sp-note">這張保單網站沒有費率可試算，請在客戶頁的保單分頁填入「實繳保費」，這裡就會顯示保費與繳別換算。</p>`}${ft("2")}</section>`;
   /* 3 給付保障利益分析 */
   const benRows=D.its.map(x=>`<h3 class="sp-ph">${esc(x.p.name)}${x.cfg?`<small>${esc(x.cfg)}</small>`:""}</h3><table class="sp-t sp-ben"><tr><th>給付內容</th><th class="n">金額</th><th>說明</th></tr>${x.ben.map(y=>`<tr><td><b>${esc(y.b.cn||y.b.n)}</b></td><td class="n sp-a">${y.A!=null?`${fmtN(y.A)}<i>${spUnit(y.f)}</i>`:`<small>${esc((y.b.r||[]).slice(0,2).join("・")||"依條款")}</small>`}</td><td class="sp-d">${esc(y.b.d||y.b.fd||"")}</td></tr>`).join("")}</table>`).join("");
   let sched="";
