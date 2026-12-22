@@ -74,8 +74,8 @@ function v2(){ const w=SN.who; const opts=KC.map(c=>`<option value="${c.id}" ${c
    <div class="sn-act"><button type="button" class="btn ghost" id="sn-back">← 重拍</button><button type="button" class="btn sn-go" id="sn-save">✓ 確認存入建檔</button></div></section>`; }
 function v3(){ const n=SN.saved||{n:0,m:0,r:0};
   return `<section class="sn-card sn-done"><div class="sn-ok">✓</div><h3>建檔完成！</h3><p>已加入 <b>${n.n}</b> 張保單（主約 ${n.m}／附約 ${n.r}）</p>
-   <a class="btn sn-go" href="#rv" data-rvgo="book">📖 看保險存摺</a><a class="btn" href="#rv" data-rvgo="dash">📊 看儀表板</a><button type="button" class="btn ghost" id="sn-again">📷 再拍一張</button>
-   <p class="fine">計劃、保額若要細調，可到「建檔」修改。</p></section>`; }
+   <a class="btn sn-go" href="#mine" data-rvgo="book">📖 回客戶頁看保險存摺</a><a class="btn" href="#mine" data-rvgo="dash">📊 看儀表板</a><button type="button" class="btn ghost" id="sn-again">📷 再拍一張</button>
+   <p class="fine">計劃、保額若要細調，可到客戶頁的「壽險保單」修改。</p></section>`; }
 
 /* ---------- 事件 ---------- */
 function addFiles(fs){ const L=[...fs].slice(0,SNAP_MAX-SN.imgs.length); let left=L.length; if(!left) return;
@@ -126,7 +126,7 @@ function bind(){
   const bk=$s("sn-back"); if(bk) bk.onclick=()=>{ SN.step=1; render(); };
   const sv=$s("sn-save"); if(sv) sv.onclick=save;
   const ag=$s("sn-again"); if(ag) ag.onclick=()=>{ SN={step:1,imgs:[],rows:[],who:{name:"",s:"",birth:"",age:0},cid:SN.cid}; render(); };
-  document.querySelectorAll("#snap-box [data-rvgo]").forEach(a=>a.onclick=()=>{ try{ RV_PG=a.dataset.rvgo; localStorage.setItem(KEY+":rv-pg",RV_PG); }catch(e){} });
+  document.querySelectorAll("#snap-box [data-rvgo]").forEach(a=>a.onclick=()=>{ try{ RV_PG=a.dataset.rvgo; localStorage.setItem(KEY+":rv-pg",RV_PG); if(SN.cid){ MC_OPEN=SN.cid; MC_TAB="book"; mcSaveOpen(); } }catch(e){} });
 }
 window.renderSnap=render; window.SNAP_LOAD=load; window.SNAP_MATCH=matchRow; window.SNAP_PROMPT=PROMPT;
 })();
