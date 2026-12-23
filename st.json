@@ -1,0 +1,26 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:8765",
+      "localStorage": [
+        {
+          "name": "mpe-mine-v3:client-cur",
+          "value": "kmy09jtgfvkxan"
+        },
+        {
+          "name": "mpe-mine-v3:mc-open",
+          "value": "{\"id\":\"kmy09jtgfvkxan\",\"tab\":\"life\"}"
+        },
+        {
+          "name": "mp-gate",
+          "value": "9af15b336e6a9619928537df30b2e6a2376569fcf9d7e773eccede65606529a0"
+        },
+        {
+          "name": "mpe-mine-v3:clients",
+          "value": "[{\"id\":\"kmy09jtgfvkxan\",\"name\":\"龜毛測試男\",\"s\":\"男\",\"age\":31,\"rows\":[{\"i\":12051,\"g\":\"gmy09jvwnxtm\",\"amt\":100000},{\"i\":12117,\"g\":\"gmy09jzbzafs\",\"amt\":100000}],\"assets\":[],\"cvs\":{\"gap\":8,\"names\":[\"住院日額\",\"醫療實支\",\"意外實支\",\"癌症一次金\",\"重大傷病\",\"失能\",\"長照\",\"身故\"],\"at\":1798038258782},\"bd\":\"85/01/15\"}]"
+        }
+      ]
+    }
+  ]
+}
