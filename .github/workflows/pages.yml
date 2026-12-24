@@ -21,10 +21,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: 品質把關（費率檢查）
         run: python3 tools/qa_rates.py --gate
+      - name: 瘦身（壓縮網頁程式與樣式，失敗就用原檔）
+        run: node tools/build_site.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
         continue-on-error: true

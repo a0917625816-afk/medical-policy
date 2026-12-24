@@ -128,5 +128,6 @@ function bind(){
   const ag=$s("sn-again"); if(ag) ag.onclick=()=>{ SN={step:1,imgs:[],rows:[],who:{name:"",s:"",birth:"",age:0},cid:SN.cid}; render(); };
   document.querySelectorAll("#snap-box [data-rvgo]").forEach(a=>a.onclick=()=>{ try{ RV_PG=a.dataset.rvgo; localStorage.setItem(KEY+":rv-pg",RV_PG); if(SN.cid){ MC_OPEN=SN.cid; MC_TAB="book"; mcSaveOpen(); } }catch(e){} });
 }
+if(location.hash==="#snap"&&typeof P!=="undefined"&&P.length&&window.BIGOK) try{ render(); }catch(e){} // 直接打開這一頁時，這支程式比清單晚到就在這裡補畫
 window.renderSnap=render; window.SNAP_LOAD=load; window.SNAP_MATCH=matchRow; window.SNAP_PROMPT=PROMPT;
 })();
