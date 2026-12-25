@@ -19,8 +19,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 120
       - name: 品質把關（費率檢查）
         run: python3 tools/qa_rates.py --gate
+      - name: 更新辦公室資料
+        run: python3 tools/office_data.py || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

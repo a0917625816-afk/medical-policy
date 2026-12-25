@@ -128,6 +128,8 @@ data = {
     },
     'new': new, 'stop': stops, 'log': log[:12], 'work': work,
     'reports': jl('ops/reports.json', []),
+    'found': jl('ops/new_found.json', []),
+    'site': jl('ops/site_check.json', {}),
 }
 os.makedirs('office', exist_ok=True)
 json.dump(data, open('office/data.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
