@@ -4483,5 +4483,12 @@
   "src": "新光官網契約條款 PDF（115年12月，https://www.skl.com.tw/sklife_resource/leap_do/dataOpenInfo/product/29_Product_contract_terms.pdf）未列；所附主約已在 stop.json 標停售（2026-12-19 巡查）",
   "name": "新光人壽鑫溢GO健康促進回饋附加條款",
   "upd": "2026-12-19"
+ },
+ "id:211311RZ1A04121A11Z10000002": {
+  "st": "check",
+  "e": "",
+  "src": "玉山人壽官網「現售商品條款」清單（https://www.esunlife.com.tw/aes/service/good/rule/now.aspx）未列（BHSR），官網另列新保健康住院醫療健康保險附約(NBHSR)；無次要來源（2026-12-28 巡查）",
+  "name": "三商美邦人壽保健康住院醫療健康保險附約",
+  "upd": "2026-12-28"
  }
 }
