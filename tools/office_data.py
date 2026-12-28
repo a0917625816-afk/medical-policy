@@ -48,7 +48,11 @@ for r in P:
     for v in vs: byid[v[0]] = name
     last = vs[-1] if vs else ['', '', '']
     st = stopped(co, last[0], codes)
-    live = len(last) > 2 and last[2] == '' and st != 'stop'
+    for v in vs[:-1]:  # 與主站相同：任何一個版本被停售清單點名都算
+        o = STOP.get('id:' + v[0])
+        if o and st != 'stop': st = o['st']
+    # 與 index.html 相同的現售規則：沒有停售日、開賣日在 105 年以後、沒有停售或待確認標示
+    live = len(last) > 2 and last[2] == '' and int(last[1] or 0) >= 1050101 and st == '' and (len(r) <= 13 or r[13] not in (1, 2))
     tot[co] += 1; catn[cat(co, k)] += 1
     if live: on[co] += 1; caton[cat(co, k)] += 1
     d0, d1 = roc(vs[0][1]) if vs else '', roc(last[1])
