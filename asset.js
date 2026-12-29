@@ -17,7 +17,7 @@ const STAT=["正常","繳清","減額繳清","展期","停效"];
 const nowROC=()=>new Date().getFullYear()-1911;
 /* 生效日：民國 yyy/mm/dd 或西元 */
 function effY(s){ const m=String(s||"").match(/(\d{2,4})\D+(\d{1,2})(?:\D+(\d{1,2}))?/); if(!m) return null; let y=+m[1]; if(y>1911) y-=1911; return {y,m:+m[2],d:+(m[3]||1)}; }
-function polYearNow(p){ const e=effY(p.eff); if(!e) return 1; return Math.max(1,nowROC()-e.y+1); }
+function polYearNow(p){ const e=effY(p.eff); if(!e) return 1; const n=new Date(); const pass=(n.getMonth()+1)*100+n.getDate()>=e.m*100+e.d; return Math.max(1,nowROC()-e.y+(pass?1:0)); } /* 用生效月日判斷，還沒到週年日不算下一年度 */
 function paidYears(p){ const py=polYearNow(p), n=Math.max(1,N(p.yrs)||1); if(N(p.paid)>0) return Math.min(n,N(p.paid)); return Math.min(n,py); }
 
 /* ---- 計算：逐保單年度 ---- */
@@ -91,13 +91,13 @@ window.assetBookHTML=function(c){ const A=(c&&c.assets)||[]; if(!A.length) retur
     const ey=effYear(p); const be=R.beD||R.beG; const beTxt=be?`第 ${be} 年${ey?`<small>（民國 ${ey+be-1}）</small>`:""}`:"—";
     const bn=BEN.map(([b,tt])=>{ const s=benTxt(p.ben&&p.ben[b]); return s?`<div><i>${tt.replace("受益人","")}</i>${s}</div>`:""; }).join("")||'<span class="asb-no">未填</span>';
     return `<tr><td><b>${E(p.name||"儲蓄險")}</b><small>${E(p.co||"")}・${E(p.cur||"")}・${E(p.eff||"—")} 生效・${N(p.yrs)||"?"} 年期・${E(p.st||"正常")}${R.est?' <span class="as-est">估算</span>':""}</small></td><td>${sy}${F(N(p.prem))}</td><td>${sy}${F(x.P)}</td><td>${sy}${F(x.G)}</td><td class="dv">${N(p.dr)>N(p.pr)?sy+F(x.D):"—"}</td><td>${beTxt}</td><td class="bn">${bn}</td></tr>`; }).join("");
-  return `<section class="asb"><h4>💰 儲蓄險・今年解約金與受益人</h4><table class="asb-t"><thead><tr><th>商品</th><th>年繳</th><th>累積已繳</th><th>今年解約金<br>（預定利率）</th><th>今年解約金<br>（宣告利率）</th><th>保本年度</th><th>受益人</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計（換算台幣）</td><td></td><td>NT$ ${FW(tp)}</td><td>NT$ ${FW(tg)}</td><td class="dv">NT$ ${FW(td)}</td><td colspan="2"></td></tr></tfoot></table><p class="asb-n">預定利率解約金為保單保證；宣告利率解約金依目前宣告利率推算，非保證。標「估算」的保單沒有填解約金表，由保費與利率推估。實際以保險公司資料為準。</p></section>`; };
+  return `<section class="asb"><h4>💰 儲蓄險・本年度末解約金與受益人</h4><table class="asb-t"><thead><tr><th>商品</th><th>年繳</th><th>累積已繳</th><th>本年度末解約金<br>（預定利率）</th><th>本年度末解約金<br>（宣告利率）</th><th>保本年度</th><th>受益人</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計（換算台幣）</td><td></td><td>NT$ ${FW(tp)}</td><td>NT$ ${FW(tg)}</td><td class="dv">NT$ ${FW(td)}</td><td colspan="2"></td></tr></tfoot></table><p class="asb-n">預定利率解約金為保單保證；宣告利率解約金依目前宣告利率推算，非保證。標「估算」的保單沒有填解約金表，由保費與利率推估。實際以保險公司資料為準。</p></section>`; };
 window.assetDeathSA=function(c){ const me=String((c&&c.name)||"").trim(); return ((c&&c.assets)||[]).reduce((t,p)=>{ const ins=String(p.ins||"").trim(); if(ins&&ins!==me&&!/本人/.test(ins)) return t;
   let v=N(p.sa); if(/繳清/.test(p.st||"")){ const yr=polYearNow(p), x=calc(p,yr).rows[yr-1]; v=x?Math.max(x.G,x.D):0; } return t+twd(p,v); },0); };
 window.clientViewIn=function(el,c){ TGT=el; C=c; if(!C.assets) C.assets=[]; VIEW="cv"; drawCV(); if(typeof savLoad==="function") savLoad().catch(()=>{}); };
 window.assetIn=function(el,c){ TGT=el; BACK="list"; C=c; if(!C.assets) C.assets=[]; VIEW="list"; EDIT=null; draw(); if(typeof savLoad==="function") savLoad().catch(()=>{}); };
 window.asTargetOff=function(){ TGT=null; };
-window.assetSummary=function(c){ const A=(c&&c.assets)||[]; if(!A.length) return ""; let tg=0,td=0; A.forEach(p=>{ const t=polYearNow(p); const x=calc(p,t).rows[t-1]; if(x){ tg+=twd(p,x.G); td+=twd(p,x.D); } }); return `儲蓄險 ${A.length} 張・今年解約金約 NT$ ${FW(td)}`; };
+window.assetSummary=function(c){ const A=(c&&c.assets)||[]; if(!A.length) return ""; let tg=0,td=0; A.forEach(p=>{ const t=polYearNow(p); const x=calc(p,t).rows[t-1]; if(x){ tg+=twd(p,x.G); td+=twd(p,x.D); } }); return `儲蓄險 ${A.length} 張・本保單年度末解約金約 NT$ ${FW(td)}`; };
 
 function draw(){ const d=dlg(); d.innerHTML=`<div class="as-w">${VIEW==="edit"?formHTML():VIEW==="table"?tableHTML():listHTML()}</div>`; wire(d); }
 
@@ -105,11 +105,11 @@ function listHTML(){ const A=C.assets; let tp=0,tg=0,td=0;
   const cards=A.map((p,i)=>{ const t=polYearNow(p), R=calc(p,Math.max(t,N(p.yrs)+20,40)), x=R.rows[t-1]||{P:0,G:0,D:0}; tp+=twd(p,x.P); tg+=twd(p,x.G); td+=twd(p,x.D); const s=SYM[p.cur]||"";
     return `<div class="as-card"><h4>${E(p.name||"（未命名儲蓄險）")}</h4><div class="m">${E(p.co||"")}${p.eff?`・生效 ${E(p.eff)}`:""}・${N(p.yrs)||"?"} 年期・年繳 ${s}${F(N(p.prem))}・已繳 ${paidYears(p)} 年・${E(p.st||"正常")}</div>
       ${N(p.pr)?`<span class="as-pill r">預定利率 ${N(p.pr)}%</span>`:""}${N(p.dr)?`<span class="as-pill d">宣告利率 ${N(p.dr)}%${p.dym?`（${E(p.dym)}）`:""}</span>`:""}${R.beG?`<span class="as-pill b">預定利率第 ${R.beG} 年保本</span>`:""}${R.beD&&R.beD!==R.beG?`<span class="as-pill b">宣告利率第 ${R.beD} 年保本</span>`:""}${R.est?`<span class="as-pill e">未填解約金表・估算</span>`:""}${!N(p.pr)?`<span class="as-pill e">未填預定利率，之後年度不會成長</span>`:""}
-      <div class="as-two"><span>今年解約金（預定利率）<br><b>${s}${F(x.G)}</b></span>${N(p.dr)>N(p.pr)?`<span>今年解約金（宣告利率）<br><b class="dv">${s}${F(x.D)}</b></span>`:""}<span>累積已繳<br><b>${s}${F(x.P)}</b></span></div>
+      <div class="as-two"><span>本年度末解約金（預定利率）<br><b>${s}${F(x.G)}</b></span>${N(p.dr)>N(p.pr)?`<span>本年度末解約金（宣告利率）<br><b class="dv">${s}${F(x.D)}</b></span>`:""}<span>累積已繳<br><b>${s}${F(x.P)}</b></span></div>
       <div class="as-act"><button type="button" class="btn sm" data-as-tb="${i}">年度解約金表</button><button type="button" class="btn ghost sm" data-as-ed="${i}">受益人編輯</button><button type="button" class="kdel sm" data-as-del="${i}" aria-label="刪除">✕</button></div></div>`; }).join("");
   const fxs=[...new Set(A.map(p=>p.cur).filter(c=>c&&c!=="台幣"))];
   return `<div class="as-top"><h3>💰 ${E(C.name||"客戶")}的資產</h3><div class="as-act"><button type="button" class="btn ghost sm" data-as-all ${A.length?"":"disabled"}>全部合計表</button><button type="button" class="btn ghost sm" data-as-close>關閉</button></div></div>
-   ${A.length?`<div class="as-sum"><div><small>儲蓄險</small><b>${A.length} 張</b></div><div><small>累積已繳（台幣）</small><b>NT$ ${FW(tp)}</b></div><div><small>今年解約金・預定利率</small><b>NT$ ${FW(tg)}</b></div><div><small>今年解約金・宣告利率</small><b style="color:#3d5fb8">NT$ ${FW(td)}</b></div>${fxs.map(cu=>`<div><small>匯率 ${E(cu)}（可改）</small><input type="number" step="0.01" data-as-fx="${E(cu)}" value="${FX[cu]||""}"></div>`).join("")}</div>`:""}
+   ${A.length?`<div class="as-sum"><div><small>儲蓄險</small><b>${A.length} 張</b></div><div><small>累積已繳（台幣）</small><b>NT$ ${FW(tp)}</b></div><div><small>本年度末解約金・預定利率</small><b>NT$ ${FW(tg)}</b></div><div><small>本年度末解約金・宣告利率</small><b style="color:#3d5fb8">NT$ ${FW(td)}</b></div>${fxs.map(cu=>`<div><small>匯率 ${E(cu)}（可改）</small><input type="number" step="0.01" data-as-fx="${E(cu)}" value="${FX[cu]||""}"></div>`).join("")}</div>`:""}
    ${cards}<button type="button" class="as-add" data-as-new>＋ 新增儲蓄險</button>
    <p class="as-note">預定利率解約金＝保單保證的解約金（照保單上的解約金表輸入最準）；宣告利率解約金＝依目前宣告利率往後推算，宣告利率每月可能調整，非保證。實際金額以保險公司保單價值準備金及解約金為準。</p>`; }
 
@@ -219,7 +219,7 @@ function drawCV(){ const d=dlg(); const c=C; const rows=c.rows||[];
   const assetHTML=A.map((p,i)=>{ const t=polYearNow(p), R=calc(p,Math.max(t,N(p.yrs)+20,40)), x=R.rows[t-1]||{P:0,G:0,D:0}; tp+=twd(p,x.P); tg+=twd(p,x.G); td+=twd(p,x.D); const sy=SYM[p.cur]||"";
     return `<div class="as-card"><h4>${E(p.name||"儲蓄險")}</h4><div class="m">${E(p.co||"")}・${E(p.cur||"")}・生效 ${E(p.eff||"—")}・${N(p.yrs)||"?"} 年期・年繳 ${sy}${F(N(p.prem))}・${E(p.st||"正常")}・要保人 ${E(p.own||"—")}・被保人 ${E(p.ins||"—")}</div>
      ${N(p.pr)?`<span class="as-pill r">預定利率 ${N(p.pr)}%</span>`:""}${N(p.dr)?`<span class="as-pill d">宣告利率 ${N(p.dr)}%</span>`:""}${R.beG?`<span class="as-pill b">預定第 ${R.beG} 年保本</span>`:""}${R.beD&&R.beD!==R.beG?`<span class="as-pill b">宣告第 ${R.beD} 年保本</span>`:""}
-     <div class="as-two"><span>累積已繳<br><b>${sy}${F(x.P)}</b></span><span>今年解約金（預定）<br><b>${sy}${F(x.G)}</b></span>${N(p.dr)>N(p.pr)?`<span>今年解約金（宣告）<br><b class="dv">${sy}${F(x.D)}</b></span>`:""}</div>
+     <div class="as-two"><span>累積已繳<br><b>${sy}${F(x.P)}</b></span><span>本年度末解約金（預定）<br><b>${sy}${F(x.G)}</b></span>${N(p.dr)>N(p.pr)?`<span>本年度末解約金（宣告）<br><b class="dv">${sy}${F(x.D)}</b></span>`:""}</div>
      <div class="as-act"><button type="button" class="btn ghost sm" data-cv-tb="${i}">年度解約金表</button></div>
      <div class="as-sec">受益人</div>${benEditHTML(i,p)}</div>`; }).join("");
   d.innerHTML=`<div class="as-w"><div class="as-top"><h3>📋 ${E(c.name||"客戶")}・客戶總覽</h3><div class="as-act"><button type="button" class="btn ghost sm" data-cv-print>🖨 列印</button><button type="button" class="btn ghost sm" data-as-close>關閉</button></div></div>
@@ -229,7 +229,7 @@ function drawCV(){ const d=dlg(); const c=C; const rows=c.rows||[];
    <h4 class="cv-h">🛡 保障總覽</h4><div id="cv-cover"><p class="as-note">計算中…</p></div>
    <h4 class="cv-h">🩺 醫療／壽險保單</h4>${med.length?med.map(([r,k])=>polRowHTML(r,k)).join(""):'<p class="as-note">沒有醫療保單。</p>'}
    <h4 class="cv-h">🏠 產險／車險</h4>${prp.length?prp.map(([r,k])=>polRowHTML(r,k)).join(""):""}${cars.map(x=>`<div class="cv-pol"><div><b>${E(x.name||"車險")}</b><small>${x.kind==="car"?"汽車":"機車"}</small></div><div class="cv-pp">${x.prem?`<b>${F(x.prem)}</b> 元`:""}</div></div>`).join("")}${!prp.length&&!cars.length?'<p class="as-note">沒有產險或車險。</p>':""}
-   <h4 class="cv-h">💰 儲蓄險（含受益人）</h4>${A.length?`<div class="as-sum"><div><small>累積已繳（台幣）</small><b>NT$ ${FW(tp)}</b></div><div><small>今年解約金・預定</small><b>NT$ ${FW(tg)}</b></div><div><small>今年解約金・宣告</small><b style="color:#3d5fb8">NT$ ${FW(td)}</b></div></div>${assetHTML}`:'<p class="as-note">還沒有儲蓄險，到「資產」分頁新增。</p>'}
+   <h4 class="cv-h">💰 儲蓄險（含受益人）</h4>${A.length?`<div class="as-sum"><div><small>累積已繳（台幣）</small><b>NT$ ${FW(tp)}</b></div><div><small>本年度末解約金・預定</small><b>NT$ ${FW(tg)}</b></div><div><small>本年度末解約金・宣告</small><b style="color:#3d5fb8">NT$ ${FW(td)}</b></div></div>${assetHTML}`:'<p class="as-note">還沒有儲蓄險，到「資產」分頁新增。</p>'}
    </div><datalist id="as-names2">${names().map(n=>`<option value="${E(n)}">`).join("")}</datalist>
    <p class="as-note">受益人直接在這裡填，改完自動儲存。保費依費率表試算，有填「實繳保費」的以實繳為準。</p></div>`;
   wireCV(d); fillPrem(c,d); fillCover(c,d); }
@@ -263,7 +263,7 @@ function renderCover(c,d,o){ const box=d.querySelector("#cv-cover"); if(!box||!o
 async function fillPrem(c,d){ let tot=0, miss=0; const rows=c.rows||[];
   for(let k=0;k<rows.length;k++){ const r=rows[k]; const cell=d.querySelector(`[data-cvp="${k}"]`); let v=+r.pa||0;
     if(!v&&r.proj!=null&&typeof projCust==="function") v=+((projCust(r,c.age,c.s)||{}).prem)||0; if(!v&&r.cust) v=+r.cust.prem||0;
-    if(!v&&r.i!=null&&typeof P!=="undefined"&&P[r.i]&&typeof mineSt==="function"){ try{ const p=P[r.i], n=Math.floor(p.i/200); const X=p.hd?(await loadShard(n)||{})[p.i]:null; const R=p.hr?((await loadRate(n))||{})[p.i]:null; if(X||R){ const o=mineSt(p,X||{ben:[]},R,{s:c.s,age:c.age,plan:r.plan||"",amt:r.amt||0,y:r.y||""}); v=(o&&o.st&&o.st.prem)||0; }
+    if(!v&&r.i!=null&&typeof P!=="undefined"&&P[r.i]&&typeof mineSt==="function"){ try{ const p=P[r.i], n=Math.floor(p.i/200); const X=p.hd?(await loadShard(n)||{})[p.i]:null; const R=p.hr?((await loadRate(n))||{})[p.i]:null; if(X||R){ const o=mineSt(p,X||{ben:[]},R,{s:c.s,age:c.age,rage:kIssueAge(c.age,r,p,c.bd),bd:c.bd,job:c.job||1,plan:r.plan||"",amt:r.amt||0,y:r.y||"",d:r.d||""}); v=(o&&o.st&&o.st.prem)||0; if(o&&o.st&&o.st.paid){ if(cell) cell.innerHTML='<b>0</b> 元<small>已繳滿</small>'; continue; } }
       if(!v&&typeof loadFx==="function"){ const fj=await loadFx(n); const fx=fj&&fj[p.i]; const Q=fx&&fx.Q; if(Q&&Q.prem){ const job=String((Q.jobs&&Q.jobs[0])||0); const tab=(c.s==="女"&&Q.fem?Q.fem:Q.prem)[job]||{}; const pl=(Q.plans&&Q.plans.length)?(Q.plans.includes(r.plan)?r.plan:(Q.plans.includes("10萬")?"10萬":Q.plans[0])):""; const a=tab[pl]; if(a!=null){ const kk=Math.max(0,c.age-30); let vv=Array.isArray(a)?a[Math.min(kk,a.length-1)]:a; if(!pl&&Q.amt){ const base=fx.u===10000?Q.amt*10000:Q.amt; vv=r.amt?vv*r.amt/base:vv; } v=vv||0; } } }
       if(!v&&R&&R.o&&typeof occPrem==="function"){ try{ v=occPrem(R.o,{amt:r.amt||0,plan:r.plan||"",age:c.age,unit:0,job:c.job||1,plans:(X&&X.plans)||[]})||0; }catch(e){} }
       }catch(e){} }

@@ -66,8 +66,8 @@ async function spData(c,g){
   const rows=c.rows.map((r,k)=>({r,k})).filter(x=>x.r.g===g&&!x.r.cust&&x.r.proj==null&&P[x.r.i]).sort((a,b)=>kForm(a.r)-kForm(b.r));
   const its=[];
   for(const {r} of rows){ const p=P[r.i], n=Math.floor(p.i/200); const X=(await loadShard(n)||{})[p.i]||{}; const R=p.hr?((await loadRate(n))||{})[p.i]:null;
-    const age=kIssueAge(c.age,r,p,c.bd); let st={}; try{ st=mineSt(p,X,R,{s:c.s,age,plan:r.plan||"",amt:r.amt||0,y:r.y||"",d:r.d||"",job:c.job||1}).st; }catch(e){}
-    const prem=+r.pa>0?+r.pa:Math.round(st.prem||0); const yv=String(r.y||st.y||""); const ym=yv.match(/(\d+)\s*年/); const yrs=/躉繳/.test(yv)?1:ym?+ym[1]:(st.yrs||0);
+    const age=kIssueAge(c.age,r,p,c.bd); let st={}; try{ st=mineSt(p,X,R,{s:c.s,age:c.age,rage:age,bd:c.bd,plan:r.plan||"",amt:r.amt||0,y:r.y||"",d:r.d||"",job:c.job||1}).st; }catch(e){}
+    const prem=+r.pa>0?+r.pa:Math.round(st.prem||(st.paid?st.prem0:0)||0); const yv=String(r.y||st.y||""); const ym=yv.match(/(\d+)\s*年/); const yrs=/躉繳/.test(yv)?1:ym?+ym[1]:(st.yrs||0);
     const ben=(X.ben||[]).filter(b=>b.fc||!(X.ben||[]).some(z=>z.fc)).map(b=>{ const f=benFreq(b); let A=null; try{ A=itemAmount(b,st,f,X.ben); }catch(e){} return {b,f,A:A>0?Math.round(A):null}; });
     its.push({r,p,X,st,prem,yrs,yv,age,ben,cfg:st.plan||(st.amt>0?(st.unit?st.amt+" 單位":limFmtS(st.amt)):"") }); }
   const main=its[0]; if(!main) return null;
@@ -102,12 +102,12 @@ function spCards(D){ const C=[];
 
 function spHTML(D,o){
   const c=D.c, m=D.main, nm=m.p.name, co=CO[m.p.co]||"", ag=o.ag||"", tel=o.tel||"", today=new Date(), ds=`民國${today.getFullYear()-1911}年${today.getMonth()+1}月${today.getDate()}日`;
-  const ft=k=>`<div class="sp-ft"><span>本建議書非保險契約，詳細內容以保單條款及保險公司核保、理賠審核為準</span><span>試算日 ${ds}・<i class="pgno"></i></span></div>`;
+  const ft=k=>`<div class="sp-ft"><span>本建議書非保險契約，詳細內容以保單條款及保險公司核保、理賠審核為準${m.p.e?"｜⚠ 本商品已停售，不能新投保":""}</span><span>試算日 ${ds}・<i class="pgno"></i></span></div>`;
   const who=`<div class="sp-who"><span>被保險人 <b>${esc(spCall(c))}</b></span><span>性別 <b>${c.s==="女"?"女":"男"}</b></span><span>保險年齡 <b>${m.age} 歲</b></span><span>職業類別 <b>第 ${esc(String(c.job||1))} 類</b></span></div>`;
-  const cards=spCards(D);
+  const off=!!m.p.e; const cards=spCards(D);
   /* 1 封面 */
   const p1=`<section class="sp-pg mg mg-cov"><i class="mg-rib"></i><div class="mg-frame"></div>
-    <div class="mg-pill">保險建議書・${esc(SP_CATN[D.cat])}</div>
+    <div class="mg-pill">${off?"⚠ 已停售・既有保單說明":"保險建議書・"+esc(SP_CATN[D.cat])}</div>
     <h1 class="mg-h1">${esc(nm)}</h1><div class="mg-rule"><span>❦</span></div>
     <p class="mg-sub">給 <b>${esc(spCall(c))}</b> 的${esc(SP_CATN[D.cat])}保障計畫</p>
     <div class="mg-hero"><img src="pp2/cover-${D.cat==="ltc"?"ltc":"all"}.webp" alt="" onerror="this.src='pp2/cover-ltc.webp';this.onerror=()=>this.parentNode.style.display='none'"></div>
@@ -116,7 +116,7 @@ function spHTML(D,o){
   /* 2 內容提要 */
   const rowsT=D.its.map(x=>`<tr><td>${esc(c.name||"")}</td><td class="sp-pn">${esc(x.p.name)}${x.r===m.r?"":"<small>附約</small>"}</td><td>${esc((x.p.codes||[])[0]||"－")}</td><td>${x.yrs>1?x.yrs+" 年":esc(x.yv||"－")}</td><td>年繳</td><td class="n">${esc(x.cfg||"－")}</td><td class="n"><b>${x.prem>0?fmtN(x.prem)+" 元":"依公司試算"}</b></td></tr>`).join("");
   const fac=SP_FAC.map(([n,f,k])=>{ const per=Math.round(D.prem*f); return `<tr><td>${n}</td><td class="n">${fmtN(per)}</td><td class="n">${fmtN(per*k)}</td></tr>`; }).join("");
-  const p2=`<section class="sp-pg"><div class="sp-tag">內容提要</div><h2>保險建議書內容提要</h2>${who}
+  const p2=`<section class="sp-pg"><div class="sp-tag">內容提要</div><h2>${off?"既有保單內容提要（已停售）":"保險建議書內容提要"}</h2>${who}
     <div class="sp-card"><table class="sp-t"><tr><th>被保險人</th><th>商品名稱</th><th>代號</th><th>繳費年期</th><th>繳別</th><th class="n">保額／計劃</th><th class="n">應繳保費</th></tr>${rowsT}
       <tr class="sp-tot"><td colspan="6">年繳保費合計</td><td class="n"><b>${D.prem>0?fmtN(D.prem)+" 元":"依公司試算"}</b></td></tr></table></div>
     ${D.prem>0?`<div class="sp-kpi"><div><small>每天約</small><b>${fmtN(Math.round(D.prem/365))} 元</b></div><div><small>繳費期間總繳</small><b>${spMan(D.tot)} 元</b></div><div><small>繳費年期</small><b>${m.yrs>1?m.yrs+" 年":esc(m.yv||"－")}</b></div></div>
@@ -188,8 +188,8 @@ function spHTML(D,o){
   const pn=SP_PAIN[D.cat];
   const fixAmt=k=>k==="m"&&D.mon?`每月 ${spMan(D.mon.A)} 元`:k==="l"&&D.lump?`一次 ${spMan(D.lump.A)} 元`:k==="d"&&D.day?`每天 ${spMan(D.day.A)} 元`:"";
   const p5=`<section class="sp-pg mg mg-end"><div class="mg-frame"></div><h2 class="mg-h2">${esc(pn.t)}</h2><div class="mg-rule"><span>❦</span></div>
-    <div class="mg-rows">${pn.L.map(([h,d,k,fx],ix)=>{ const a=fixAmt(k); return `<div class="mg-row"><div class="mg-pic"><img src="pp2/pain${ix+1}-${D.cat}.webp" alt="" onerror="this.src='pp2/pain${ix+1}-ltc.webp';this.onerror=()=>this.style.visibility='hidden'"></div><div class="mg-pt"><b>${h}</b><small>${d}</small></div><span class="mg-arr">»</span><div class="mg-fx">${a?`<b>${a}</b>`:""}<span>${fx}</span></div></div>`; }).join("")}</div>
-    <div class="mg-cta"><div class="mg-cta-t">${D.prem>0?`每天 <b>${fmtN(Math.round(D.prem/365))}</b> 元，`:""}替家人先想好萬一</div>${ag||tel?`<div class="mg-cta-p">📞 服務人員 <b>${esc(ag)}</b>　${esc(tel)}</div>`:""}<div class="mg-cta-s">下一步：確認健康告知 → 選繳費方式 → 送件</div></div>${ft("5")}</section>`;
+    <div class="mg-rows">${pn.L.map(([h,d,k,fx],ix)=>{ const a=fixAmt(k); if(k==="x"&&!D.its.some(x=>x.ben.some(y=>/實支|雜費|醫療費用/.test(y.b.n+(y.b.cn||"")+(y.b.r||[]).join(""))))) fx="這張沒有實支實付，要另外搭配實支型醫療險"; return `<div class="mg-row"><div class="mg-pic"><img src="pp2/pain${ix+1}-${D.cat}.webp" alt="" onerror="this.src='pp2/pain${ix+1}-ltc.webp';this.onerror=()=>this.style.visibility='hidden'"></div><div class="mg-pt"><b>${h}</b><small>${d}</small></div><span class="mg-arr">»</span><div class="mg-fx">${a?`<b>${a}</b>`:""}<span>${fx}</span></div></div>`; }).join("")}</div>
+    <div class="mg-cta"><div class="mg-cta-t">${D.prem>0?`每天 <b>${fmtN(Math.round(D.prem/365))}</b> 元，`:""}替家人先想好萬一</div>${ag||tel?`<div class="mg-cta-p">📞 服務人員 <b>${esc(ag)}</b>　${esc(tel)}</div>`:""}<div class="mg-cta-s">${off?"這張已停售，不能新投保；內容供了解既有保障使用":"下一步：確認健康告知 → 選繳費方式 → 送件"}</div></div>${ft("5")}</section>`;
   /* 6 台灣長照花費 vs 這張保單 */
   const monB=D.mon?D.mon.A:(D.yr?Math.round(D.yr.A/12):0), lumpB=D.lump?D.lump.A:0;
   const cMax=Math.max(monB,...SP_COST.filter(x=>x.u==="m").map(x=>x.hi))*1.08, P=v=>Math.round(v/cMax*1000)/10;
@@ -381,7 +381,7 @@ async function spPdf(name,btn){ const t0=btn.textContent; btn.disabled=true; btn
 
 async function spOpen(c,g,o){ spCSS(); const D=await spData(c,g); if(!D){ toast("這張保單沒有資料庫商品，無法產生建議書"); return; }
   let ov=document.getElementById("sp-ov"); if(!ov){ ov=document.createElement("div"); ov.id="sp-ov"; document.body.appendChild(ov); }
-  ov.innerHTML=`<div class="sp-bar"><b>單張建議書｜${esc(D.main.p.name)}</b><button type="button" class="btn" id="sp-pdf">⬇ 下載 PDF</button><button type="button" class="btn ghost" id="sp-prt">🖨 列印</button><button type="button" class="btn ghost" id="sp-x">✕ 關閉</button></div>${spHTML(D,o)}`;
+  ov.innerHTML=`<div class="sp-bar"><b>單張${D.main.p.e?"保單說明（已停售）":"建議書"}｜${esc(D.main.p.name)}</b><button type="button" class="btn" id="sp-pdf">⬇ 下載 PDF</button><button type="button" class="btn ghost" id="sp-prt">🖨 列印</button><button type="button" class="btn ghost" id="sp-x">✕ 關閉</button></div>${spHTML(D,o)}`;
   document.body.style.overflow="hidden";
   { const pgs=[...ov.querySelectorAll("#sp-doc .sp-pg")]; pgs.forEach((pg,k)=>pg.querySelectorAll(".pgno").forEach(x=>x.textContent=(k+1)+" / "+pgs.length));
     const tidy=()=>pgs.forEach(pg=>{ pg.classList.remove("dense","dense2"); pg.style.minHeight=""; if(pg.scrollHeight>1125) pg.classList.add("dense"); if(pg.scrollHeight>1125){ pg.classList.remove("dense"); pg.classList.add("dense2"); } if(pg.scrollHeight>1125){ pg.classList.remove("dense2"); pg.classList.add("dense"); pg.style.minHeight=Math.ceil(pg.scrollHeight/1123)*1123+"px"; } });
