@@ -247,12 +247,12 @@ async function fillCover(c,d){ const box=d.querySelector("#cv-cover"); if(!box) 
     const o=await bundleCalc({items:c.rows.map(item)},who); COV=o; renderCover(c,d,o);
     (o.comps||[]).forEach((cp,k)=>{ const cell=d.querySelector(`[data-cvp="${k}"]`); if(cell&&cp&&cp.prem>0&&/無法|計算中/.test(cell.textContent)) cell.innerHTML=`<b>${F(cp.prem)}</b> 元`; });
   }catch(e){ box.innerHTML='<p class="as-note">保障計算失敗，請重新整理後再試。</p>'; console.error(e); } }
-function renderCover(c,d,o){ const box=d.querySelector("#cv-cover"); if(!box||!o) return; const M=o.M||{}; const nd=covNeed(c);
+function renderCover(c,d,o){ const box=d.querySelector("#cv-cover"); if(!box||!o) return; const M=o.M||{}; const nd=covNeed(c); const kid=typeof isU15==="function"&&isU15(c.age,c.bd)&&!(c.needs&&c.needs.death); if(kid) nd.death=0;
   const wasOpen=!!(box.querySelector(".cv-need")||{}).open; let gap=0, ok=0;
   const sa=assetDeathSA(c);
   const tiles=COVK.map(([k,n,u])=>{ const v=(+M[k]||0)+(k==="death"?sa:0), t=nd[k]||0; let cls=v?"":"cv-zero", sub=k==="death"&&sa?`<em class="mid">含儲蓄險身故約 ${FY(sa)}（被保人是本人的）</em>`:""; if(k==="misc"&&M.miscDed) sub+=`<em class="mid">自負額型：自費要先超過 ${FY(M.miscDed)} 才開始賠，最多賠 ${FY(M.miscLim||v)}</em>`;
-    if(t){ if(v>=t){ ok++; sub+=`<em class="ok">建議 ${FY(t)}・✓ 足夠</em>`; } else { gap++; sub+=`<em class="${v/t<.5?"bad":"mid"}">建議 ${FY(t)}・還差 ${FY(t-v)}</em>`; if(v&&v/t<.5) cls="cv-low"; } }
-    return `<div class="${cls}"><small>${n}${u?`（${u}）`:""}</small><b>${v?F(v)+" 元":"沒有"}</b>${sub}</div>`; }).join("");
+    if(t&&!v&&M.unk&&M.unk[k]){ sub+=`<em class="mid">算不出金額，請看保單</em>`; cls=""; } else if(t){ if(v>=t){ ok++; sub+=`<em class="ok">建議 ${FY(t)}・✓ 足夠</em>`; } else { gap++; sub+=`<em class="${v/t<.5?"bad":"mid"}">建議 ${FY(t)}・還差 ${FY(t-v)}</em>`; if(v&&v/t<.5) cls="cv-low"; } }
+    return `<div class="${cls}"><small>${n}${u?`（${u}）`:""}</small><b>${v?F(v)+" 元":(M.unk&&M.unk[k])?"有，金額依條款":"沒有"}</b>${sub}</div>`; }).join("");
   const its=M.items||{}; const det=Object.keys(its).filter(k=>(its[k]||[]).length).map(k=>`<details class="cv-det"><summary>${COVG[k]||k}（${its[k].length} 項）</summary>${its[k].map(x=>`<div class="cv-it"><span>${E(x.n)}<small>${E(x.pol)}</small></span><b>${x.A!=null?F(x.A)+" 元":"依條款"}${x.f?`<small>${E(x.f)}</small>`:""}</b></div>`).join("")}</details>`).join("");
   const ed=`<details class="cv-need"${wasOpen?" open":""}><summary>⚙ 調整建議額度（只套用在這位客戶）</summary><div class="cv-nd">${NEEDK.map(([k,n,u])=>`<label><span>${n}</span><input type="number" min="0" step="any" data-need="${k}" value="${u==="萬"?nd[k]/1e4:nd[k]}"><i>${u}</i></label>`).join("")}</div><button type="button" class="btn ghost sm" data-need-reset>恢復預設值</button><p class="as-note">預設是一般參考值（日額 3,000、實支 20 萬、癌症／重大傷病 100 萬、失能 300 萬、長照每月 3 萬、身故 300 萬）；保單檢視的儀表板也用同一組數字。</p></details>`;
   { const ks=["day","misc","accReal","cancer","major","disab","ltc","death"], nm={day:"住院日額",misc:"醫療實支",accReal:"意外實支",cancer:"癌症",major:"重大傷病",disab:"失能",ltc:"長照",death:"身故"};
@@ -264,7 +264,7 @@ async function fillPrem(c,d){ let tot=0, miss=0; const rows=c.rows||[];
   for(let k=0;k<rows.length;k++){ const r=rows[k]; const cell=d.querySelector(`[data-cvp="${k}"]`); let v=+r.pa||0;
     if(!v&&r.proj!=null&&typeof projCust==="function") v=+((projCust(r,c.age,c.s)||{}).prem)||0; if(!v&&r.cust) v=+r.cust.prem||0;
     if(!v&&r.i!=null&&typeof P!=="undefined"&&P[r.i]&&typeof mineSt==="function"){ try{ const p=P[r.i], n=Math.floor(p.i/200); const X=p.hd?(await loadShard(n)||{})[p.i]:null; const R=p.hr?((await loadRate(n))||{})[p.i]:null; if(X||R){ const o=mineSt(p,X||{ben:[]},R,{s:c.s,age:c.age,rage:kIssueAge(c.age,r,p,c.bd),bd:c.bd,job:c.job||1,plan:r.plan||"",amt:r.amt||0,y:r.y||"",d:r.d||""}); v=(o&&o.st&&o.st.prem)||0; if(o&&o.st&&o.st.paid){ if(cell) cell.innerHTML='<b>0</b> 元<small>已繳滿</small>'; continue; } }
-      if(!v&&typeof loadFx==="function"){ const fj=await loadFx(n); const fx=fj&&fj[p.i]; const Q=fx&&fx.Q; if(Q&&Q.prem){ const job=String((Q.jobs&&Q.jobs[0])||0); const tab=(c.s==="女"&&Q.fem?Q.fem:Q.prem)[job]||{}; const pl=(Q.plans&&Q.plans.length)?(Q.plans.includes(r.plan)?r.plan:(Q.plans.includes("10萬")?"10萬":Q.plans[0])):""; const a=tab[pl]; if(a!=null){ const kk=Math.max(0,c.age-30); let vv=Array.isArray(a)?a[Math.min(kk,a.length-1)]:a; if(!pl&&Q.amt){ const base=fx.u===10000?Q.amt*10000:Q.amt; vv=r.amt?vv*r.amt/base:vv; } v=vv||0; } } }
+      if(!v&&typeof loadFx==="function"){ const fj=await loadFx(n); const f=fxPrice(fj&&fj[p.i],{s:c.s,age:c.age,job:c.job||1,plan:r.plan,amt:r.amt}); v=f&&f.prem||0; }
       if(!v&&R&&R.o&&typeof occPrem==="function"){ try{ v=occPrem(R.o,{amt:r.amt||0,plan:r.plan||"",age:c.age,unit:0,job:c.job||1,plans:(X&&X.plans)||[]})||0; }catch(e){} }
       }catch(e){} }
     if(cell) cell.innerHTML=v>0?`<b>${F(v)}</b> 元`:'<span class="as-note">無法自動算</span>'; if(v>0) tot+=v; else miss++; }
