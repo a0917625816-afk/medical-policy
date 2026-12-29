@@ -1,0 +1,72 @@
+{
+ "co": "269",
+ "name": "安達保險",
+ "aka": [
+  "美商安達保險股份有限公司台灣分公司"
+ ],
+ "checked": "2026-12-29",
+ "tel": "0800-339-899",
+ "tel_src": "https://www.chubb.com/content/dam/chubb-sites/chubb-com/tw-zh/customer-service/global/documents/pdf/%E4%BF%9D%E9%9A%AA%E9%87%91%E7%94%B3%E8%AB%8B%E6%9B%B8.pdf",
+ "succ": "美商安達產物",
+ "succ_src": "https://www.chubb.com/tw-zh/about-chubb/important-notice.html",
+ "succ_note": "美商安達產物保險台灣分公司於2010年5月1日概括承受美商安達保險台灣分公司的全部營業、資產及負債。",
+ "src": [
+  {
+   "t": "安達產險－重大消息公告",
+   "u": "https://www.chubb.com/tw-zh/about-chubb/important-notice.html",
+   "upd": "",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [],
+ "types": {
+  "住院": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "手術": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  }
+ }
+}

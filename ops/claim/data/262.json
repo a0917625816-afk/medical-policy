@@ -1,0 +1,78 @@
+{
+ "co": "262",
+ "name": "環球瑞泰人壽",
+ "aka": [
+  "瑞士商環球瑞泰人壽台灣分公司"
+ ],
+ "checked": "2026-12-29",
+ "tel": "0800-098-889",
+ "tel_src": "https://www.kgilife.com.tw/zh-tw/service-location",
+ "succ": "凱基人壽",
+ "succ_src": "https://service.kgilife.com.tw/wps/portal/kgilife/investor-relations/about-chinalife/company-profile",
+ "succ_note": "中國人壽2007年併購環球瑞泰人壽台灣分公司；中國人壽於2024年1月1日更名為凱基人壽。",
+ "src": [
+  {
+   "t": "凱基人壽（中國人壽時期）公司簡介－併購紀錄",
+   "u": "https://service.kgilife.com.tw/wps/portal/kgilife/investor-relations/about-chinalife/company-profile",
+   "upd": "",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "凱基人壽簡介－2024年1月1日更名",
+   "u": "https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/about-us/about-us/2025q4.pdf",
+   "upd": "2026/03/31",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [],
+ "types": {
+  "住院": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "手術": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  }
+ }
+}

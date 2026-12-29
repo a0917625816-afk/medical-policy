@@ -1,0 +1,70 @@
+{
+ "co": "215",
+ "name": "幸福人壽",
+ "aka": [],
+ "checked": "2026-12-29",
+ "tel": "0800-036-599",
+ "tel_src": "https://www.cathaylife.com.tw/cathaylife/services/policy-enforcement/enforcement4",
+ "succ": "國泰人壽",
+ "succ_src": "https://www.tigf.org.tw/files/file_pool/1/0m081584220646040285/20150701%E5%B9%B8%E7%A6%8F%E5%9C%8B%E5%AF%B6%E4%BA%BA%E5%A3%BD7%E6%9C%881%E6%97%A5%E4%BA%A4%E5%89%B2%E6%96%B0%E8%81%9E%E7%A8%BF.pdf",
+ "succ_note": "幸福人壽由國泰人壽承受，2015年7月1日完成交割。",
+ "src": [
+  {
+   "t": "保險安定基金新聞稿－幸福、國寶人壽完成交割",
+   "u": "https://www.tigf.org.tw/files/file_pool/1/0m081584220646040285/20150701%E5%B9%B8%E7%A6%8F%E5%9C%8B%E5%AF%B6%E4%BA%BA%E5%A3%BD7%E6%9C%881%E6%97%A5%E4%BA%A4%E5%89%B2%E6%96%B0%E8%81%9E%E7%A8%BF.pdf",
+   "upd": "104/07/01",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [],
+ "types": {
+  "住院": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "手術": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  }
+ }
+}

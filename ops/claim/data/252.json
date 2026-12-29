@@ -1,0 +1,78 @@
+{
+ "co": "252",
+ "name": "安泰人壽",
+ "aka": [
+  "ING安泰人壽"
+ ],
+ "checked": "2026-12-29",
+ "tel": "0809-000-550",
+ "tel_src": "https://www.fubon.com/life/customer-service/contact/grievance-channel",
+ "succ": "富邦人壽",
+ "succ_src": "https://www.fubon.com/financialholdings/about/milestone.html",
+ "succ_note": "安泰人壽2009年2月併入富邦金控，同年6月與富邦人壽合併，合併後名稱為富邦人壽。",
+ "src": [
+  {
+   "t": "富邦金控－大事記",
+   "u": "https://www.fubon.com/financialholdings/about/milestone.html",
+   "upd": "",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "金管會保險局新聞稿－同意安泰人壽與富邦人壽合併及更名（僅見搜尋結果標題）",
+   "u": "https://www.ib.gov.tw/ch/home.jsp?id=239&parentpath=0%2C2%2C238&mcustomize=news_view.jsp&dataserno=34598&dtable=News",
+   "upd": "",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [],
+ "types": {
+  "住院": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "手術": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "co": "270",
+ "name": "安達人壽",
+ "aka": [
+  "英屬百慕達商安達人壽保險股份有限公司台灣分公司"
+ ],
+ "checked": "2026-12-29",
+ "tel": "0800-011-709",
+ "tel_src": "https://life.chubb.com/tw-zh/customer/claims/guidelines.html",
+ "succ": "安達國際人壽",
+ "succ_src": "https://life.chubb.com/content/dam/chubb-sites/life-chubb-com/tw-zh/documents/paqa_xy.pdf",
+ "succ_note": "安達人壽台灣分公司及國際保險業務分公司的業務於2022年12月1日移轉給安達國際人壽（原國際康健人壽）。移轉公告另列原分公司保戶專線 0800-061-988（是否仍使用未確認）。",
+ "src": [
+  {
+   "t": "安達人壽業務移轉公告與問答",
+   "u": "https://life.chubb.com/content/dam/chubb-sites/life-chubb-com/tw-zh/documents/paqa_xy.pdf",
+   "upd": "",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "安達人壽業務移轉通知",
+   "u": "https://life.chubb.com/content/dam/chubb-sites/life-chubb-com/tw-zh/documents/%E6%A5%AD%E5%8B%99%E7%A7%BB%E8%BD%89%E9%80%9A%E7%9F%A5.pdf",
+   "upd": "111/10/11",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [],
+ "types": {
+  "住院": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "手術": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  }
+ }
+}

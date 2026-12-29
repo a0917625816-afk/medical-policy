@@ -95,6 +95,7 @@ window.assetBookHTML=function(c){ const A=(c&&c.assets)||[]; if(!A.length) retur
 window.assetDeathSA=function(c){ const me=String((c&&c.name)||"").trim(); return ((c&&c.assets)||[]).reduce((t,p)=>{ const ins=String(p.ins||"").trim(); if(ins&&ins!==me&&!/本人/.test(ins)) return t;
   let v=N(p.sa); if(/繳清/.test(p.st||"")){ const yr=polYearNow(p), x=calc(p,yr).rows[yr-1]; v=x?Math.max(x.G,x.D):0; } return t+twd(p,v); },0); };
 window.clientViewIn=function(el,c){ TGT=el; C=c; if(!C.assets) C.assets=[]; VIEW="cv"; drawCV(); if(typeof savLoad==="function") savLoad().catch(()=>{}); };
+window.assetNewWith=function(pre){ if(!C) return; EDIT={i:null,p:Object.assign(blank(),pre||{})}; VIEW="edit"; draw(); };
 window.assetIn=function(el,c){ TGT=el; BACK="list"; C=c; if(!C.assets) C.assets=[]; VIEW="list"; EDIT=null; draw(); if(typeof savLoad==="function") savLoad().catch(()=>{}); };
 window.asTargetOff=function(){ TGT=null; };
 window.assetSummary=function(c){ const A=(c&&c.assets)||[]; if(!A.length) return ""; let tg=0,td=0; A.forEach(p=>{ const t=polYearNow(p); const x=calc(p,t).rows[t-1]; if(x){ tg+=twd(p,x.G); td+=twd(p,x.D); } }); return `儲蓄險 ${A.length} 張・本保單年度末解約金約 NT$ ${FW(td)}`; };
@@ -108,7 +109,7 @@ function listHTML(){ const A=C.assets; let tp=0,tg=0,td=0;
       <div class="as-two"><span>本年度末解約金（預定利率）<br><b>${s}${F(x.G)}</b></span>${N(p.dr)>N(p.pr)?`<span>本年度末解約金（宣告利率）<br><b class="dv">${s}${F(x.D)}</b></span>`:""}<span>累積已繳<br><b>${s}${F(x.P)}</b></span></div>
       <div class="as-act"><button type="button" class="btn sm" data-as-tb="${i}">年度解約金表</button><button type="button" class="btn ghost sm" data-as-ed="${i}">受益人編輯</button><button type="button" class="kdel sm" data-as-del="${i}" aria-label="刪除">✕</button></div></div>`; }).join("");
   const fxs=[...new Set(A.map(p=>p.cur).filter(c=>c&&c!=="台幣"))];
-  return `<div class="as-top"><h3>💰 ${E(C.name||"客戶")}的資產</h3><div class="as-act"><button type="button" class="btn ghost sm" data-as-all ${A.length?"":"disabled"}>全部合計表</button><button type="button" class="btn ghost sm" data-as-close>關閉</button></div></div>
+  return `<div class="as-top"><h3>💰 ${E(C.name||"客戶")}的儲蓄險</h3><div class="as-act"><button type="button" class="btn ghost sm" data-as-all ${A.length?"":"disabled"}>全部合計表</button><button type="button" class="btn ghost sm" data-as-close>關閉</button></div></div>
    ${A.length?`<div class="as-sum"><div><small>儲蓄險</small><b>${A.length} 張</b></div><div><small>累積已繳（台幣）</small><b>NT$ ${FW(tp)}</b></div><div><small>本年度末解約金・預定利率</small><b>NT$ ${FW(tg)}</b></div><div><small>本年度末解約金・宣告利率</small><b style="color:#3d5fb8">NT$ ${FW(td)}</b></div>${fxs.map(cu=>`<div><small>匯率 ${E(cu)}（可改）</small><input type="number" step="0.01" data-as-fx="${E(cu)}" value="${FX[cu]||""}"></div>`).join("")}</div>`:""}
    ${cards}<button type="button" class="as-add" data-as-new>＋ 新增儲蓄險</button>
    <p class="as-note">預定利率解約金＝保單保證的解約金（照保單上的解約金表輸入最準）；宣告利率解約金＝依目前宣告利率往後推算，宣告利率每月可能調整，非保證。實際金額以保險公司保單價值準備金及解約金為準。</p>`; }

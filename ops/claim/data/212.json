@@ -1,0 +1,70 @@
+{
+ "co": "212",
+ "name": "朝陽人壽",
+ "aka": [],
+ "checked": "2026-12-29",
+ "tel": "0800-020-060",
+ "tel_src": "https://www.nanshanlife.com.tw/nanshanlife/contact-us/",
+ "succ": "南山人壽",
+ "succ_src": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0%2C2&mcustomize=news_view.jsp&dataserno=201704210001&toolsflag=Y&dtable=News",
+ "succ_note": "金管會2017年4月21日同意南山人壽概括承受朝陽人壽的資產、負債及營業。南山官網設有「原朝陽人壽專區」。",
+ "src": [
+  {
+   "t": "金管會新聞稿－同意南山人壽概括承受朝陽人壽",
+   "u": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0%2C2&mcustomize=news_view.jsp&dataserno=201704210001&toolsflag=Y&dtable=News",
+   "upd": "106/04/21",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [],
+ "types": {
+  "住院": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "手術": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  }
+ }
+}

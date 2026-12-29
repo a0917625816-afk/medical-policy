@@ -1,0 +1,147 @@
+{
+ "co": "211",
+ "name": "玉山人壽",
+ "aka": [
+  "三商美邦人壽",
+  "玉山人壽",
+  "三商美邦"
+ ],
+ "checked": "2026-12-29",
+ "tel": "0800-28-1313",
+ "tel_src": "https://www.esunlife.com.tw/sites/portal/news/latest-news-content&actionType='noneed'&articleId=1515044286521&pageId=1510719430684",
+ "succ_src": "https://www.esunlife.com.tw/sites/portal/news/latest-news-content&actionType='noneed'&articleId=1515044286521&pageId=1510719430684",
+ "succ_note": "三商美邦人壽自 115 年 12 月 1 日起更名為玉山人壽（玉山金控子公司），官網公告既有保單權益不受影響",
+ "src": [
+  {
+   "t": "官網理賠服務－申請文件",
+   "u": "https://www.esunlife.com.tw/sites/portal/service/claims-doc",
+   "upd": "",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "公告：三商美邦人壽更名玉山人壽",
+   "u": "https://www.esunlife.com.tw/sites/portal/news/latest-news-content&actionType='noneed'&articleId=1515044286521&pageId=1510719430684",
+   "upd": "",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "玉山金控新聞：玉山人壽嶄新啟航",
+   "u": "https://www.esunfhc.com/zh-tw/news-center/news-center/news/detail?id=4AD52B94643144B9AF43FEF492926F93&p=C184F013F5EA4654A68BF10BF86AA6F5",
+   "upd": "2026/12/01",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "官網理賠表單下載",
+   "u": "https://www.esunlife.com.tw/sites/portal/service/pdf-claims",
+   "upd": "115/12/01",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [
+  {
+   "t": "保險金申請書（一般）",
+   "u": "https://www.esunlife.com.tw/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1555087403493&ssbinary=true"
+  },
+  {
+   "t": "保險金申請書填寫說明",
+   "u": "https://www.esunlife.com.tw/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1555087403500&ssbinary=true"
+  },
+  {
+   "t": "授權同意查詢聲明書",
+   "u": "https://www.esunlife.com.tw/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1555087403988&ssbinary=true"
+  },
+  {
+   "t": "繼承人聲明書",
+   "u": "https://www.esunlife.com.tw/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1555087404034&ssbinary=true"
+  },
+  {
+   "t": "理賠表單下載區",
+   "u": "https://www.esunlife.com.tw/sites/portal/service/pdf-claims"
+  }
+ ],
+ "types": {
+  "住院": {
+   "st": "完成",
+   "docs": [
+    "保險金申請書",
+    "診斷證明書",
+    "受益人身分證明",
+    "實支實付型另附：醫療費用收據＋費用明細表、社會保險診療證明（以健保身分就診者）"
+   ],
+   "notes": [],
+   "src": 0
+  },
+  "手術": {
+   "st": "完成",
+   "docs": [
+    "保險金申請書",
+    "診斷證明書（註明手術部位與名稱）",
+    "受益人身分證明"
+   ],
+   "notes": [
+    "實支實付型要附收據與明細表"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "完成",
+   "docs": [
+    "保險金申請書",
+    "診斷證明書（註明住院、手術或治療日期與次數）",
+    "病理或篩檢等相關檢驗報告",
+    "受益人身分證明"
+   ],
+   "notes": [
+    "部分癌症給付另需戶籍謄本或生存證明，依官網原頁"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "完成",
+   "docs": [
+    "保險金申請書",
+    "診斷證明書",
+    "意外傷害事故證明文件",
+    "受益人身分證明",
+    "實支實付型：醫療費用收據＋費用明細表、社會保險診療證明（健保身分就診者）",
+    "日額型有骨折時：X光片"
+   ],
+   "notes": [
+    "實支實付型收據為電子文件時，公司必要時可要求紙本",
+    "意外身故另依身故清單，並附事故證明"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "完成",
+   "docs": [
+    "保險金申請書",
+    "重大傷病診斷書、病歷摘要或其他足以證明符合全民健保重大傷病的文件",
+    "全民健保「重大傷病」證明正本（驗證後返還）",
+    "受益人身分證明"
+   ],
+   "notes": [
+    "拿不到健保證明時，官網列有替代文件條件（例如區域醫院以上診斷書＋病歷摘要），請看原頁",
+    "要保人或被保險人是醫師時，不得替自己出具診斷書或病歷摘要",
+    "重大疾病／特定傷病是另一項目：需診斷證明書、病理或相關檢驗報告等"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "完成",
+   "docs": [
+    "保險金申請書",
+    "死亡證明書或相驗屍體證明書",
+    "被保險人除戶戶籍謄本",
+    "受益人身分證明"
+   ],
+   "notes": [
+    "意外身故另附事故證明",
+    "外幣保單另附外幣受款帳戶資料",
+    "未指定受益人或受益人為法定繼承人時，另附全戶戶籍謄本"
+   ],
+   "src": 0
+  }
+ },
+ "succ": ""
+}

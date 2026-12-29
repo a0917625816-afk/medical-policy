@@ -1,0 +1,78 @@
+{
+ "co": "107",
+ "name": "泰安產物",
+ "aka": [
+  "泰安產險",
+  "泰安產物保險"
+ ],
+ "checked": "2026-12-29",
+ "tel": "",
+ "tel_src": "",
+ "succ": "",
+ "succ_src": "",
+ "succ_note": "",
+ "src": [
+  {
+   "t": "傷害險／健康險／旅行平安險／僱補險保險金申請書（本次未能讀取內容）",
+   "u": "https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E7%90%86%E8%B3%A0%E7%94%B3%E8%AB%8B%E6%9B%B8.pdf",
+   "upd": "111/12",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [
+  {
+   "t": "傷健險理賠保險金申請書",
+   "u": "https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E7%90%86%E8%B3%A0%E7%94%B3%E8%AB%8B%E6%9B%B8.pdf"
+  }
+ ],
+ "types": {
+  "住院": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網有資料但本次讀不到（查證時 taian.com.tw 多次抓取失敗），需人工開啟傷健險理賠申請書確認"
+   ],
+   "src": 0
+  },
+  "手術": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網有資料但本次讀不到（查證時 taian.com.tw 多次抓取失敗），需人工開啟傷健險理賠申請書確認"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網有資料但本次讀不到（查證時 taian.com.tw 多次抓取失敗），需人工開啟傷健險理賠申請書確認"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網有資料但本次讀不到（查證時 taian.com.tw 多次抓取失敗），需人工開啟傷健險理賠申請書確認"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網有資料但本次讀不到（查證時 taian.com.tw 多次抓取失敗），需人工開啟傷健險理賠申請書確認"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網有資料但本次讀不到（查證時 taian.com.tw 多次抓取失敗），需人工開啟傷健險理賠申請書確認"
+   ],
+   "src": 0
+  }
+ }
+}

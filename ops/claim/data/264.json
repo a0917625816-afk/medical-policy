@@ -1,0 +1,81 @@
+{
+ "co": "264",
+ "name": "全球人壽",
+ "checked": "2026-12-29",
+ "tel": "0800-000-662",
+ "tel_src": "https://www.transglobe.com.tw/transglobe_resource/leap_do/download_picture/1579158023679/%E5%85%A8%E7%90%83%E4%BA%BA%E5%A3%BD%E7%90%86%E8%B3%A0%E7%94%B3%E8%AB%8B%E6%9B%B8.pdf",
+ "src": [
+  {
+   "t": "資訊公開－理賠申請文件及程序（打勾對照表；檔名標示 202403）",
+   "u": "https://www.transglobe.com.tw/transglobe_resource/leap_do/information_publish_file/1552357081172/4-12%E7%90%86%E8%B3%A0%E7%94%B3%E8%AB%8B%E6%96%87%E4%BB%B6%E5%8F%8A%E7%A8%8B%E5%BA%8F_202403.pdf",
+   "upd": "",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "理賠申請書（內含應備文件對照表）",
+   "u": "https://www.transglobe.com.tw/transglobe_resource/leap_do/download_picture/1579158023679/%E5%85%A8%E7%90%83%E4%BA%BA%E5%A3%BD%E7%90%86%E8%B3%A0%E7%94%B3%E8%AB%8B%E6%9B%B8.pdf",
+   "upd": "2026.10",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [
+  {
+   "t": "理賠申請書",
+   "u": "https://www.transglobe.com.tw/transglobe_resource/leap_do/download_picture/1579158023679/%E5%85%A8%E7%90%83%E4%BA%BA%E5%A3%BD%E7%90%86%E8%B3%A0%E7%94%B3%E8%AB%8B%E6%9B%B8.pdf"
+  }
+ ],
+ "types": {
+  "住院": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官方文件是對照表，需人工看原表",
+    "手機撥打客服：02-66226258"
+   ],
+   "src": 0
+  },
+  "手術": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官方文件是對照表，需人工看原表"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官方文件是對照表，需人工看原表"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官方文件是對照表，需人工看原表"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官方文件是對照表，需人工看原表",
+    "資訊公開文件的對照表欄位讀到的是「重大疾病或特定傷病豁免保費」，沒有讀到重大傷病欄"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官方文件是對照表，需人工看原表"
+   ],
+   "src": 0
+  }
+ },
+ "aka": [],
+ "succ": ""
+}

@@ -1,0 +1,78 @@
+{
+ "co": "258",
+ "name": "宏利人壽",
+ "aka": [
+  "英屬百慕達商宏利人壽保險國際股份有限公司台灣分公司"
+ ],
+ "checked": "2026-12-29",
+ "tel": "",
+ "tel_src": "",
+ "succ": "台灣人壽",
+ "succ_src": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=201311190003&toolsflag=Y&dtable=News",
+ "succ_note": "金管會核准中國信託人壽概括承受宏利人壽台灣分公司的營業及「特定」資產與負債，中國信託人壽後來與台灣人壽合併（兩則均依新聞稿標題確認，內文本次無法開啟）。因為是特定範圍承受，個別保單是否在內請向台灣人壽確認。台灣人壽客服電話待補（官網頁面本次無法開啟核對）。",
+ "src": [
+  {
+   "t": "金管會新聞稿－核准中國信託人壽概括承受宏利人壽台灣分公司（僅見搜尋結果標題）",
+   "u": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=201311190003&toolsflag=Y&dtable=News",
+   "upd": "",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "金管會新聞稿－同意台灣人壽及中國信託人壽合併（僅見搜尋結果標題）",
+   "u": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0%2C2&mcustomize=news_view.jsp&dataserno=201511170004&toolsflag=Y&dtable=News",
+   "upd": "",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [],
+ "types": {
+  "住院": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "手術": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  }
+ }
+}

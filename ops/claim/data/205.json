@@ -1,0 +1,126 @@
+{
+ "co": "205",
+ "name": "凱基人壽",
+ "aka": [
+  "中國人壽"
+ ],
+ "checked": "2026-12-29",
+ "tel": "0800-098-889",
+ "tel_src": "https://www.kgilife.com.tw/zh-tw/service-overview/claims",
+ "succ_note": "原中國人壽於 2024/1/1 更名為凱基人壽",
+ "src": [
+  {
+   "t": "官網申請理賠頁",
+   "u": "https://www.kgilife.com.tw/zh-tw/service-overview/claims",
+   "upd": "",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "資訊公開－理賠申請文件及程序（舊版，僅供對照）",
+   "u": "https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/footer/corp/publicinfo/piinsurance-products/claim-application.pdf",
+   "upd": "107/06/15",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "理賠申請書（大字版，含應備文件對照表）",
+   "u": "https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/service-overview/downloads/claims/claim-list-big.pdf",
+   "upd": "11507 版",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "凱基人壽簡介（載明原中國人壽 2024/1/1 更名）",
+   "u": "https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/about-us/about-us/2025q4.pdf",
+   "upd": "2026/03/31",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [
+  {
+   "t": "理賠申請書",
+   "u": "https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/service-overview/downloads/claims/claim-list.pdf"
+  },
+  {
+   "t": "理賠申請書（大字版）",
+   "u": "https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/service-overview/downloads/claims/claim-list-big.pdf"
+  }
+ ],
+ "types": {
+  "住院": {
+   "st": "完成",
+   "docs": [
+    "理賠申請書",
+    "診斷證明書",
+    "實支實付型：醫療費用明細及收據"
+   ],
+   "notes": [
+    "日額、定額型只列申請書和診斷證明書",
+    "診斷證明書用影本時要原發證單位加蓋印章"
+   ],
+   "src": 0
+  },
+  "手術": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠服務頁的個人理賠清單沒有「手術保險金」這一項",
+    "只在癌症險說明提到：申請手術保險金時診斷書要註明手術日期和名稱，可附手術紀錄單或有手術費的健保收據影本佐證；不能直接當成一般手術的完整清單",
+    "申請書（11507 版）的文件表是打勾對照表，需人工看原表"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "完成",
+   "docs": [
+    "理賠申請書",
+    "診斷證明書（寫明癌症治療相關事項）",
+    "受益人身分證明",
+    "首次申請：病理切片或相關檢驗報告"
+   ],
+   "notes": [
+    "申請手術保險金時，診斷書要註明手術日期和名稱"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "完成",
+   "docs": [
+    "理賠申請書",
+    "診斷證明書",
+    "醫療費用明細及收據",
+    "骨折申請意外住院保險金：X 光片"
+   ],
+   "notes": [
+    "此為意外醫療；必要時要附意外事故證明",
+    "意外身故清單見「身故」格"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網列的是「重大疾病／特定傷病」，不是「重大傷病」；官網列出的文件（僅供參考，不是這一格的正式答案）：理賠申請書、診斷證明書及病理切片或相關檢驗報告、受益人身分證明、特定險種：全民健保的重大傷病證明文件",
+    "官網項目名稱是「重大疾病／特定傷病保險金」，沒有獨立的「重大傷病」項目",
+    "重大傷病保險商品是否完全照這份清單，送件前建議向公司確認"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "完成",
+   "docs": [
+    "理賠申請書",
+    "死亡證明書（意外身故：相驗屍體證明書）",
+    "被保險人除戶戶籍謄本",
+    "受益人身分證明",
+    "保險單或其謄本"
+   ],
+   "notes": [
+    "同時申請癌症身故保險金：另附病理切片或相關檢驗報告",
+    "意外身故建議附警方等意外事故證明",
+    "戶籍謄本限三個月內申請"
+   ],
+   "src": 0
+  }
+ },
+ "succ": ""
+}

@@ -1,0 +1,85 @@
+{
+ "co": "271",
+ "name": "匯豐人壽",
+ "aka": [
+  "滙豐人壽",
+  "HSBC Life (International) 台灣分公司"
+ ],
+ "checked": "2026-12-29",
+ "tel": "0800-007-668",
+ "tel_src": "https://www.allianz.com.tw/zh_TW/news-and-annoucement/allianz-annoucement.html",
+ "succ": "安聯人壽",
+ "succ_src": "https://www.hsbc.com/-/files/hsbc/investors/investing-in-hsbc/all-reporting/group/2013/annual-results/hsbc-holdings-plc/hsbc2013ira0.pdf",
+ "succ_note": "匯豐集團2012年10月公告把匯豐人壽台灣業務的資產與負債賣給安聯人壽（須主管機關核准），2013年中期報告列出台灣分公司業務於2013年6月處分。未取得金管會或安聯的中文公告。",
+ "src": [
+  {
+   "t": "HSBC 2013年中期報告－處分台灣分公司（2013年6月）",
+   "u": "https://www.hsbc.com/-/files/hsbc/investors/investing-in-hsbc/all-reporting/group/2013/annual-results/hsbc-holdings-plc/hsbc2013ira0.pdf",
+   "upd": "",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "HSBC 2012年10月公告－出售台灣業務給安聯人壽",
+   "u": "https://hsbc.com/-/files/hsbc/investors/results-and-announcements/stock-exchange-announcements/2012/october/sea-121026-allianz-asia-hk-cn.pdf",
+   "upd": "",
+   "checked": "2026-12-29"
+  },
+  {
+   "t": "安聯人壽資訊公開－轉換險種對照表（列有滙豐人壽原契約）",
+   "u": "https://es.allianz.com.tw/customer/companyInfo/publicInfo/viewdoc.aspx?UCODE=0406",
+   "upd": "",
+   "checked": "2026-12-29"
+  }
+ ],
+ "forms": [],
+ "types": {
+  "住院": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "手術": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "癌症": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "意外": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "重大傷病": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  },
+  "身故": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "理賠向承接公司申請，文件依承接公司規定"
+   ],
+   "src": 0
+  }
+ }
+}
