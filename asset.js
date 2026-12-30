@@ -12,6 +12,7 @@ let FX={...FXD}; try{ Object.assign(FX,JSON.parse(localStorage.getItem(FXK))||{}
 const fxSave=()=>{ try{ localStorage.setItem(FXK,JSON.stringify(FX)); }catch(e){} };
 const REL=["本人","配偶","子女","父母","兄弟姊妹","祖父母","孫子女","法定繼承人","其他"];
 const MODE=["均分","順位","比例"];
+function openTree(p){ if(window.benTree) return benTree.open(p); const sc=document.createElement("script"); sc.src="bentree.js?b="+(typeof BUILD!=="undefined"?BUILD:Date.now()); sc.onload=()=>benTree.open(p); document.head.appendChild(sc); }
 const BEN=[["death","身故受益人"],["mat","滿期受益人"],["live","生存受益人"]];
 const STAT=["正常","繳清","減額繳清","展期","停效"];
 const nowROC=()=>new Date().getFullYear()-1911;
@@ -107,7 +108,7 @@ function listHTML(){ const A=C.assets; let tp=0,tg=0,td=0;
     return `<div class="as-card"><h4>${E(p.name||"（未命名儲蓄險）")}</h4><div class="m">${E(p.co||"")}${p.eff?`・生效 ${E(p.eff)}`:""}・${N(p.yrs)||"?"} 年期・年繳 ${s}${F(N(p.prem))}・已繳 ${paidYears(p)} 年・${E(p.st||"正常")}</div>
       ${N(p.pr)?`<span class="as-pill r">預定利率 ${N(p.pr)}%</span>`:""}${N(p.dr)?`<span class="as-pill d">宣告利率 ${N(p.dr)}%${p.dym?`（${E(p.dym)}）`:""}</span>`:""}${R.beG?`<span class="as-pill b">預定利率第 ${R.beG} 年保本</span>`:""}${R.beD&&R.beD!==R.beG?`<span class="as-pill b">宣告利率第 ${R.beD} 年保本</span>`:""}${R.est?`<span class="as-pill e">未填解約金表・估算</span>`:""}${!N(p.pr)?`<span class="as-pill e">未填預定利率，之後年度不會成長</span>`:""}
       <div class="as-two"><span>本年度末解約金（預定利率）<br><b>${s}${F(x.G)}</b></span>${N(p.dr)>N(p.pr)?`<span>本年度末解約金（宣告利率）<br><b class="dv">${s}${F(x.D)}</b></span>`:""}<span>累積已繳<br><b>${s}${F(x.P)}</b></span></div>
-      <div class="as-act"><button type="button" class="btn sm" data-as-tb="${i}">年度解約金表</button><button type="button" class="btn ghost sm" data-as-ed="${i}">受益人編輯</button><button type="button" class="kdel sm" data-as-del="${i}" aria-label="刪除">✕</button></div></div>`; }).join("");
+      <div class="as-act"><button type="button" class="btn sm" data-as-tb="${i}">年度解約金表</button><button type="button" class="btn ghost sm" data-as-ed="${i}">受益人編輯</button><button type="button" class="btn ghost sm" data-as-tree="${i}">受益人關係圖</button><button type="button" class="kdel sm" data-as-del="${i}" aria-label="刪除">✕</button></div></div>`; }).join("");
   const fxs=[...new Set(A.map(p=>p.cur).filter(c=>c&&c!=="台幣"))];
   return `<div class="as-top"><h3>💰 ${E(C.name||"客戶")}的儲蓄險</h3><div class="as-act"><button type="button" class="btn ghost sm" data-as-all ${A.length?"":"disabled"}>全部合計表</button><button type="button" class="btn ghost sm" data-as-close>關閉</button></div></div>
    ${A.length?`<div class="as-sum"><div><small>儲蓄險</small><b>${A.length} 張</b></div><div><small>累積已繳（台幣）</small><b>NT$ ${FW(tp)}</b></div><div><small>本年度末解約金・預定利率</small><b>NT$ ${FW(tg)}</b></div><div><small>本年度末解約金・宣告利率</small><b style="color:#3d5fb8">NT$ ${FW(td)}</b></div>${fxs.map(cu=>`<div><small>匯率 ${E(cu)}（可改）</small><input type="number" step="0.01" data-as-fx="${E(cu)}" value="${FX[cu]||""}"></div>`).join("")}</div>`:""}
@@ -179,6 +180,7 @@ function wire(d){
     if("asClose" in ds){ d.close&&d.close(); return; }
     if("asNew" in ds){ EDIT={i:null,p:blank()}; VIEW="edit"; draw(); setTimeout(()=>{ const n=$q(d,"#as-name"); n&&n.focus(); },50); return; }
     if(ds.asEd!=null){ EDIT={i:+ds.asEd,p:JSON.parse(JSON.stringify(C.assets[+ds.asEd]))}; ["death","mat","live"].forEach(b=>{ EDIT.p.ben=EDIT.p.ben||{}; EDIT.p.ben[b]=EDIT.p.ben[b]||[]; }); EDIT.p.cv=EDIT.p.cv||[]; [1,3,5,10,20].forEach(t=>{ if(!EDIT.p.cv.some(x=>N(x.t)===t)) EDIT.p.cv.push({t,v:""}); }); EDIT.p.cv.sort((a,b)=>N(a.t)-N(b.t)); VIEW="edit"; draw(); setTimeout(()=>{ const sec=[...document.querySelectorAll(".as-sec")].find(x=>x.textContent.trim()==="受益人"); if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
+    if(ds.asTree!=null){ openTree(C.assets[+ds.asTree]); return; }
     if(ds.asDel!=null){ const p=C.assets[+ds.asDel]; if(confirm(`確定刪除「${p.name||"這張儲蓄險"}」？`)){ C.assets.splice(+ds.asDel,1); save(); draw(); } return; }
     if(ds.asTb!=null){ TB.sel=ds.asTb; TB.cur=C.assets[+ds.asTb].cur==="台幣"?"twd":"orig"; VIEW="table"; draw(); return; }
     if("asAll" in ds){ TB.sel="all"; TB.cur="twd"; VIEW="table"; draw(); return; }
@@ -222,7 +224,7 @@ function drawCV(){ const d=dlg(); const c=C; const rows=c.rows||[];
      ${N(p.pr)?`<span class="as-pill r">預定利率 ${N(p.pr)}%</span>`:""}${N(p.dr)?`<span class="as-pill d">宣告利率 ${N(p.dr)}%</span>`:""}${R.beG?`<span class="as-pill b">預定第 ${R.beG} 年保本</span>`:""}${R.beD&&R.beD!==R.beG?`<span class="as-pill b">宣告第 ${R.beD} 年保本</span>`:""}
      <div class="as-two"><span>累積已繳<br><b>${sy}${F(x.P)}</b></span><span>本年度末解約金（預定）<br><b>${sy}${F(x.G)}</b></span>${N(p.dr)>N(p.pr)?`<span>本年度末解約金（宣告）<br><b class="dv">${sy}${F(x.D)}</b></span>`:""}</div>
      <div class="as-act"><button type="button" class="btn ghost sm" data-cv-tb="${i}">年度解約金表</button></div>
-     <div class="as-sec">受益人</div>${benEditHTML(i,p)}</div>`; }).join("");
+     <div class="as-sec">受益人 <button type="button" class="btn ghost sm" data-cv-tree="${i}" style="margin-left:8px">看關係圖・傳給客戶</button></div>${benEditHTML(i,p)}</div>`; }).join("");
   d.innerHTML=`<div class="as-w"><div class="as-top"><h3>📋 ${E(c.name||"客戶")}・客戶總覽</h3><div class="as-act"><button type="button" class="btn ghost sm" data-cv-print>🖨 列印</button><button type="button" class="btn ghost sm" data-as-close>關閉</button></div></div>
    <div class="as-sum"><div><small>基本資料</small><b>${E(c.age||"—")} 歲・${E(c.s||"")}性</b>${c.bd?`<small>生日 ${E(c.bd)}</small>`:""}</div><div><small>醫療／壽險保單</small><b>${new Set(med.map(([r])=>r.g)).size} 張</b></div><div><small>產險／車險</small><b>${new Set(prp.map(([r])=>r.g)).size+cars.length} 張</b></div><div><small>儲蓄險</small><b>${A.length} 張</b></div><div><small>保單年繳保費合計</small><b id="cv-tot">計算中…</b></div></div>
    <div class="as-act"><button type="button" class="btn sm" data-cv-go="calc">理賠試算</button><button type="button" class="btn ghost sm" data-cv-go="life">修改保單</button><button type="button" class="btn ghost sm" data-cv-go="asset">💰 資產編輯</button></div>
@@ -276,6 +278,7 @@ function wireCV(d){
     if("asClose" in ds){ d.close&&d.close(); return; }
     if(ds.cvGo){ const id=C.id; if(ds.cvGo==="asset"){ VIEW="list"; draw(); return; } d.close&&d.close(); if(ds.cvGo==="key"){ if(typeof KCUR!=="undefined") KCUR=id; save(); location.hash="#key"; } else { if(typeof CALC_SRC!=="undefined"){ CALC_SRC=id; try{ localStorage.setItem(KEY+":calc-src",id); }catch(e){} } location.hash="#calc"; } return; }
     if(ds.cvTb!=null){ TB.sel=ds.cvTb; TB.cur=C.assets[+ds.cvTb].cur==="台幣"?"twd":"orig"; VIEW="table"; BACK="cv"; draw(); return; }
+    if(ds.cvTree!=null){ openTree(C.assets[+ds.cvTree]); return; }
     if(ds.cvbAdd){ const [i,b]=ds.cvbAdd.split(":"); const p=C.assets[+i]; p.ben[b].push({n:"",r:b==="death"?"子女":"本人",m:"均分",v:""}); save(); drawCV(); return; }
     if(ds.cvbDel){ const [i,b,j]=ds.cvbDel.split(":"); C.assets[+i].ben[b].splice(+j,1); save(); drawCV(); return; }
     if("needReset" in ds){ delete C.needs; save(); renderCover(C,d,COV); return; }

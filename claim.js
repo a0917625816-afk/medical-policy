@@ -70,7 +70,7 @@ function srcOf(o,x,t){ const a=(t&&isSv(t)?o.ssrc:o.src)||[]; return a[x.s||0]||
 function goodUrl(u){ return u&&u.length<80&&!/%[0-9A-F]{2}|\?/i.test(u); }
 function lineText(o,t,x,from){
   const old=from||((o.aka||[]).find(a=>a!==o.n&&/三商美邦人壽|康健人壽|中國人壽/.test(a)&&!/（|\(/.test(a))||"").replace(/（.*?）|\(.*?\)/g,"");
-  const L=[`【${o.n}${old?`（原${old.replace(/^原/,"")}${from?"保單":""}）`:""}｜${isSv(t)?t:t+"理賠 要準備的文件"}】`]; x.d.forEach((d,i)=>L.push(`${i+1}. ${String(d).replace(/[（(][^（()）]*(見|依舊版|官網舉例|帳號見|頁列出)[^（()）]*[)）]/g,"").trim()}`));
+  const L=[`【${o.n}${old?`（原${old.replace(/^原/,"")}${from?"保單":""}）`:""}｜${isSv(t)?t:t+"理賠 要準備的文件"}】`]; x.d.forEach((d,i)=>L.push(`${i+1}. ${!isSv(t)?d:String(d).replace(/[（(][^（()）]*(見|依舊版|官網舉例|帳號見|頁列出)[^（()）]*[)）]/g,"").trim()}`));
   L.push("",isSv(t)?"・實際辦理方式以保險公司通知為準。":"・實際可能另需其他文件，以保險公司通知為準。");
   const f=formsOf(o,t).find(f=>goodUrl(f.u)); const s0=srcOf(o,x,t); if(f) L.push(`・${f.t}：${f.u}`); else if(s0&&goodUrl(s0.u)) L.push(`・官網說明：${s0.u}`);
   if(o.tel) L.push(`・${o.n}客服：${o.tel}`);
@@ -127,7 +127,7 @@ function run(raw){
   const pre=out.map(m=>`<p class="cb-warn cb-oos">${esc(m)}</p>`).join("");
   const multi=h=>ts.length>1?`<p class="cb-fine cb-last">這個情況可能同時要申請 ${ts.map(t=>`「${t}」`).join("、")}，都列在下面。</p>`+h:h;
   const answers=c=>ts.length?multi(ts.map(t=>answerHTML(c,t)).join("")):answerHTML(c,null);
-  { const cOnly=cs.length&&!cs[0].amb?cs[0].c:null; const m0=cOnly&&cs[0].m||""; const restRaw=(m0?q.split(m0).join(" "):q0).replace(/人壽|產物|產險/g," ").trim(); const looks=/保險|附約|條款|險$/.test(q0)&&q0.replace(/\s/g,"").length>=5; const ptab=ST.tab==="p";
+  { const cOnly=cs.length&&!cs[0].amb?cs[0].c:null; const m0=cOnly&&cs[0].m||""; const restRaw=(m0?q.split(m0).join(" "):q0).replace(/人壽|產物|產險/g," ").trim(); const looks=/保險|附約|條款|險$/.test(restRaw)&&restRaw.replace(/\s/g,"").length>=4; const ptab=ST.tab==="p";
     if(ptab||looks||(!ts.length&&!out.length&&(!cs.length||restRaw.replace(/\s/g,"").length>=2))){ const ph=(restRaw.replace(/\s/g,"").length>=2?prodHTML(restRaw,cOnly):"")||prodHTML(q0,null);
       if(ph){ show(ph+(cOnly&&!ptab?typeBar(cOnly,null):"")); if(cOnly) ST.co=cOnly; done(); return; }
       if(ptab||(cOnly&&!ts.length&&!out.length&&restRaw.replace(/\s/g,"").length>=2)){ show(`<div class="cb-card"><p class="cb-warn">找不到這個商品名稱或代號。</p><p class="cb-fine">可以少打幾個字，或只打代號再試一次。</p></div>`+(cOnly?typeBar(cOnly,null):"")); if(cOnly) ST.co=cOnly; done(); return; } } }
