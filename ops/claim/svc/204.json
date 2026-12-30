@@ -1,0 +1,221 @@
+{
+ "co": "204",
+ "name": "國泰人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "受益人變更頁",
+   "u": "https://www.cathaylife.com.tw/cathaylife/services/insurance-changing/contract-changing/beneficiary-changing",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "A式保險契約內容變更/保單補發申請書",
+   "u": "https://www.cathaylife.com.tw/cathaylife/-/media/9e650cff80304c4d8d9cb7d17e81391f.pdf?sc_lang=zh-tw",
+   "upd": "11501版（依版本編號推算為115年1月）",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "通訊地址變更頁",
+   "u": "https://www.cathaylife.com.tw/cathaylife/services/insurance-changing/information-changing/address-changing",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "姓名變更頁",
+   "u": "https://www.cathaylife.com.tw/cathaylife/services/insurance-changing/information-changing/name-changing",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單恢復效力頁",
+   "u": "https://www.cathaylife.com.tw/cathaylife/services/insurance-changing/contract-changing/reinstatement",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單解約頁",
+   "u": "https://www.cathaylife.com.tw/cathaylife/services/insurance-changing/contract-changing/surrenderpolicy",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單補發頁",
+   "u": "https://www.cathaylife.com.tw/cathaylife/services/insurance-changing/contract-changing/contract-duplicate-copy",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "繳費服務頁",
+   "u": "https://www.cathaylife.com.tw/cathaylife/services/premium",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "資訊公開：繳費方法",
+   "u": "https://www.cathaylife.com.tw/cathaylife/-/media/ef6335f9784d4297a64ef52b7f341b12.pdf?sc_lang=zh-tw",
+   "upd": "115-07-17",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保險法第116條修正之條款修正說明（寬限期）",
+   "u": "https://www.cathaylife.com.tw/cathaylife/-/media/45e0a10613a54e698e58c41708e1dfc4.pdf?sc_lang=zh-tw",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單借款頁",
+   "u": "https://www.cathaylife.com.tw/cathaylife/services/insurance-loan",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "A式保險契約內容變更/保單補發申請書",
+   "u": "https://www.cathaylife.com.tw/cathaylife/-/media/9e650cff80304c4d8d9cb7d17e81391f.pdf?sc_lang=zh-tw"
+  },
+  {
+   "t": "復效郵寄申請書",
+   "u": "https://www.cathaylife.com.tw/cathaylife/-/media/f344149bd9a342bbb0471da8cac97e48.pdf?sc_lang=zh-tw"
+  },
+  {
+   "t": "非本人臨櫃委託書",
+   "u": "https://www.cathaylife.com.tw/cathaylife/-/media/9b806eff3b2f459aa2758d35ffd3b295.pdf?sc_lang=zh-tw"
+  },
+  {
+   "t": "非本人臨櫃委託書（收容人專用）",
+   "u": "https://www.cathaylife.com.tw/cathaylife/-/media/1fc573de7b6e451a92c6565bad8b4eb8.pdf?sc_lang=zh-tw"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "完成",
+   "docs": [
+    "契約內容變更申請書（A式）",
+    "臨櫃：應備文件加雙證件（身分證＋另一證明文件）",
+    "非本人臨櫃：另附委託書、申請人與受託人雙證件",
+    "多位受益人或要留受益人聯絡資料：另附「受益人聯絡電話、住(居)所地址」附件",
+    "分期定期給付：另附分期定期給付約定書",
+    "保險金信託：另附信託專戶同意書、信託成立通知書或信託契約影本",
+    "空中櫃檯：要保人身分證、被保人身分證明文件，雙方都要下載註冊國泰人壽APP"
+   ],
+   "notes": [
+    "要保人要親簽，受益人變更另需被保險人簽名同意（依申請書）",
+    "可走網路服務、業務員、臨櫃、空中櫃檯（視訊）",
+    "網路辦理要先開通網路服務資格，限年滿18歲要保人且要保人與被保人同一人",
+    "空中櫃檯為營業日9:00～16:30，約60分鐘"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "地址：網路服務、業務員、電話、郵寄申請書、臨櫃都可辦",
+    "地址臨櫃：應備文件加雙證件",
+    "姓名：郵寄要附申請書＋身分證／戶口名簿／戶籍謄本影本擇一",
+    "姓名空中櫃檯：申請人身分證，下載註冊APP",
+    "非本人臨櫃：另附委託書、雙方雙證件"
+   ],
+   "notes": [
+    "地址須由要保人或被保險人提出，新地址不可用郵政信箱",
+    "網路辦地址限年滿18歲要保人，且要先開通網路服務資格",
+    "郵寄辦地址變更會有專人電訪確認",
+    "姓名變更頁列的管道是業務員、郵寄、臨櫃、空中櫃檯",
+    "Email變更的規定未在本次查到的頁面中看到"
+   ],
+   "src": 2
+  },
+  "復效": {
+   "st": "完成",
+   "docs": [
+    "申請書",
+    "健康告知書",
+    "停效滿6個月：另附體檢證明",
+    "臨櫃本人：加帶雙證件；非本人另附委託書及雙方雙證件"
+   ],
+   "notes": [
+    "停效未滿6個月：公司通知補費，繳清次日零時復效",
+    "停效滿6個月：先體檢再經公司審查，通過後通知補費",
+    "停效滿2年以上不得申請復效",
+    "體檢項目要洽客服或服務人員",
+    "可走網路（限停效6個月內保單、要保人滿18歲）、業務員、郵寄、臨櫃",
+    "官網頁面未列完整文件清單"
+   ],
+   "src": 4
+  },
+  "解約": {
+   "st": "完成",
+   "docs": [
+    "解約申請書（要保人簽名）",
+    "臨櫃：雙證件（身分證＋另一證明文件）",
+    "非本人臨櫃：另附委託書、雙方雙證件",
+    "空中櫃檯：要保人身分證，下載註冊APP"
+   ],
+   "notes": [
+    "申請書由要保人簽名",
+    "網路辦理限部分商品、要保人滿18歲且要先開通網路服務資格",
+    "也可由業務員協助；空中櫃檯約60分鐘",
+    "官網頁面未逐項列出臨櫃「應備文件」內容，也未附解約申請書下載連結"
+   ],
+   "src": 5
+  },
+  "補發保單": {
+   "st": "完成",
+   "docs": [
+    "A式契約內容變更/保單補發申請書",
+    "臨櫃：加帶雙證件；非本人另附委託書及雙方雙證件"
+   ],
+   "notes": [
+    "紙本工本費每本新臺幣100元",
+    "電子保單免費，但要有線上服務資格，會寄到公司留存的Email和手機",
+    "要保人簽名",
+    "可走網路服務、業務員、郵寄、臨櫃",
+    "未成年人申請由法定代理人辦理"
+   ],
+   "src": 6
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "金融機構自動轉帳",
+    "信用卡繳費",
+    "持通知單到合作通路（超商現金：單張保單未逾5萬元）",
+    "ATM、網路轉帳、銀行匯款（需付跨行手續費）",
+    "郵局繳費、服務據點臨櫃",
+    "MyInsurance線上櫃檯；掃通知單QR code用要保人本人帳戶扣款",
+    "扣薪（限國泰金控及子公司員工）",
+    "外幣保單：指定銀行外匯帳戶自動轉帳或同行庫行內匯款"
+   ],
+   "notes": [
+    "寬限期30天（出自保險法第116條條款修正說明，該文件針對一年期以下不保證續保商品）",
+    "年繳、半年繳：催告到達翌日起算；月繳、季繳：不另催告，從應交付日翌日起算",
+    "各商品可用的繳費方式不同，以公司提供資訊為準"
+   ],
+   "src": 7
+  },
+  "保單借款": {
+   "st": "完成",
+   "docs": [
+    "線上借款：APP或MyInsurance，準備要、被保人雙證件",
+    "ATM借款：先取得ATM借款資格，另需要保人國泰世華存摺",
+    "業務員代辦／臨櫃：要保人雙證件，匯撥要附存摺影本",
+    "要保人為公司：負責人身分證件及公司大小章",
+    "空中櫃檯：要保人身分證、被保人身分證明文件，下載註冊APP"
+   ],
+   "notes": [
+    "利率公告頁：https://www.cathaylife.com.tw/cathaylife/-/media/32d36340d2404503ae28567dbd2bef61.pdf?sc_lang=zh-tw",
+    "線上借款要有網路服務資格"
+   ],
+   "src": 10
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "本次在國泰官網搜尋沒找到公開的免體檢額度或投保體檢規定頁"
+   ],
+   "src": 0
+  }
+ }
+}

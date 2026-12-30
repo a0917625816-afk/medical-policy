@@ -1,0 +1,164 @@
+{
+ "co": "267",
+ "name": "法國巴黎人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "保單變更",
+   "u": "https://life.cardif.com.tw/a312",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "受益人變更申請書",
+   "u": "https://life.cardif.com.tw/en/a311?id=8e74d187-a9b5-4c38-af87-f7efddee501b&p_p_cacheability=cacheLevelPage&p_p_id=formdownloadlist_WAR_twcomcardiflifeportlet&p_p_lifecycle=2&p_p_mode=view&p_p_resource_id=getSampleFile&p_p_state=normal",
+   "upd": "2026.01",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "資訊公開－繳費方法及優惠方式",
+   "u": "https://life.cardif.com.tw/documents/418719/461734/VIE_Info_10.pdf/4b581555-2930-4013-9862-d505583e0c77?t=1735032160360",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單借款",
+   "u": "https://life.cardif.com.tw/a313",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保險單借款合約書",
+   "u": "https://life.cardif.com.tw/a311?id=30db4af7-aad7-4612-a78d-c6d9a1e3265a&p_p_cacheability=cacheLevelPage&p_p_id=formdownloadlist_WAR_twcomcardiflifeportlet&p_p_lifecycle=2&p_p_mode=view&p_p_resource_id=getSampleFile&p_p_state=normal",
+   "upd": "2026.01",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "最低保費繳交規範",
+   "u": "https://life.cardif.com.tw/a330",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "常用表單下載",
+   "u": "https://life.cardif.com.tw/a311",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "受益人變更申請書",
+   "u": "https://life.cardif.com.tw/en/a311?id=8e74d187-a9b5-4c38-af87-f7efddee501b&p_p_cacheability=cacheLevelPage&p_p_id=formdownloadlist_WAR_twcomcardiflifeportlet&p_p_lifecycle=2&p_p_mode=view&p_p_resource_id=getSampleFile&p_p_state=normal"
+  },
+  {
+   "t": "保險單借款合約書",
+   "u": "https://life.cardif.com.tw/a311?id=30db4af7-aad7-4612-a78d-c6d9a1e3265a&p_p_cacheability=cacheLevelPage&p_p_id=formdownloadlist_WAR_twcomcardiflifeportlet&p_p_lifecycle=2&p_p_mode=view&p_p_resource_id=getSampleFile&p_p_state=normal"
+  },
+  {
+   "t": "信用卡代繳保險費授權書",
+   "u": "https://life.cardif.com.tw/a311?id=b0e2519c-3b10-4b2a-964b-6743de0c17c8&p_p_cacheability=cacheLevelPage&p_p_id=formdownloadlist_WAR_twcomcardiflifeportlet&p_p_lifecycle=2&p_p_mode=view&p_p_resource_id=getSampleFile&p_p_state=normal"
+  },
+  {
+   "t": "常用表單下載頁（含保險契約內容變更申請書）",
+   "u": "https://life.cardif.com.tw/a311"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "完成",
+   "docs": [
+    "受益人變更申請書（保單變更頁寫用變更申請書）",
+    "要保人與被保險人親自簽名"
+   ],
+   "notes": [
+    "未成年、未滿7歲或受監護宣告等情形，法定代理人／監護人／輔助人要簽。",
+    "新受益人不是配偶、法定繼承人或直系親屬，要在補充說明欄寫原因，公司可要求證明。",
+    "保險事故發生或滿期後不能變更；失能及醫療保險金受益人限被保險人本人。",
+    "塗改處要簽名，否則重填。",
+    "郵寄至 110615 台北市信義路五段7號79樓 客戶服務中心。"
+   ],
+   "src": 1
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "改地址：保險契約內容變更申請書（要保人與被保險人都要簽）",
+    "改姓名／身分證號／生日／性別：變更申請書＋身分證影本或戶籍謄本"
+   ],
+   "notes": [
+    "簽名或蓋章樣式要與原要保書一致。",
+    "郵寄至 110615 台北市信義路五段7號79樓 客戶服務中心。",
+    "通訊地址、Email、手機、住家電話可在保戶專區 My Cardif 申請保全聯盟鏈，須要保人與被保險人親簽並有見證人。",
+    "網路保險服務會員可線上做基本資料變更。"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網保單變更、表單下載頁沒寫復效期限與文件。",
+    "最低保費繳交規範只寫：復效最低應繳保費新台幣2萬元（外幣等值）。 https://life.cardif.com.tw/a330",
+    "需瀏覽器或客服 0800-012-899 補。"
+   ],
+   "src": 5
+  },
+  "解約": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網保單變更、表單下載頁沒寫解約應備文件。",
+    "需用瀏覽器查 https://life.cardif.com.tw/a311 的表單或客服 0800-012-899。"
+   ],
+   "src": 6
+  },
+  "補發保單": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網保單變更、表單下載頁沒寫保單補發文件與費用。",
+    "需用瀏覽器查 https://life.cardif.com.tw/a311 的表單或客服 0800-012-899。"
+   ],
+   "src": 6
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "銀行或郵局帳戶自動扣款",
+    "信用卡代繳（VISA、MASTER、JCB、AE）",
+    "自行繳費：郵局、便利商店或匯款到公司指定帳戶"
+   ],
+   "notes": [
+    "依商品不同，可能只適用部分繳費方式。",
+    "保單變更頁另寫不接受美國運通卡及大來卡，與資訊公開列 AE 不一致，辦理前向公司確認。",
+    "信用卡授權書（VA202508版）寫續期授權要在應繳日前30日送達，且不接受大來卡；借款利息不能刷卡。",
+    "寬限期天數：本次讀到的頁面沒寫。"
+   ],
+   "src": 2
+  },
+  "保單借款": {
+   "st": "完成",
+   "docs": [
+    "郵寄：保險單借款合約書、要保人身分證影本、指定匯款附存摺影本",
+    "親自辦：保單、身分證正本、存摺",
+    "委託代辦：另附借款委託書及受託人身分證影本",
+    "線上：網路保險服務會員開通線上保單變更功能"
+   ],
+   "notes": [
+    "合約書要保人與被保險人都要親簽。",
+    "利率公告頁：https://my.cardif.com.tw/B2B/IMF/IMF1004_01.aspx"
+   ],
+   "src": 3
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網沒找到投保體檢／免體檢額度規定。",
+    "只找到2016年版保全用健康告知樣本，不是現行投保規定。"
+   ],
+   "src": 6
+  }
+ }
+}

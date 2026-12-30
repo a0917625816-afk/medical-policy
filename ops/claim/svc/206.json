@@ -1,0 +1,210 @@
+{
+ "co": "206",
+ "name": "南山人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "契約變更/復效/保單補發申請書（含檢附文件一覽表）",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/portal-api/File/487",
+   "upd": "POS135 2026年1月版",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保戶資料變更頁",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/service-insurance-changing-information/",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單復效/終止頁",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/service-insurance-changing-reinstatement/",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保險單終止契約申請書",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/portal-api/File/464",
+   "upd": "POS137 2026年9月版",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單補發頁",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/service-insurance-changing-contract/",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "繳費方式一覽頁",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/service-payment-policy/",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "自行繳費頁",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/service-payment-policy-non-contracted/",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單借款專區",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/service-insurance-loan/",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "契約變更/復效/保單補發申請書",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/portal-api/File/10807"
+  },
+  {
+   "t": "契約變更申請書填寫範例",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/portal-api/File/10808"
+  },
+  {
+   "t": "保險單終止契約申請書",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/portal-api/File/464"
+  },
+  {
+   "t": "健康告知書",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/portal-api/File/490"
+  },
+  {
+   "t": "復效問卷",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/portal-api/File/473"
+  },
+  {
+   "t": "FATCA/CRS身分確認問卷",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/portal-api/File/475"
+  },
+  {
+   "t": "投資非投資等級債券風險預告書",
+   "u": "https://www.nanshanlife.com.tw/nanshanlife/portal-api/File/470"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "完成",
+   "docs": [
+    "契約變更/復效/保單補發申請書（B1受益人變更）",
+    "外籍人士：附有效護照影本"
+   ],
+   "notes": [
+    "要保人和被保險人都要親簽",
+    "身故受益人要填地址電話",
+    "多位受益人沒勾給付方式就平均分配",
+    "身故受益人非配偶或直系親屬要註明原因",
+    "外幣保單受益帳戶限外匯存款帳戶",
+    "保費用轉帳或信用卡扣款時，若授權人因受益人變更而不符資格，要重填授權書或改自行繳費",
+    "官網沒有針對受益人變更另寫送件管道"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "地址電話Email：南山APP、保戶園地、業務員、臨櫃、郵寄",
+    "契約變更/復效/保單補發申請書",
+    "聯絡資料改為國外者：加填FATCA/CRS問卷",
+    "姓名、身分證字號、生日：附身分證明文件（業務員、臨櫃、郵寄）"
+   ],
+   "notes": [
+    "被保險人資料變更時被保險人也要簽",
+    "改姓名要保人、被保險人要簽新舊姓名",
+    "地址電話Email不可用業務員、經紀人或銀行的聯絡資料",
+    "可用保全聯盟鏈同步到其他合作保險公司"
+   ],
+   "src": 1
+  },
+  "復效": {
+   "st": "完成",
+   "docs": [
+    "契約變更/復效/保單補發申請書",
+    "停效超過6個月至2年：附健康告知書",
+    "停效超過6個月至2年且非本公司業務同仁代辦：附復效問卷",
+    "投資型保單：附非投資等級債券風險預告書",
+    "FATCA/CRS身分確認問卷"
+   ],
+   "notes": [
+    "停效日起2年內申請",
+    "業務員送件、臨櫃、郵寄（雙掛號）",
+    "要保人和被保險人簽名（依申請書）",
+    "臨櫃辦理要在填寫申請書當天到櫃檯申請",
+    "是否要體檢：本次查到的頁面沒寫"
+   ],
+   "src": 2
+  },
+  "解約": {
+   "st": "完成",
+   "docs": [
+    "保險單終止契約申請書（一張保單一張）",
+    "要保人身分證正本或護照正本（非本國籍）",
+    "最近一期繳費送金單正本",
+    "外幣保單：要保人外匯存摺影本或銀行帳號證明",
+    "法人要保人：公司及負責人大小章、負責人身分證正本、登記證照正本、洗錢防制身分辨識表"
+   ],
+   "notes": [
+    "要保人親簽；未滿7歲由法定代理人代簽，7歲以上未成年由本人及法定代理人共簽",
+    "代辦時送件人要在「送件人簽名」欄簽名並帶身分證或護照正本，款項一律匯入要保人帳戶",
+    "塗改處要保人簽章",
+    "可隨時申請；業務員、臨櫃、郵寄",
+    "年金險給付期間不得終止"
+   ],
+   "src": 3
+  },
+  "補發保單": {
+   "st": "完成",
+   "docs": [
+    "契約變更/復效/保單補發申請書"
+   ],
+   "notes": [
+    "紙本每份工本費新臺幣100元；投保時為電子保單者首次申請紙本免費",
+    "電子保單免費，限111/4/23以後生效且要保人已成年有完全行為能力",
+    "要保人簽名",
+    "業務員、臨櫃、郵寄；進度可在保戶園地或APP查"
+   ],
+   "src": 4
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "金融機構自動扣款（依商品最高1%折扣）",
+    "信用卡自動扣款",
+    "保戶園地/APP線上繳費",
+    "超商、ATM、郵局劃撥、銀行匯款、支票",
+    "網路ATM、虛擬帳號、信用卡網路繳費、指定外匯存款戶"
+   ],
+   "notes": [
+    "寬限期天數：本次查到的官網頁面沒寫（待補）"
+   ],
+   "src": 6
+  },
+  "保單借款": {
+   "st": "完成",
+   "docs": [
+    "APP或保戶園地線上借款",
+    "ATM借款（限台幣保單，要先到櫃檯約定，台新銀行ATM）",
+    "業務員到府（0800-020-060）或臨櫃",
+    "保單借款合約書（一張保單一份；外幣保單用專用版）",
+    "要保人身分證或護照正本",
+    "外幣保單：外匯存摺影本或帳號證明",
+    "法人：公司章、代表人身分證正本、洗錢防制身分辨識表"
+   ],
+   "notes": [
+    "要保人、被保險人都要親簽",
+    "要保人須滿18歲有完全行為能力",
+    "代辦人簽「送件人簽名」欄並帶身分證正本",
+    "利率公告頁：https://www.nanshanlife.com.tw/nanshanlife/service-rate-1"
+   ],
+   "src": 7
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "本次沒找到南山公開的投保體檢或免體檢額度頁；https://www.nanshanlife.com.tw/web/health.html 是保戶免費健檢，不是投保體檢"
+   ],
+   "src": 0
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "co": "106",
+ "name": "和泰產物",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "資料下載（健康險批改）",
+   "u": "https://www.hotains.com.tw/download/change/health/1",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "個人財產保險批改申請書（個人綜合保障保險）",
+   "u": "https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20250729_22bd4ffb-e6eb-4533-a39c-0a8440971592/d09c9193-1262-437d-9b78-76510777bb97.pdf",
+   "upd": "2025.07",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "線上繳費",
+   "u": "https://ec2.hotains.com.tw/payment/officialpayment",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "個人財產保險批改申請書（僅個人綜合保障保險）",
+   "u": "https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20250729_22bd4ffb-e6eb-4533-a39c-0a8440971592/d09c9193-1262-437d-9b78-76510777bb97.pdf"
+  },
+  {
+   "t": "健康傷害險批改表單下載頁",
+   "u": "https://www.hotains.com.tw/download/change/health/1"
+  },
+  {
+   "t": "線上繳費",
+   "u": "https://ec2.hotains.com.tw/payment/officialpayment"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "傷害／健康險批改表單清單抓不到（頁面內容沒載入）：https://www.hotains.com.tw/download/change/health/1",
+    "只讀到「個人綜合保障保險（G50）」用的個人財產保險批改申請書（2025.07 版）：https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20250729_22bd4ffb-e6eb-4533-a39c-0a8440971592/d09c9193-1262-437d-9b78-76510777bb97.pdf"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "傷害／健康險批改表單清單抓不到（頁面內容沒載入）：https://www.hotains.com.tw/download/change/health/1",
+    "只讀到「個人綜合保障保險（G50）」用的個人財產保險批改申請書（2025.07 版）：https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20250729_22bd4ffb-e6eb-4533-a39c-0a8440971592/d09c9193-1262-437d-9b78-76510777bb97.pdf",
+    "G50 表單可改姓名、身分證字號、生日、電話、Email、地址，要保人簽章；不確定是否適用一般傷害／健康險"
+   ],
+   "src": 1
+  },
+  "復效": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司沒有保單復效業務"
+   ],
+   "src": 0
+  },
+  "解約": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "傷害／健康險批改表單清單抓不到（頁面內容沒載入）：https://www.hotains.com.tw/download/change/health/1",
+    "只讀到「個人綜合保障保險（G50）」用的個人財產保險批改申請書（2025.07 版）：https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20250729_22bd4ffb-e6eb-4533-a39c-0a8440971592/d09c9193-1262-437d-9b78-76510777bb97.pdf",
+    "G50 表單：退保或註銷由要保人簽章、附身分證明；現金退費扣千分之四印花稅並須本人臨櫃"
+   ],
+   "src": 1
+  },
+  "補發保單": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "傷害／健康險批改表單清單抓不到（頁面內容沒載入）：https://www.hotains.com.tw/download/change/health/1",
+    "只讀到「個人綜合保障保險（G50）」用的個人財產保險批改申請書（2025.07 版）：https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20250729_22bd4ffb-e6eb-4533-a39c-0a8440971592/d09c9193-1262-437d-9b78-76510777bb97.pdf",
+    "G50 表單有補發項目，遺失或未收到要簽切結書"
+   ],
+   "src": 1
+  },
+  "繳費": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "線上繳費頁可查詢繳費（保戶服務 0800-880-550），但頁面沒列出有哪些付款方式：https://ec2.hotains.com.tw/payment/officialpayment",
+    "常見問題頁內容沒載入：https://www.hotains.com.tw/faq/insurance"
+   ],
+   "src": 2
+  },
+  "保單借款": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司沒有保單借款業務"
+   ],
+   "src": 0
+  },
+  "投保體檢": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司此項填不適用"
+   ],
+   "src": 0
+  }
+ }
+}

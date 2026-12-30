@@ -1,0 +1,141 @@
+{
+ "co": "132",
+ "name": "美商安達產物",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "保險契約內容變更申請書（健康／傷害保險商品專用版）",
+   "u": "https://www.chubb.com/content/dam/chubb-sites/chubb-com/tw-zh/partners/form006-202510.pdf",
+   "upd": "202510版",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "人身傷害保險等條款摘要（含日額型住院醫療健康保險）",
+   "u": "https://www.chubb.com/content/dam/chubb-sites/chubb-com/tw-zh/personal/personal-accident/a-2-2_ihi_tk_20240901.pdf",
+   "upd": "113.09.27～114.10.01",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "資訊公開：代收保費機構及代收條件",
+   "u": "https://www.chubb.com/content/dam/chubb-sites/chubb-com/tw-zh/about-chubb/company-overview/documents/pdf/1-10.pdf",
+   "upd": "2021.03.24",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "信用卡付款授權書（健康傷害險專用）",
+   "u": "https://www.chubb.com/content/dam/chubb-sites/chubb-com/tw-zh/customer-service/how-to-pay/documents/pdf/form002_20230214.pdf",
+   "upd": "202302版",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "銀行／郵局自動轉帳付款授權書",
+   "u": "https://www.chubb.com/content/dam/chubb-sites/chubb-com/tw-zh/customer-service/how-to-pay/documents/pdf/form001.pdf",
+   "upd": "108.10版",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "保險契約內容變更申請書（健康／傷害險，202510版）",
+   "u": "https://www.chubb.com/content/dam/chubb-sites/chubb-com/tw-zh/partners/form006-202510.pdf"
+  },
+  {
+   "t": "信用卡付款授權書（健康傷害險專用）",
+   "u": "https://www.chubb.com/content/dam/chubb-sites/chubb-com/tw-zh/customer-service/how-to-pay/documents/pdf/form002_20230214.pdf"
+  },
+  {
+   "t": "銀行／郵局自動轉帳付款授權書",
+   "u": "https://www.chubb.com/content/dam/chubb-sites/chubb-com/tw-zh/customer-service/how-to-pay/documents/pdf/form001.pdf"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "完成",
+   "docs": [
+    "填保險契約內容變更申請書的身故受益人變更欄（可選順位或比例）",
+    "要保人、被保險人簽名（需要時加法定代理人）"
+   ],
+   "notes": [
+    "失能、重大燒燙傷、醫療類保險金受益人固定是被保險人本人",
+    "身故受益人變更需經被保險人同意並送達公司"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "同一張申請書可改姓名、通訊地址、電話、繳別、繳費方式、職業",
+    "改名附戶籍謄本、戶口名簿影本或身分證正反面影本",
+    "換要保人附與被保險人關係證明"
+   ],
+   "notes": [
+    "表單提醒傳真含個資，建議郵寄",
+    "官網沒寫可否線上辦"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司的個人傷害、健康險多為一年期，沒有一般的停效復效；特定商品請看保單條款"
+   ],
+   "src": 1
+  },
+  "解約": {
+   "st": "完成",
+   "docs": [
+    "要保人以書面通知公司終止"
+   ],
+   "notes": [
+    "自公司收到通知時生效，傷害險依短期費率退還未滿期保費",
+    "已繳保費可能無法全額退還",
+    "沒查到專用的退保申請書與應附文件"
+   ],
+   "src": 1
+  },
+  "補發保單": {
+   "st": "完成",
+   "docs": [
+    "在契約內容變更申請書勾「補發保單」",
+    "可選紙本掛號或電子保單寄送"
+   ],
+   "notes": [
+    "官網沒寫補發費用"
+   ],
+   "src": 0
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "銀行／郵局自動轉帳（填授權書）",
+    "信用卡（填授權書）",
+    "台新銀行匯款、郵局劃撥、ATM轉帳（限個人健康及傷害險）",
+    "超商繳費單（統一、全家、OK來來、萊爾富）"
+   ],
+   "notes": [
+    "自動轉帳授權書要在應繳日40天前送達；信用卡授權書要在應繳日前20天送達",
+    "信用卡授權人限要／被保人本人或父母、配偶、子女、兄弟姐妹",
+    "寬限期30天：半年繳自催告到達翌日起，月繳／季繳自應繳日翌日起",
+    "代收機構表是2021年版，可能有變動"
+   ],
+   "src": 2
+  },
+  "保單借款": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司沒有保單借款業務"
+   ],
+   "src": 0
+  },
+  "投保體檢": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司依任務規定填不適用"
+   ],
+   "src": 0
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "co": "211",
+ "name": "玉山人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "各地服務中心",
+   "u": "https://www.esunlife.com.tw/sites/portal/service/service-center",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單變更表單下載",
+   "u": "https://www.esunlife.com.tw/sites/portal/service/pdf-policy-change",
+   "upd": "115/12/30",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "自行繳費",
+   "u": "https://www.esunlife.com.tw/sites/portal/service/payment-self",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "常見問題－保單借款",
+   "u": "https://www.esunlife.com.tw/sites/portal/service/faq-policy-loan",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "電子保單服務",
+   "u": "https://www.esunlife.com.tw/sites/portal/service/e-policy-service",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單借款利率公告",
+   "u": "https://www.esunlife.com.tw/sites/portal/investment/products-loan-rate",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "契約內容變更暨補發保單申請書（完整版，115/12/30）",
+   "u": "https://www.esunlife.com.tw/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1555089173666&ssbinary=true"
+  },
+  {
+   "t": "契約內容變更暨補發保單申請書（簡易版，115/12/01）",
+   "u": "https://www.esunlife.com.tw/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1555089134003&ssbinary=true"
+  },
+  {
+   "t": "契約內容變更申請書（客戶證號版，115/12/01）",
+   "u": "https://www.esunlife.com.tw/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1555089133985&ssbinary=true"
+  },
+  {
+   "t": "保險契約終止申請書（115/12/01）",
+   "u": "https://www.esunlife.com.tw/sites/portal/SAMPLE2"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "臨櫃辦保全給付作業要帶身分證正本加第二身分證件正本（健保卡、護照或駕照）。",
+    "表單下載頁有「契約內容變更暨補發保單申請書」，應附文件與簽名規定未讀到。",
+    "保單變更說明頁與表單檔案本次工具打不開。",
+    "請用瀏覽器人工補：https://www.esunlife.com.tw/sites/portal/service/policy-change 、 https://www.esunlife.com.tw/sites/portal/service/faq-policy-change"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "臨櫃辦保全給付作業要帶身分證正本加第二身分證件正本（健保卡、護照或駕照）。",
+    "保單變更說明頁與表單檔案本次工具打不開。",
+    "請用瀏覽器人工補：https://www.esunlife.com.tw/sites/portal/service/policy-change 、 https://www.esunlife.com.tw/sites/portal/service/faq-policy-change"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "期限、文件、體檢告知規定都沒讀到。",
+    "保單變更說明頁與表單檔案本次工具打不開。",
+    "請用瀏覽器人工補：https://www.esunlife.com.tw/sites/portal/service/policy-change 、 https://www.esunlife.com.tw/sites/portal/service/faq-policy-change"
+   ],
+   "src": 1
+  },
+  "解約": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "臨櫃辦保全給付作業要帶身分證正本加第二身分證件正本（健保卡、護照或駕照）。",
+    "表單為「保險契約終止申請書」，應附文件與簽名規定未讀到：https://www.esunlife.com.tw/sites/portal/SAMPLE2",
+    "保單變更說明頁與表單檔案本次工具打不開。",
+    "請用瀏覽器人工補：https://www.esunlife.com.tw/sites/portal/service/policy-change 、 https://www.esunlife.com.tw/sites/portal/service/faq-policy-change"
+   ],
+   "src": 1
+  },
+  "補發保單": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網有寫：要補發電子保單，保單形式須先是（或先改成）電子保單，再申請補發。",
+    "紙本補發文件與費用未讀到。",
+    "保單變更說明頁與表單檔案本次工具打不開。",
+    "請用瀏覽器人工補：https://www.esunlife.com.tw/sites/portal/service/policy-change 、 https://www.esunlife.com.tw/sites/portal/service/faq-policy-change"
+   ],
+   "src": 4
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "郵局劃撥（通知單條碼劃撥單）",
+    "超商代收（應繳總額5萬元以內）、ibon（限續期保費）",
+    "ATM 轉帳（非投資型帳號為 9693 加12碼保單號碼）",
+    "線上繳費：活期帳戶每日10萬、每月20萬；晶片金融卡",
+    "外幣保單：銀行匯款",
+    "另有自動轉帳、信用卡、派員收費等服務頁"
+   ],
+   "notes": [
+    "月繳件不適用自行繳費。",
+    "繳費通知：傳統型壽險、健康險主約應繳日前15天寄；投資型、萬能壽險前25天寄。",
+    "寬限期天數官網頁面沒讀到（待補）。"
+   ],
+   "src": 2
+  },
+  "保單借款": {
+   "st": "完成",
+   "docs": [
+    "線上：登入保戶專區（需自動化交易密碼與約定匯款帳號），限成年且要保人、被保險人同一人",
+    "臨櫃：借款約定書、要保人身分證正本及第二身分證件正本",
+    "郵寄：借款約定書、要保人身分證影本",
+    "業務員代辦：借款約定書、要保人身分證影本、業務員身分證影本",
+    "委託代辦：借款約定書、要保人與代辦人身分證及第二證件正本"
+   ],
+   "notes": [
+    "簽名方式官網常見問題沒明寫，以借款約定書為準。",
+    "每月初公告當月利率，利率公告頁：https://www.esunlife.com.tw/sites/portal/investment/products-loan-rate"
+   ],
+   "src": 3
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "沒找到投保體檢、免體檢額度或健康告知的官網頁面。"
+   ],
+   "src": 0
+  }
+ }
+}

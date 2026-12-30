@@ -1,0 +1,186 @@
+{
+ "co": "218",
+ "name": "安聯人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "保險契約內容變更",
+   "u": "https://www.allianz.com.tw/zh_TW/service/policy-service/policy-change.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "一般資料變更應備文件",
+   "u": "https://www.allianz.com.tw/content/dam/onemarketing/aztw/allianzcomtw/zh_tw/service/policy-service/policy-change/%E4%B8%80%E8%88%AC%E8%B3%87%E6%96%99%E8%AE%8A%E6%9B%B4.pdf",
+   "upd": "109/07版",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "投資型商品變更應備文件",
+   "u": "https://www.allianz.com.tw/content/dam/onemarketing/aztw/allianzcomtw/zh_tw/service/policy-service/policy-change/%E6%8A%95%E8%B3%87%E5%9E%8B%E5%95%86%E5%93%81%E8%AE%8A%E6%9B%B4.pdf",
+   "upd": "109/07版",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單解約常見問題",
+   "u": "https://www.allianz.com.tw/zh_TW/service/q-and-a/policy-surrender.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保戶收費服務",
+   "u": "https://www.allianz.com.tw/zh_TW/service/policy-service/billing.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單借款",
+   "u": "https://www.allianz.com.tw/zh_TW/service/policy-service/policy-loan.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保險名詞",
+   "u": "https://www.allianz.com.tw/zh_TW/service/education-center/insurance-terminology.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "保險單契約內容變更申請書",
+   "u": "https://www.allianz.com.tw/zh_TW/download-zone/policy-changing-forms.html"
+  },
+  {
+   "t": "保險金受益人變更暨匯款給付約定書",
+   "u": "https://www.allianz.com.tw/zh_TW/download-zone/policy-changing-forms.html"
+  },
+  {
+   "t": "要保人地址／電話／電子郵件信箱變更專用申請書",
+   "u": "https://www.allianz.com.tw/zh_TW/download-zone/policy-changing-forms.html"
+  },
+  {
+   "t": "保險單補發專用申請書",
+   "u": "https://www.allianz.com.tw/zh_TW/download-zone/policy-changing-forms.html"
+  },
+  {
+   "t": "保險契約解約申請書",
+   "u": "https://www.allianz.com.tw/zh_TW/download-zone/policy-changing-forms.html"
+  },
+  {
+   "t": "保險單借款約定書暨重要事項告知書",
+   "u": "https://www.allianz.com.tw/zh_TW/download-zone/policy-changing-forms.html"
+  },
+  {
+   "t": "保險費自動扣款授權書",
+   "u": "https://www.allianz.com.tw/zh_TW/download-zone/billing-forms.html"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "完成",
+   "docs": [
+    "申請書填受益人姓名、身分證號、國籍、生日、與被保險人關係、分配方式、匯款帳號、住所、電話",
+    "非本國籍受益人附護照和居留證影本"
+   ],
+   "notes": [
+    "增減或改任何受益人資料都算重新指定",
+    "要保人和被保險人不同人時，被保險人須親臨服務中心在文件上親簽（出處：契約內容變更頁）",
+    "可用 e網通、臨櫃、交服務人員或郵寄台北總公司",
+    "變額年金在被保險人生存期間不受理指定或變更受益人"
+   ],
+   "src": 1
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "地址、電話、Email：變更申請書或專用申請書",
+    "要保人／被保險人身分資料變更：寫明原因，自然人附戶籍謄本（出處：一般資料變更應備文件）"
+   ],
+   "notes": [
+    "e網通會員可線上辦；臨櫃帶雙身分證明文件；也可交服務人員或郵寄",
+    "要保人本人（完全行為能力）可用「保全聯盟鏈」一次通知多家合作保險公司改地址、電話、Email、姓名、身分證號",
+    "下午3點前送達台北總公司算當天收件"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "完成",
+   "docs": [
+    "復效申請（保險單契約內容變更申請書）",
+    "核保需要時附健康告知事項聲明書、體檢報告書"
+   ],
+   "notes": [
+    "停效日起2年內申請，保險期間屆滿後不能申請",
+    "停效6個月內：寬限期欠費繳清翌日起恢復效力",
+    "超過6個月：公司可在收件5日內要求可保證明，期限內沒交可拒絕",
+    "以上依投資型商品應備文件；傳統型的應備文件表未讀到"
+   ],
+   "src": 2
+  },
+  "解約": {
+   "st": "完成",
+   "docs": [
+    "解約申請書",
+    "要保人匯款帳戶（存摺）影本"
+   ],
+   "notes": [
+    "可親臨服務中心（帶雙身分證明文件）、交服務人員代辦或郵寄台北總公司",
+    "申請書要寫終止原因和付款方式；給付匯到要保人帳戶或開禁背支票",
+    "傳統型接到通知後10日內給付；投資型約7到15個資產評價日"
+   ],
+   "src": 3
+  },
+  "補發保單": {
+   "st": "完成",
+   "docs": [
+    "紙本條款：保險單契約內容變更申請書或保險單補發專用申請書",
+    "電子化條款（投保始期108/7/26起）：保險單補發專用申請書",
+    "工本費要和申請一起付"
+   ],
+   "notes": [
+    "工本費：紙本條款150元、電子化條款100元",
+    "投保時選電子化條款，首次補發紙本條款免工本費"
+   ],
+   "src": 1
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "金融機構自動轉帳（台幣、外幣）",
+    "信用卡（台幣；限台灣發行 VISA、Mastercard、JCB、聯合信用卡）",
+    "超商 7-11、全家、OK、萊爾富（每筆上限5萬元）",
+    "ATM、郵局劃撥、支票、全國繳費網",
+    "外幣自行繳費只能匯款到公司指定外幣帳戶"
+   ],
+   "notes": [
+    "轉帳／信用卡授權書須在應繳月的上月10日前完成",
+    "業務員不得代收現金或支票",
+    "原匯豐人壽保單不適用上述自行繳費方式",
+    "寬限期天數：官網文字沒寫（名詞頁以圖表呈現），待補；停效超過2年保單失效"
+   ],
+   "src": 4
+  },
+  "保單借款": {
+   "st": "完成",
+   "docs": [
+    "保險單借款約定書＋重要事項告知書",
+    "第一身分證明（身分證；外籍為護照＋居留證）加第二身分證明（健保卡、護照、駕照等擇一）",
+    "選匯款附帳號和存摺影本（外幣帳戶加英文戶名）"
+   ],
+   "notes": [
+    "e網通會員可線上辦；臨櫃時要保人和被保險人都要簽名；也可交服務人員或郵寄",
+    "利率查詢連結在借款頁：https://www.allianz.com.tw/zh_TW/service/policy-service/policy-loan.html"
+   ],
+   "src": 5
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網沒查到公開的體檢／免體檢額度規定與投保健康告知注意事項"
+   ],
+   "src": 0
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "co": "114",
+ "name": "華南產物",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "保險契約內容變更申請書（健康及傷害險專用）",
+   "u": "https://www.south-china.com.tw/Content/Upload/download/%E4%BF%9D%E9%9A%AA%E5%A5%91%E7%B4%84%E5%85%A7%E5%AE%B9%E8%AE%8A%E6%9B%B4%E7%94%B3%E8%AB%8B%E6%9B%B8%20(%E5%81%A5%E5%BA%B7%E5%8F%8A%E5%82%B7%E5%AE%B3%E9%9A%AA%E5%B0%88%E7%94%A8).pdf",
+   "upd": "115.04版",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "個人傷害保險（甲型）保單條款",
+   "u": "https://www.south-china.com.tw/Content/Upload/download/%E8%8F%AF%E5%8D%97%E7%94%A2%E7%89%A9%E5%80%8B%E4%BA%BA%E5%82%B7%E5%AE%B3%E4%BF%9D%E9%9A%AA(%E7%94%B2%E5%9E%8B)%E4%BF%9D%E9%9A%AA%E5%96%AE%E6%A2%9D%E6%AC%BE.pdf",
+   "upd": "113.08.14修正",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "團體健康保險保單條款",
+   "u": "https://www.south-china.com.tw/p7-2/%E5%81%A5%E5%BA%B7%E9%9A%AA/%E8%8F%AF%E5%8D%97%E7%94%A2%E7%89%A9%E5%9C%98%E9%AB%94%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保戶專區：繳費說明",
+   "u": "https://www.south-china.com.tw/OfficialPub/payment/info",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "信用卡付款授權書",
+   "u": "https://www.south-china.com.tw/Content/Upload/download/102_1030226.pdf",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "文件下載",
+   "u": "https://www.south-china.com.tw/OfficialPub/service/download",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保險契約內容變更申請書（健康及傷害險專用，113.11版）",
+   "u": "https://www.south-china.com.tw/OfficialPub/official/static/download_doc_file/%E4%BF%9D%E9%9A%AA%E5%A5%91%E7%B4%84%E5%85%A7%E5%AE%B9%E8%AE%8A%E6%9B%B4%E7%94%B3%E8%AB%8B%E6%9B%B8(%E5%81%A5%E5%BA%B7%E5%8F%8A%E5%82%B7%E5%AE%B3%E9%9A%AA%E5%B0%88%E7%94%A8)11311(EN)__c209a247f0d547408b15a3bdc7b82383.pdf",
+   "upd": "113.11版",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "保險契約內容變更申請書（健康及傷害險專用）",
+   "u": "https://www.south-china.com.tw/Content/Upload/download/%E4%BF%9D%E9%9A%AA%E5%A5%91%E7%B4%84%E5%85%A7%E5%AE%B9%E8%AE%8A%E6%9B%B4%E7%94%B3%E8%AB%8B%E6%9B%B8%20(%E5%81%A5%E5%BA%B7%E5%8F%8A%E5%82%B7%E5%AE%B3%E9%9A%AA%E5%B0%88%E7%94%A8).pdf"
+  },
+  {
+   "t": "信用卡付款授權書",
+   "u": "https://www.south-china.com.tw/Content/Upload/download/102_1030226.pdf"
+  },
+  {
+   "t": "文件下載專區",
+   "u": "https://www.south-china.com.tw/OfficialPub/service/download"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "完成",
+   "docs": [
+    "填健康及傷害險專用的保險契約內容變更申請書（身故受益人欄）",
+    "寫明受益人與被保險人關係",
+    "被保險人簽名同意"
+   ],
+   "notes": [
+    "失能及重大燒燙傷保險金受益人固定是被保險人本人，不受理變更",
+    "身故受益人要在事故發生前變更",
+    "沒勾分配方式（均分／順位／比例）視為均分"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "同一張申請書可改要保人或被保險人的姓名、身分證字號、生日、戶籍／聯絡地址、電話",
+    "改姓名、年齡或身分證字號附身分證或戶口名簿影本",
+    "換要保人：新舊要保人簽名，並經被保險人同意簽名"
+   ],
+   "notes": [
+    "未成年者需法定代理人簽名",
+    "官網沒寫可否線上辦"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司的個人傷害、健康險多為一年期，沒有一般的停效復效；特定商品請看保單條款"
+   ],
+   "src": 2
+  },
+  "解約": {
+   "st": "完成",
+   "docs": [
+    "填契約內容變更申請書的契約終止／撤銷欄",
+    "附保險單；要匯款退費建議附存摺影本",
+    "保單遺失者填申請書上的保險文件遺失聲明"
+   ],
+   "notes": [
+    "終止自公司收到書面或約定方式通知時生效",
+    "依短期費率扣除已過期間保費後退還（個人傷害保險甲型條款）",
+    "保單遺失聲明這點查自113.11版申請書（現行另有115.04版），送件前請核對"
+   ],
+   "src": 0
+  },
+  "補發保單": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "健康及傷害險專用變更申請書（115.04版）沒有補發保單這一項，官網其他頁面也沒查到補發方式與費用"
+   ],
+   "src": 0
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "超商繳費（繳費單、7-11 ibon、OPEN POINT APP、手機條碼）",
+    "信用卡（可填信用卡付款授權書）",
+    "活期帳戶繳費"
+   ],
+   "notes": [
+    "寬限期30天：團體健康保險條款，半年繳自催告到達翌日起算，月繳／季繳自交付日翌日起算",
+    "信用卡授權書版本較舊（檔名103年），送件前請確認是否為現行版"
+   ],
+   "src": 3
+  },
+  "保單借款": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司沒有保單借款業務"
+   ],
+   "src": 0
+  },
+  "投保體檢": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司依任務規定填不適用"
+   ],
+   "src": 0
+  }
+ }
+}

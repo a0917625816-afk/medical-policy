@@ -1,0 +1,187 @@
+{
+ "co": "256",
+ "name": "安達國際人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "傳統型商品變更",
+   "u": "https://life.chubb.com/tw-zh/customer/insurance-changing/traditional-product.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "契約內容變更申請書 P01",
+   "u": "https://life.chubb.com/content/dam/chubb-sites/life-chubb-com/tw-zh/documents/p01.pdf",
+   "upd": "202603",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單服務Q&A",
+   "u": "https://life.chubb.com/tw-zh/customer/faq/policy.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "傳統壽險繳費方式",
+   "u": "https://life.chubb.com/tw-zh/customer/payment/traditional-product.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單借款資訊",
+   "u": "https://life.chubb.com/tw-zh/customer/billing/loan.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "投保人須知及要保書填寫說明",
+   "u": "https://life.chubb.com/content/dam/chubb-sites/life-chubb-com/tw-zh/documents/%E6%8A%95%E4%BF%9D%E4%BA%BA%E9%A0%88%E7%9F%A5%E5%8F%8A%E8%A6%81%E4%BF%9D%E6%9B%B8%E5%A1%AB%E5%AF%AB%E8%AA%AA%E6%98%8E.pdf",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "投資型商品變更",
+   "u": "https://life.chubb.com/tw-zh/customer/insurance-changing/investment-product.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "契約內容變更申請書（標準版）",
+   "u": "https://life.chubb.com/content/dam/chubb-sites/life-chubb-com/tw-zh/documents/p01.pdf"
+  },
+  {
+   "t": "契約內容變更申請書（要保人受益人專用）",
+   "u": "https://life.chubb.com/content/dam/chubb-sites/life-chubb-com/tw-zh/documents/p03.pdf"
+  },
+  {
+   "t": "健康聲明書",
+   "u": "https://life.chubb.com/content/dam/chubb-sites/life-chubb-com/tw-zh/documents/np05.pdf"
+  },
+  {
+   "t": "保險單借款合約書（傳統型）",
+   "u": "https://life.chubb.com/content/dam/chubb-sites/life-chubb-com/tw-zh/documents/p16.pdf"
+  },
+  {
+   "t": "保險單借款合約書（投資型）",
+   "u": "https://life.chubb.com/content/dam/chubb-sites/life-chubb-com/tw-zh/documents/p17.pdf"
+  },
+  {
+   "t": "表單下載頁",
+   "u": "https://life.chubb.com/tw-zh/customer-service/forms.html"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "完成",
+   "docs": [
+    "契約內容變更申請書（投資型用投資內容異動申請書）",
+    "列出全部受益人姓名、身分證號、關係、生日、國籍、分配方式",
+    "非本國籍受益人附護照或居留證影本"
+   ],
+   "notes": [
+    "要保人簽名，且要被保險人同意並簽章",
+    "變更後原受益人全部取消；兩人以上沒勾分配方式視為均分",
+    "可傳真或郵寄回公司（出處：保單服務Q&A）",
+    "保險事故發生後不能變更；失能及醫療險受益人限被保險人本人"
+   ],
+   "src": 1
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "地址、電話：契約內容變更申請書",
+    "姓名、性別、身分證號、生日：申請書＋身分證影本或相關證明"
+   ],
+   "notes": [
+    "可傳真或郵寄回公司（出處：保單服務Q&A）",
+    "改姓名或簽名樣式要簽變更前後的簽章",
+    "符合 FATCA／CRS 身分要另填聲明書",
+    "投資型用投資內容異動申請書"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "完成",
+   "docs": [
+    "契約內容變更申請書（投資型用投資內容異動申請書）",
+    "停效滿6個月以上：健康聲明書並自費體檢",
+    "15足歲以下另填投保聲明書"
+   ],
+   "notes": [
+    "停效日起2年內申請（出處：投保人須知）",
+    "需公司同意，並繳清欠費（扣掉停效期間危險保費）",
+    "滿6個月以上文件要用限時掛號寄回",
+    "須聲明停效期間沒有發生事故"
+   ],
+   "src": 1
+  },
+  "解約": {
+   "st": "完成",
+   "docs": [
+    "保險契約終止申請書",
+    "身分證影本或相關證明文件（投資型為要保人身分證正反面影本）"
+   ],
+   "notes": [
+    "變更頁沒寫簽名與送件方式",
+    "表單下載頁沒看到終止申請書檔案，需向公司索取"
+   ],
+   "src": 0
+  },
+  "補發保單": {
+   "st": "完成",
+   "docs": [
+    "保單補發申請書（變更頁則寫用契約內容變更申請書）",
+    "傳真或郵寄回公司"
+   ],
+   "notes": [
+    "工本費每份100元",
+    "109/7/1起投保且同意電子方式提供條款者，簡化保單補發50元（出處：P01申請書）"
+   ],
+   "src": 2
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "金融機構或郵局自動轉帳（填代繳保險費授權書）",
+    "信用卡：國內發行 VISA、MasterCard、JCB（外幣保單及特定商品不適用）",
+    "郵局劃撥",
+    "超商現金：7-11、全家、OK、萊爾富（每筆上限5萬元）",
+    "台新虛擬帳號 ATM／電匯（15碼保單台幣）",
+    "支票；外幣保單全額到匯",
+    "10碼保單可用全國繳費網"
+   ],
+   "notes": [
+    "改郵局劃撥或超商繳款要洽客服（出處：保單服務Q&A）",
+    "寬限期30日：年繳、半年繳自催告到達翌日起算；月繳、季繳自保單交付日翌日起算（出處：投保人須知）"
+   ],
+   "src": 3
+  },
+  "保單借款": {
+   "st": "完成",
+   "docs": [
+    "保險單借款合約書＋重要事項告知書",
+    "身分證影本或相關證明（傳統型附要保人身分證正反面）",
+    "匯款付款附要保人存摺（封面）影本"
+   ],
+   "notes": [
+    "要保人和被保險人不同人時兩人都要簽名；附身分證影本寄回（出處：保單服務Q&A）",
+    "只能付給要保人（禁背支票或匯要保人帳戶）",
+    "額度查詢 0800-011-709",
+    "利率公告：https://www.chubblife-vul.com.tw/acelifevul2/public/policyLoanRate.do"
+   ],
+   "src": 4
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網沒查到體檢／免體檢額度規定",
+    "投保人須知：要保人和被保險人要據實告知，隱匿、遺漏或不實足以影響危險估計者，公司可解除契約且不退保費",
+    "體檢醫院清單在表單下載頁 https://life.chubb.com/tw-zh/customer-service/forms.html"
+   ],
+   "src": 5
+  }
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "co": "205",
+ "name": "凱基人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "保單變更頁",
+   "u": "https://www.kgilife.com.tw/zh-tw/service-overview/insurance-contract-change",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保險契約變更應檢附文件一覽表",
+   "u": "https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/service-overview/downloads/others/other-service/other-service-4.pdf",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "契約內容變更申請書填寫範例",
+   "u": "https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/service-overview/downloads/insurance-contract-change/contract-change-example/contract-change-example-6.pdf",
+   "upd": "113年01月版",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "繳費服務頁",
+   "u": "https://www.kgilife.com.tw/zh-tw/service-overview/payment-service",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "常見QA（寬限期、借款）",
+   "u": "https://www.kgilife.com.tw/zh-tw/service-overview/faq-2/faq",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單借還款頁",
+   "u": "https://www.kgilife.com.tw/zh-tw/service-overview/policy-loan",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "契約內容變更申請書",
+   "u": "https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/service-overview/downloads/insurance-contract-change/contract-change/contract-change-2.pdf"
+  },
+  {
+   "t": "保險單借款約定暨重要事項告知書",
+   "u": "https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/service-overview/downloads/policy-loan/policy-loan/policy-loan-1.pdf"
+  },
+  {
+   "t": "保單表單下載頁",
+   "u": "https://www.kgilife.com.tw/zh-tw/service-overview/downloads"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "完成",
+   "docs": [
+    "契約內容變更申請書",
+    "臨櫃：身分證正本",
+    "郵寄：身分證影本＋駕照/健保卡/護照任一影本＋個資告知暨同意書",
+    "委託：要保人簽妥的申請書＋受託人身分證正本"
+   ],
+   "notes": [
+    "APP、e秘書線上、業務員、線上填契變書郵寄台中保單作業中心、客服中心櫃檯",
+    "要保人及被保險人簽章（依申請書範例）",
+    "受益人非配偶、直系血親或兄弟姊妹要說明原因",
+    "二位以上受益人要註明順位、均分或比例"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "聯絡資料：契約內容變更申請書（簡式或一般式擇一）",
+    "臨櫃：要保人身分證正本",
+    "郵寄申請書，也可委託辦理",
+    "姓名、身分證字號、生日、國籍變更另依文件一覽表附證明"
+   ],
+   "notes": [
+    "APP、e秘書可線上辦聯絡資料",
+    "收費地址、戶籍地址避免或不得用郵政信箱",
+    "電話除手機外請至少留一組室內電話",
+    "被保險人資料變更時要保人、被保險人都要簽"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "完成",
+   "docs": [
+    "契約內容變更申請書",
+    "停效超過6個月：另附健康告知暨聲明書及體檢資料",
+    "臨櫃：要、被保人身分證正本",
+    "郵寄：要保人身分證影本＋駕照/健保卡/護照任一影本",
+    "投資型保單：風險預告書"
+   ],
+   "notes": [
+    "停效日起2年內申請，公司同意後才復效",
+    "APP、e秘書線上限停效6個月內",
+    "停效超過6個月依年齡及保額做必要體檢，長年期健康險及防癌險體檢費由保戶付"
+   ],
+   "src": 0
+  },
+  "解約": {
+   "st": "完成",
+   "docs": [
+    "保險契約終止申請書",
+    "郵寄：要保人身分證正反面影本＋駕照/健保卡/護照任一影本",
+    "法人客戶：法人身分確認及投保計劃書、組織章程、控制權結構文件"
+   ],
+   "notes": [
+    "文件一覽表的勾選欄位讀取時錯位，簽名人與申請書名稱建議開原檔核對：https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/service-overview/downloads/others/other-service/other-service-4.pdf",
+    "解約後再投保要重新健康告知，等待期與除斥期間重算"
+   ],
+   "src": 1
+  },
+  "補發保單": {
+   "st": "完成",
+   "docs": [
+    "契約內容變更申請書（簡式或一般式擇一）",
+    "臨櫃：要保人身分證正本",
+    "委託：要保人簽妥的申請書、要保人身分證影本、受託人身分證正本"
+   ],
+   "notes": [
+    "工本費每份新臺幣100元",
+    "有效保單可隨時申請",
+    "臨櫃、業務員、郵寄台中保單作業中心、委託遞送、APP"
+   ],
+   "src": 0
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "金融機構自動轉帳（享費率折減，要先索取授權書）",
+    "信用卡扣繳（VISA、MasterCard、JCB、AE國內發卡）",
+    "ATM轉帳（用通知單轉帳帳號）",
+    "超商現金（限保費5萬元以下：7-11、OK、全家、萊爾富）",
+    "公司服務地點臨櫃（週一至週五8:30～17:30）",
+    "外匯匯款（附言註明身分證字號或保單號碼）"
+   ],
+   "notes": [
+    "寬限期天數：官網頁面有提寬限期但沒寫幾天（待補）",
+    "自行繳費於應繳日起30日內繳，下期享1%折減（這是折減條件，不是寬限期）"
+   ],
+   "src": 3
+  },
+  "保單借款": {
+   "st": "完成",
+   "docs": [
+    "保險單借款約定暨重要事項告知書",
+    "APP、e秘書線上、業務員、郵寄台中保單作業中心、客服中心櫃檯",
+    "臨櫃：要、被保人身分證正本",
+    "郵寄：告知書＋身分證影本＋駕照/健保卡/護照任一影本",
+    "委託：簽妥的告知書與委任欄位、要保人身分證影本、受託人身分證正本"
+   ],
+   "notes": [
+    "繳足一年以上保費且有保單價值準備金，並經被保險人簽名同意",
+    "利率為浮動利率，調整不另通知",
+    "利率公告頁網址：待補（借款頁沒有借款利率專頁連結）"
+   ],
+   "src": 5
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "本次沒找到凱基公開的投保體檢或免體檢額度頁"
+   ],
+   "src": 0
+  }
+ }
+}

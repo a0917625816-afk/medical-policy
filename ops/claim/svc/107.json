@@ -1,0 +1,105 @@
+{
+ "co": "107",
+ "name": "泰安產物",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "常見問題",
+   "u": "https://www.taian.com.tw/HomeOfficial/MoreQA",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "健傷險批改申請書",
+   "u": "https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E6%89%B9%E6%94%B9%E7%94%B3%E8%AB%8B%E6%9B%B8+-11201%E7%89%88.pdf",
+   "upd": "11201（依檔名）",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "線上繳費",
+   "u": "https://www.taian.com.tw/CustomerService/OnlinePayment",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "健傷險批改申請書（11201 版）",
+   "u": "https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E6%89%B9%E6%94%B9%E7%94%B3%E8%AB%8B%E6%9B%B8+-11201%E7%89%88.pdf"
+  },
+  {
+   "t": "線上繳費平台",
+   "u": "https://www.taian.com.tw/b2bquery/pay.asp"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "健傷險批改申請書（11201 版）多次抓取失敗（網站 robots.txt 讀不到）：https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E6%89%B9%E6%94%B9%E7%94%B3%E8%AB%8B%E6%9B%B8+-11201%E7%89%88.pdf"
+   ],
+   "src": 1
+  },
+  "基本資料變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "健傷險批改申請書（11201 版）多次抓取失敗（網站 robots.txt 讀不到）：https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E6%89%B9%E6%94%B9%E7%94%B3%E8%AB%8B%E6%9B%B8+-11201%E7%89%88.pdf",
+    "常見問題只寫：資料有誤或地址、電話變更要儘速通知公司（https://www.taian.com.tw/HomeOfficial/MoreQA）"
+   ],
+   "src": 1
+  },
+  "復效": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司沒有保單復效業務"
+   ],
+   "src": 0
+  },
+  "解約": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "健傷險批改申請書（11201 版）多次抓取失敗（網站 robots.txt 讀不到）：https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E6%89%B9%E6%94%B9%E7%94%B3%E8%AB%8B%E6%9B%B8+-11201%E7%89%88.pdf",
+    "常見問題只有旅平險：保險起保前提出，備申請書、要保人存摺影本、被保險人身分證影本（https://www.taian.com.tw/HomeOfficial/MoreQA）"
+   ],
+   "src": 0
+  },
+  "補發保單": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "健傷險批改申請書（11201 版）多次抓取失敗（網站 robots.txt 讀不到）：https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E6%89%B9%E6%94%B9%E7%94%B3%E8%AB%8B%E6%9B%B8+-11201%E7%89%88.pdf",
+    "常見問題沒有補發保單的問答"
+   ],
+   "src": 1
+  },
+  "繳費": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "線上繳費頁抓取失敗（robots.txt 讀不到）：https://www.taian.com.tw/CustomerService/OnlinePayment",
+    "常見問題只提到旅平險線上要保可線上刷卡或超商繳費（https://www.taian.com.tw/HomeOfficial/MoreQA）"
+   ],
+   "src": 2
+  },
+  "保單借款": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司沒有保單借款業務"
+   ],
+   "src": 0
+  },
+  "投保體檢": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司此項填不適用"
+   ],
+   "src": 0
+  }
+ }
+}

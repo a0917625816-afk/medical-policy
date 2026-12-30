@@ -1,0 +1,88 @@
+{
+ "co": "201",
+ "name": "臺銀人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "臺銀人壽保單網路服務（僅搜尋到，內容未能讀取）",
+   "u": "https://elife.twfhclife.com.tw/eservice/firstUseStart",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [],
+ "topics": {
+  "受益人變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網主站沒有被搜尋到任何保戶服務頁面，保單網路服務頁（elife.twfhclife.com.tw）抓取失敗。",
+    "需用瀏覽器到臺銀人壽官網（www.twfhclife.com.tw）的保戶服務／表單下載人工補。"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網主站沒有被搜尋到任何保戶服務頁面，保單網路服務頁（elife.twfhclife.com.tw）抓取失敗。",
+    "需用瀏覽器到臺銀人壽官網（www.twfhclife.com.tw）的保戶服務／表單下載人工補。"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網主站沒有被搜尋到任何保戶服務頁面，保單網路服務頁（elife.twfhclife.com.tw）抓取失敗。",
+    "需用瀏覽器到臺銀人壽官網（www.twfhclife.com.tw）的保戶服務／表單下載人工補。"
+   ],
+   "src": 0
+  },
+  "解約": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網主站沒有被搜尋到任何保戶服務頁面，保單網路服務頁（elife.twfhclife.com.tw）抓取失敗。",
+    "需用瀏覽器到臺銀人壽官網（www.twfhclife.com.tw）的保戶服務／表單下載人工補。"
+   ],
+   "src": 0
+  },
+  "補發保單": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網主站沒有被搜尋到任何保戶服務頁面，保單網路服務頁（elife.twfhclife.com.tw）抓取失敗。",
+    "需用瀏覽器到臺銀人壽官網（www.twfhclife.com.tw）的保戶服務／表單下載人工補。"
+   ],
+   "src": 0
+  },
+  "繳費": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網主站沒有被搜尋到任何保戶服務頁面，保單網路服務頁（elife.twfhclife.com.tw）抓取失敗。",
+    "需用瀏覽器到臺銀人壽官網（www.twfhclife.com.tw）的保戶服務／表單下載人工補。"
+   ],
+   "src": 0
+  },
+  "保單借款": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網主站沒有被搜尋到任何保戶服務頁面，保單網路服務頁（elife.twfhclife.com.tw）抓取失敗。",
+    "需用瀏覽器到臺銀人壽官網（www.twfhclife.com.tw）的保戶服務／表單下載人工補。"
+   ],
+   "src": 0
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網主站沒有被搜尋到任何保戶服務頁面，保單網路服務頁（elife.twfhclife.com.tw）抓取失敗。",
+    "需用瀏覽器到臺銀人壽官網（www.twfhclife.com.tw）的保戶服務／表單下載人工補。"
+   ],
+   "src": 0
+  }
+ }
+}

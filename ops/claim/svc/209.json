@@ -1,0 +1,192 @@
+{
+ "co": "209",
+ "name": "富邦人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "受益人變更頁",
+   "u": "https://www.fubon.com/life/customer-service/policy/change/basic-information/beneficiary",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "地址/電話/EMAIL變更頁",
+   "u": "https://www.fubon.com/life/customer-service/policy/change/basic-information/address-telephone-email",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "利率變動型年金險暨利變壽險變更申請書（MAF02504）",
+   "u": "https://www.fubon.com/life/api/v1/files/754/download/%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%E6%9A%A8%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%A3%BD%E9%9A%AA%E8%AE%8A%E6%9B%B4%E7%94%B3%E8%AB%8B%E6%9B%B8.pdf",
+   "upd": "114年11月版",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "復效頁",
+   "u": "https://www.fubon.com/life/customer-service/policy/change/terms-of-the-contract/reinstatement",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "契約終止(解約)頁",
+   "u": "https://www.fubon.com/life/customer-service/policy/change/terms-of-the-contract/termination",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保險單補發頁",
+   "u": "https://www.fubon.com/life/customer-service/policy/change/basic-information/insurance-policy",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "自行繳費頁",
+   "u": "https://www.fubon.com/life/customer-service/policy/payment/pay",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "繳費服務頁",
+   "u": "https://www.fubon.com/life/customer-service/policy/payment",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單借款頁",
+   "u": "https://www.fubon.com/life/customer-service/policy/loan_repayment/loan",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "契約內容變更、復效/復繳暨保險單補發申請書（繁式）",
+   "u": "https://www.fubon.com/life/api/v1/files/711/open/%E5%A5%91%E7%B4%84%E5%85%A7%E5%AE%B9%E8%AE%8A%E6%9B%B4_%E5%BE%A9%E6%95%88_%E5%BE%A9%E7%B9%B3%E6%9A%A8%E4%BF%9D%E9%9A%AA%E5%96%AE%E8%A3%9C%E7%99%BC%E7%94%B3%E8%AB%8B%E6%9B%B8(%E7%B9%81%E5%BC%8F).pdf"
+  },
+  {
+   "t": "保險契約終止(解約)申請書",
+   "u": "https://www.fubon.com/life/api/v1/files/713/open/%E4%BF%9D%E9%9A%AA%E5%A5%91%E7%B4%84%E7%B5%82%E6%AD%A2(%E8%A7%A3%E7%B4%84)%E7%94%B3%E8%AB%8B%E6%9B%B8.pdf"
+  },
+  {
+   "t": "利變型年金險暨利變壽險變更申請書",
+   "u": "https://www.fubon.com/life/api/v1/files/754/download/%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%E6%9A%A8%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%A3%BD%E9%9A%AA%E8%AE%8A%E6%9B%B4%E7%94%B3%E8%AB%8B%E6%9B%B8.pdf"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "完成",
+   "docs": [
+    "契約內容變更申請書",
+    "臨櫃：雙證件（身分證正本＋駕照或健保卡等）",
+    "郵寄：填表GO方便列印簽名，或下載申請書填寫後寄保全服務部"
+   ],
+   "notes": [
+    "可走業務員、臨櫃、郵寄",
+    "公司會電訪或面訪確認要保人或被保險人意願",
+    "要保人（章）與被保險人都要簽（依利變型商品變更申請書）",
+    "海外保戶簽名要經駐外館處認證"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "地址電話Email：線上、業務員、臨櫃、郵寄都可辦",
+    "臨櫃：雙證件",
+    "郵寄：填表GO方便列印簽名，或下載契約變更申請書",
+    "更正姓名、身分證號、投保年齡：附身分證影本、戶口名簿、戶籍謄本等證明（依利變型商品變更申請書）"
+   ],
+   "notes": [
+    "要保人住所（戶籍地址）不可改成郵政信箱",
+    "更正姓名等要要保人與被保險人簽名，並註明變更前後姓名",
+    "姓名/生日/身分證號變更的專頁抓不到內文",
+    "要一次通知多家保險公司可用保全聯盟鏈"
+   ],
+   "src": 1
+  },
+  "復效": {
+   "st": "完成",
+   "docs": [
+    "復效申請書（契約內容變更、復效暨補發申請書）",
+    "臨櫃：雙證件",
+    "停效超過6個月：附健康聲明書，並依年齡與通算保額決定是否體檢（依利變型商品變更申請書）"
+   ],
+   "notes": [
+    "停效日起2年內申請，且不可超過保險期間屆滿日",
+    "公司同意後通知補費，繳清欠繳保費並扣停效期間危險保費後，次日零時復效",
+    "有保單借款要一併繳利息",
+    "專頁列的管道是業務員協助、臨櫃"
+   ],
+   "src": 3
+  },
+  "解約": {
+   "st": "完成",
+   "docs": [
+    "保險契約終止(解約)申請書",
+    "臨櫃：雙證件",
+    "郵寄：線上填表列印簽名，或下載申請書後寄保全服務部"
+   ],
+   "notes": [
+    "可隨時申請；可走業務員、臨櫃、郵寄",
+    "有保單借款、墊繳本息或欠費會先從解約金扣掉",
+    "解約申請書檔案抓不到，簽名人與應附文件待人工確認：https://www.fubon.com/life/api/v1/files/713/open/%E4%BF%9D%E9%9A%AA%E5%A5%91%E7%B4%84%E7%B5%82%E6%AD%A2(%E8%A7%A3%E7%B4%84)%E7%94%B3%E8%AB%8B%E6%9B%B8.pdf"
+   ],
+   "src": 4
+  },
+  "補發保單": {
+   "st": "完成",
+   "docs": [
+    "契約內容變更、復效暨補發保險單申請書",
+    "臨櫃：雙證件",
+    "郵寄：線上填表列印簽名，或下載申請書後寄保全服務部"
+   ],
+   "notes": [
+    "工本費新臺幣100元或等值外幣",
+    "有效保單可隨時申請",
+    "可走線上、業務員、臨櫃、郵寄"
+   ],
+   "src": 5
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "金融機構轉帳",
+    "信用卡扣款",
+    "自行繳費：便利商店（台幣保單）",
+    "金融機構臨櫃（台幣／外幣保單）",
+    "ATM、網路（台幣保單）",
+    "富邦錢包（台幣／外幣保單）",
+    "LINE Pay繳保費"
+   ],
+   "notes": [
+    "轉帳授權等申請要在應繳日一個月前，由要保人辦",
+    "寬限期天數：本次查到的官網頁面沒寫（待補）"
+   ],
+   "src": 6
+  },
+  "保單借款": {
+   "st": "完成",
+   "docs": [
+    "線上辦理、業務員協助、臨櫃、郵寄",
+    "臨櫃：雙證件",
+    "郵寄：線上填寫或下載約定書後寄保全服務部",
+    "委託代辦限臨櫃：填妥的約定書、委託書、雙證件正本"
+   ],
+   "notes": [
+    "要保人與被保險人都要親簽，樣式要和要保書相符",
+    "借款金額塗改要換約定書",
+    "會先扣既有借款及墊繳本息，餘額才給付（匯款或支票）",
+    "利率公告頁網址：待補（借款頁沒有利率連結）"
+   ],
+   "src": 8
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "本次沒找到富邦公開的免體檢額度或投保體檢規定頁"
+   ],
+   "src": 0
+  }
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "co": "261",
+ "name": "元大人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "元大e小額終身壽險保單條款",
+   "u": "https://rpec.yuantalife.com.tw/frs/clause/getPDFByVersionNo/ELBH00-CLAUSE-20210525190000",
+   "upd": "111年5月27日",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "元大人壽保險商城 常見問題",
+   "u": "https://ec.yuantalife.com.tw/ecp/qa",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "繳費服務",
+   "u": "https://www.yuantalife.com.tw/our-services/insurance-policy/payment",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "借款服務",
+   "u": "https://www.yuantalife.com.tw/our-services/insurance-policy/loan",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "表單下載",
+   "u": "https://www.yuantalife.com.tw/our-services/form/catalog/",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "櫃檯服務",
+   "u": "https://www.yuantalife.com.tw/our-services/insurance-policy/counter-service/",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "體檢醫療院所",
+   "u": "https://www.yuantalife.com.tw/our-services/insurance-policy/hospital/",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "保險單契約內容變更申請書（簡式／複式／英文版）",
+   "u": "https://www.yuantalife.com.tw/our-services/form/catalog/"
+  },
+  {
+   "t": "契撤解約減額繳清及展期定期保險申請書",
+   "u": "https://www.yuantalife.com.tw/our-services/form/catalog/"
+  },
+  {
+   "t": "信用卡付款授權書／保險費付款授權書",
+   "u": "https://www.yuantalife.com.tw/our-services/form/catalog/"
+  },
+  {
+   "t": "保險單借款約定書",
+   "u": "https://www.yuantalife.com.tw:443/api/api/form/reservation/resource/pdf/23D47AF0-214E-494E-B2E7-8DC35B31205D"
+  },
+  {
+   "t": "委託書",
+   "u": "https://www.yuantalife.com.tw/api/api/resource/pdf/%E5%A7%94%E8%A8%97%E6%9B%B8.pdf"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "完成",
+   "docs": [
+    "申請書",
+    "被保險人同意書（要保人就是被保險人時，只要申請書或電子申請文件）"
+   ],
+   "notes": [
+    "依據是e小額終身壽險一張商品的條款，其他商品請看各自條款",
+    "該條款限定受益人為被保險人的直系血親、配偶或法定繼承人（此限制是該商品的規定）",
+    "完全失能保險金受益人是被保險人本人，不能變更",
+    "契約內容變更可臨櫃、郵寄或傳真（含電子傳輸）辦理（出處：保險商城常見問題）"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網只查到契約內容變更可臨櫃、郵寄或傳真（含電子傳輸）辦理，沒列地址、電話、姓名、Email 變更要附什麼，也沒寫能否線上改",
+    "待人工查：表單下載頁與「保單變更」頁 https://www.yuantalife.com.tw/our-services/insurance-policy/update（該頁只有選單）"
+   ],
+   "src": 1
+  },
+  "復效": {
+   "st": "完成",
+   "docs": [
+    "停效6個月內申請：清償欠繳保費（扣掉停效期間危險保費）和利息",
+    "停效滿6個月後申請：公司可能要求提供被保險人可保證明"
+   ],
+   "notes": [
+    "停效日起2年內申請，保險期間屆滿後不能申請",
+    "6個月內申請不用可保證明，清償次日零時恢復效力",
+    "公司可在收件後5日內要求可保證明，10日內沒交齊可退件",
+    "依據是e小額終身壽險一張商品的條款；官網沒指明復效用哪張申請書"
+   ],
+   "src": 0
+  },
+  "解約": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "表單下載頁有「契撤解約減額繳清及展期定期保險申請書」，但沒查到解約要附的文件和簽名規定",
+    "條款只寫要保人以書面通知終止，公司收到時生效（e小額終身壽險條款）"
+   ],
+   "src": 4
+  },
+  "補發保單": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網沒查到補發保單的文件與費用；表單下載頁 https://www.yuantalife.com.tw/our-services/form/catalog/ 待人工確認"
+   ],
+   "src": 4
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "自行繳費",
+    "金融機構轉帳（填保險費付款授權書）",
+    "信用卡（填信用卡付款授權書）",
+    "續期扣款可改用超商、郵政劃撥或 ATM 轉帳",
+    "外幣保單匯到公司提供的虛擬帳號"
+   ],
+   "notes": [
+    "信用卡授權要在應繳日前7日申請",
+    "轉帳授權：傳統型／外幣保單應繳日前15日，投資型前25日",
+    "電子化授權可由保戶園地或元大人壽 APP 辦理",
+    "寬限期（依e小額終身壽險條款）：年繳、半年繳為催告到達翌日起30日；月繳、季繳為交付日翌日起30日"
+   ],
+   "src": 2
+  },
+  "保單借款": {
+   "st": "完成",
+   "docs": [
+    "保險單借款約定書，要保人和被保險人簽名（未成年人加法定代理人）",
+    "臨櫃、傳真要附要保人身分證明",
+    "可線上（保戶園地）、元大iCare APP、郵寄、臨櫃、傳真 02-2751-7016、找業務員或打 0800-088-008"
+   ],
+   "notes": [
+    "委託他人辦理要附雙方身分證明和委託書，要保人和被保險人仍須親簽",
+    "利率看借款服務頁的「保單借款利率」分頁：https://www.yuantalife.com.tw/our-services/insurance-policy/loan"
+   ],
+   "src": 3
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網沒公開免體檢額度；體檢院所頁只有預約等注意事項 https://www.yuantalife.com.tw/our-services/insurance-policy/hospital/"
+   ],
+   "src": 6
+  }
+ }
+}

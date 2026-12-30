@@ -1,0 +1,97 @@
+{
+ "co": "110",
+ "name": "第一產物",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "傷害暨健康保險契約批改申請書",
+   "u": "https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保險 Q&A",
+   "u": "https://www.firstins.com.tw/service/qna",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "傷害暨健康保險契約批改申請書",
+   "u": "https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "傷害暨健康保險契約批改申請書抓取失敗：https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "傷害暨健康保險契約批改申請書抓取失敗：https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf",
+    "常見問題的「批改相關問題」沒標險種、內容以火險為主，不能確定適用傷害／健康險（https://www.firstins.com.tw/service/qna）",
+    "Q&A 寫改通訊地址：填批改申請書由要／被保險人簽章"
+   ],
+   "src": 1
+  },
+  "復效": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司沒有保單復效業務"
+   ],
+   "src": 0
+  },
+  "解約": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "傷害暨健康保險契約批改申請書抓取失敗：https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf",
+    "常見問題的「批改相關問題」沒標險種、內容以火險為主，不能確定適用傷害／健康險（https://www.firstins.com.tw/service/qna）",
+    "Q&A 寫退保：批改申請書（要／被保險人簽章）、收回保單與收據正副本、身分證明、匯款帳號"
+   ],
+   "src": 1
+  },
+  "補發保單": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "傷害暨健康保險契約批改申請書抓取失敗：https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf",
+    "常見問題的「批改相關問題」沒標險種、內容以火險為主，不能確定適用傷害／健康險（https://www.firstins.com.tw/service/qna）",
+    "Q&A 寫補發：批改申請書加切結書說明原因，要／被保險人簽章"
+   ],
+   "src": 1
+  },
+  "繳費": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網搜尋與 Q&A 沒有找到繳費方式說明：https://www.firstins.com.tw/service/qna"
+   ],
+   "src": 1
+  },
+  "保單借款": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司沒有保單借款業務"
+   ],
+   "src": 0
+  },
+  "投保體檢": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司此項填不適用"
+   ],
+   "src": 0
+  }
+ }
+}

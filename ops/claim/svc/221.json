@@ -1,0 +1,187 @@
+{
+ "co": "221",
+ "name": "第一金人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "售後服務Q&A（契約變更）",
+   "u": "https://www.firstlife.com.tw/FirstWeb/resource/Service/InsuranceQA/InsuranceChanges.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單服務－終止契約",
+   "u": "https://www.firstlife.com.tw/FirstWeb/resource/Service/Insurance/TerminateContract.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "服務Q&A－保費繳納",
+   "u": "https://www.firstlife.com.tw/FirstWeb/resource/Service/InsuranceQA/Renewalpayment.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單服務－保單借款及借款利率",
+   "u": "https://www.firstlife.com.tw/FirstWeb/LoansRate",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "服務Q&A－保單借款",
+   "u": "https://www.firstlife.com.tw/FirstWeb/resource/Service/InsuranceQA/Insuranceloan.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保費繳納－金融機構／郵局",
+   "u": "https://www.firstlife.com.tw/FirstWeb/resource/Service/Renewal/Financial/PostOffice.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保費繳納－自行繳費",
+   "u": "https://www.firstlife.com.tw/FirstWeb/resource/Service/Renewal/SelfPay.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保費繳納－信用卡",
+   "u": "https://www.firstlife.com.tw/FirstWeb/resource/Service/Renewal/CreditCard.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保險契約內容變更申請書(B)",
+   "u": "https://www.firstlife.com.tw/FirstWeb/file/DOCUMENT/4991",
+   "upd": "115/04/01",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "投保人須知",
+   "u": "https://www.firstlife.com.tw/FirstWeb/file/DOCUMENT/10388",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "保險契約內容變更申請書－(B)（含復效）",
+   "u": "https://www.firstlife.com.tw/FirstWeb/file/DOCUMENT/4991"
+  },
+  {
+   "t": "保險單借款合約書（外幣保單專用）",
+   "u": "https://www.firstlife.com.tw/FirstWeb/file/DOCUMENT/4997"
+  },
+  {
+   "t": "表單下載頁（本次抓取顯示錯誤）",
+   "u": "https://www.firstlife.com.tw/FirstWeb/formDownload/detail_708.html"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網Q&A只寫：要保人提出並經被保險人同意，保險事故發生前可隨時書面通知公司。",
+    "年金、失能、醫療保險金受益人不接受指定或變更。",
+    "沒寫應備文件與送件方式；表單下載頁 https://www.firstlife.com.tw/FirstWeb/formDownload/detail_708.html 顯示錯誤，需瀏覽器人工補。"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "改聯絡地址：填「保險契約基本資料變更申請書」寄回保戶服務部"
+   ],
+   "notes": [
+    "官網Q&A只寫地址變更；姓名、電話、Email 的文件未寫。",
+    "官網未寫可否線上辦。"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "完成",
+   "docs": [
+    "停效6個月內：免附可保性證明",
+    "停效超過6個月：附健康聲明書，通常還要體檢",
+    "「保險契約內容變更申請書(B)」（復效欄位為停效6個月以上者使用）"
+   ],
+   "notes": [
+    "停效日起2年內可申請，超過不能復效。",
+    "14歲以下可免體檢，但核保仍可要求。",
+    "傳統壽險要補繳欠費（扣除停效期間危險保費）及墊繳本息。",
+    "投資型、萬能壽險至少繳一期保費並足以支應欠繳扣除額。",
+    "繳費後翌日零時起恢復效力。"
+   ],
+   "src": 0
+  },
+  "解約": {
+   "st": "完成",
+   "docs": [
+    "保險單正本",
+    "「契約撤銷／終止契約申請書」",
+    "要保人身分證影本（公司戶附負責人身分證，必要時加營業執照）",
+    "委託代辦另附代辦人身分證影本"
+   ],
+   "notes": [
+    "申請書向業務員或客服專線0800-001-110索取。",
+    "申請書有塗改，要保人要在塗改處簽章。",
+    "投資型以文件送達總公司起受理，下午3點後算次一工作日。"
+   ],
+   "src": 1
+  },
+  "補發保單": {
+   "st": "完成",
+   "docs": [
+    "基本資料變更申請書"
+   ],
+   "notes": [
+    "工本費每份100元。"
+   ],
+   "src": 0
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "金融機構／郵局自動轉帳（繳費授權書，分新台幣版與外幣版）",
+    "信用卡（新台幣保單；VISA、MASTER、AE、JCB）",
+    "自行繳費：第一銀行臨櫃、ATM、網銀／電話語音轉帳、郵局、便利超商"
+   ],
+   "notes": [
+    "一般保單寬限期相關：Q&A寫自應繳日起算65天內繳費不影響效力；投保人須知寫寬限期30天（年／半年繳自催告到達翌日起，月／季繳自應繳日翌日起）。",
+    "投資型：帳戶價值不足扣款，催告到達翌日起30天寬限。",
+    "授權書要在應繳日前一個月10日以前送件；扣款日為6、16、26日，每期最多4次。",
+    "超商單筆上限5萬元，手續費公司負擔；跨行轉帳手續費自付。"
+   ],
+   "src": 2
+  },
+  "保單借款": {
+   "st": "完成",
+   "docs": [
+    "保單借款合約書及重要事項告知書（外幣保單用外幣專用版）",
+    "要保人身分證（Q&A寫新台幣保單附正本、外幣保單附影本）",
+    "委託代辦另附代辦人身分證",
+    "指定匯款附存摺影本"
+   ],
+   "notes": [
+    "要保人與被保險人要同時簽名。",
+    "一份合約書限一張保單。",
+    "台幣保單約3至5個工作天撥款，外幣7至9個工作天。",
+    "自動墊繳中、年金給付期間不能借。",
+    "利率公告頁：https://www.firstlife.com.tw/FirstWeb/LoansRate"
+   ],
+   "src": 3
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網沒找到體檢／免體檢額度規定。",
+    "投保人須知寫：要保書、體檢表及指定醫師詢問事項都要據實說明。",
+    "體檢醫院頁只有受檢注意事項：https://www.firstlife.com.tw/FirstWeb/hospital"
+   ],
+   "src": 9
+  }
+ }
+}

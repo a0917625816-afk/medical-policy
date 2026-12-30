@@ -1,0 +1,124 @@
+{
+ "co": "202",
+ "name": "台灣人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "保服保單資料變更",
+   "u": "https://www.taiwanlife.com/service-changing",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單變更問答",
+   "u": "https://www.taiwanlife.com/service-hotkey-QA-changing",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單終止（解約）問答",
+   "u": "https://www.taiwanlife.com/service-hotkey-QA-other-cancel",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保費繳納問答",
+   "u": "https://www.taiwanlife.com/service-hotkey-QA-insurance-premium/",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單借款（臨櫃辦理）",
+   "u": "https://www.taiwanlife.com/service-insurance-loan-insurance-loan-location",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "契約內容變更表單列表",
+   "u": "https://www.taiwanlife.com/service-hotkey-form-changing"
+  },
+  {
+   "t": "保險契約內容變更申請書（繁式）",
+   "u": "https://www.taiwanlife.com/portal-api/File/895"
+  },
+  {
+   "t": "保險契約內容變更申請書（C式）",
+   "u": "https://www.taiwanlife.com/portal-api/File/918"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
+    "請用瀏覽器人工補：https://www.taiwanlife.com/service-changing-policy/ 與 https://www.taiwanlife.com/portal-api/File/895"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
+    "請用瀏覽器人工補：https://www.taiwanlife.com/service-changing-information/"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
+    "請用瀏覽器人工補：https://www.taiwanlife.com/service-hotkey-QA-changing"
+   ],
+   "src": 1
+  },
+  "解約": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
+    "請用瀏覽器人工補：https://www.taiwanlife.com/service-hotkey-QA-other-cancel"
+   ],
+   "src": 2
+  },
+  "補發保單": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
+    "請用瀏覽器人工補：https://www.taiwanlife.com/service-changing 與 https://www.taiwanlife.com/portal-api/File/895"
+   ],
+   "src": 0
+  },
+  "繳費": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
+    "請用瀏覽器人工補：https://www.taiwanlife.com/service-hotkey-QA-insurance-premium/ 與 https://www.taiwanlife.com/service-payment-cash-transfer-NTD"
+   ],
+   "src": 3
+  },
+  "保單借款": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
+    "請用瀏覽器人工補：https://www.taiwanlife.com/service-insurance-loan-insurance-loan-location 與 https://www.taiwanlife.com/service-insurance-loan-insurance-loan-online"
+   ],
+   "src": 4
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "沒搜尋到可讀的官網體檢或健康告知頁面，且官網目前抓取失敗。"
+   ],
+   "src": 0
+  }
+ }
+}

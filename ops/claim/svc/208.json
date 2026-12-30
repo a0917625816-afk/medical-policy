@@ -1,0 +1,110 @@
+{
+ "co": "208",
+ "name": "新光人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "外來人口新式統一證號資料變更公告",
+   "u": "https://www.skl.com.tw/e13f29ef16.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單變更頁（未讀到）",
+   "u": "https://www.skl.com.tw/ae3dbbc714.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "繳費服務頁（未讀到）",
+   "u": "https://www.skl.com.tw/092da5cb14.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保單借款頁（未讀到）",
+   "u": "https://www.skl.com.tw/19d05eb014.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "表單下載頁（未讀到）",
+   "u": "https://www.skl.com.tw/dff8aa4e14.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "表單下載頁（內容未讀到）",
+   "u": "https://www.skl.com.tw/dff8aa4e14.html"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "新光官網此頁抓取失敗（網站robots規則讀不到），需用瀏覽器人工補：https://www.skl.com.tw/ae3dbbc714.html"
+   ],
+   "src": 1
+  },
+  "基本資料變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "只讀到外來人口換新式統一證號的辦法：填「保險契約內容變更申請書A」親簽附新證號證件影本郵寄任一服務據點，或帶身分證與健保卡臨櫃（https://www.skl.com.tw/e13f29ef16.html）",
+    "地址、電話、姓名、Email變更規定：新光官網此頁抓取失敗（網站robots規則讀不到），需用瀏覽器人工補：https://www.skl.com.tw/ae3dbbc714.html"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "新光官網此頁抓取失敗（網站robots規則讀不到），需用瀏覽器人工補：https://www.skl.com.tw/ae3dbbc714.html"
+   ],
+   "src": 1
+  },
+  "解約": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "新光官網此頁抓取失敗（網站robots規則讀不到），需用瀏覽器人工補：https://www.skl.com.tw/ae3dbbc714.html"
+   ],
+   "src": 1
+  },
+  "補發保單": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "新光官網此頁抓取失敗（網站robots規則讀不到），需用瀏覽器人工補：https://www.skl.com.tw/ae3dbbc714.html"
+   ],
+   "src": 1
+  },
+  "繳費": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "新光官網此頁抓取失敗（網站robots規則讀不到），需用瀏覽器人工補：https://www.skl.com.tw/092da5cb14.html"
+   ],
+   "src": 2
+  },
+  "保單借款": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "新光官網此頁抓取失敗（網站robots規則讀不到），需用瀏覽器人工補：https://www.skl.com.tw/19d05eb014.html"
+   ],
+   "src": 3
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "本次沒找到新光公開的投保體檢規定頁"
+   ],
+   "src": 1
+  }
+ }
+}

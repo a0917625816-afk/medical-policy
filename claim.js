@@ -2,6 +2,19 @@
 (function(){
 "use strict";
 const TYPES=["住院","手術","癌症","意外","重大傷病","身故"];
+const SV=["受益人變更","基本資料變更","復效","解約","補發保單","繳費","保單借款","投保體檢"];
+const isSv=t=>SV.includes(t);
+const lab=t=>isSv(t)?t:t+"理賠";
+const SVSYN={
+  "受益人變更":["改受益人","變更受益人","受益人變更","換受益人","加受益人","新增受益人","受益人怎麼改","受益人更改"],
+  "基本資料變更":["改地址","地址變更","變更地址","換地址","改電話","電話變更","改名","姓名變更","改姓名","基本資料","通訊地址","改email","改信箱","搬家"],
+  "復效":["復效","停效","恢復效力","失效"],
+  "解約":["解約","終止契約","退保","不保了","不想保"],
+  "補發保單":["補發","保單遺失","保單不見","弄丟","遺失"],
+  "繳費":["繳費","扣款","刷卡","寬限期","繳保費","保費怎麼繳","轉帳","超商繳"],
+  "保單借款":["保單借款","保單貸款","借款","借錢","還款","保貸"],
+  "投保體檢":["體檢","免體檢","核保","健康告知","告知事項"]
+};
 const SYN={
   "住院":["住院","日額","實支","實支實付","醫療險","病房"],
   "手術":["手術","開刀","門診手術","刀"],
@@ -27,9 +40,12 @@ function findTypes(q){ let x=q.replace(/(沒有?|未|不用|無)住院/g,"").rep
   let ts=hit.sort((a,b)=>a[1]-b[1]).map(h=>h[0]);
   if(/(沒有?|未|不用|無)住院/.test(q)&&!ts.includes("意外")&&/骨折|車禍|受傷|摔|意外/.test(q)) ts.unshift("意外");
   if(ts.includes("重大傷病")&&ts.length>1&&!/重大傷病|重大疾病|重疾|特定傷病/.test(x)) ts=ts.filter(t=>t!=="重大傷病");
+  const sv=[]; for(const t of SV){ let pos=-1; for(const k of SVSYN[t]){ const i=x.indexOf(nz(k)); if(i>=0&&(pos<0||i<pos)) pos=i; } if(pos>=0) sv.push([t,pos]); }
+  if(!sv.length&&!ts.length&&x.includes("受益人")) sv.push(["受益人變更",0]);
+  if(sv.length){ const names=sv.sort((a,b)=>a[1]-b[1]).map(h=>h[0]); if(names.includes("補發保單")||names.includes("解約")||names.includes("復效")||names.includes("保單借款")) ts=ts.filter(t=>t!=="意外"&&t!=="身故"); ts=names.concat(ts.filter(t=>!(t==="身故"&&names.includes("受益人變更")))); }
   return ts.slice(0,3); }
 /* 小助手不回答的問題 */
-const OOS=[[/會不會賠|賠不賠|會賠嗎|可以賠|能不能賠|賠多少|理賠金額|可以申請嗎|能申請嗎/,"能不能理賠、賠多少，要由保險公司依保單條款審核，這裡不判斷。"],[/多久|幾天|時效|何時/,"理賠多久下來，各家依案件而定，這裡沒有整理，請向保險公司確認。"],[/解約|退保|保單借款|貸款|保費|繳費|續保|要保|投保|核保/,"這裡只查「申請理賠要準備的文件」，保費、解約、借款等請查其他功能或洽保險公司。"],[/失能|殘廢|長照|長期照顧|看護|豁免|洗腎|失智|生育|住院前|門診(?!手術)/,"失能、長照、豁免保費等理賠目前還沒有整理，請向保險公司確認。"]];
+const OOS=[[/會不會賠|賠不賠|會賠嗎|可以賠|能不能賠|賠多少|理賠金額|可以申請嗎|能申請嗎/,"能不能理賠、賠多少，要由保險公司依保單條款審核，這裡不判斷。"],[/多久|幾天|時效|何時/,"理賠多久下來，各家依案件而定，這裡沒有整理，請向保險公司確認。"],[/保費多少|多少錢|試算|續保/,"保費試算請到商品頁或「我的客戶」；這裡查的是理賠文件、保單服務和商品。"],[/失能|殘廢|長照|長期照顧|看護|豁免|洗腎|失智|生育|住院前|門診(?!手術)/,"失能、長照、豁免保費等理賠目前還沒有整理，請向保險公司確認。"]];
 function oos(q){ return OOS.filter(([re])=>re.test(q)).map(x=>x[1]); }
 function findCo(q){
   const hit=new Map(), hm={}; const add=(c,w,m)=>{ if(!DB.co[c]) return; if(DB.co[c].same) c=DB.co[c].same; if(w>(hit.get(c)||0)){ hit.set(c,w); hm[c]=m; } };
@@ -44,60 +60,72 @@ function findCo(q){
   return arr;
 }
 function leftover(q){ let x=q; for(const c of codes()){ const o=DB.co[c]; for(const nm of [o.n].concat(o.aka||[])){ const f=nz(nm); x=x.split(f).join(""); const st=f.replace(/(人壽|產物保險|產物|產險|保險|\(.*?\)|（.*?）)/g,""); if(st.length>=2) x=x.split(st).join(""); } }
-  for(const k in NICK) x=x.split(nz(k)).join(""); for(const t of TYPES) for(const k of SYN[t]) x=x.split(nz(k)).join("");
+  for(const k in NICK) x=x.split(nz(k)).join(""); for(const t of TYPES) for(const k of SYN[t]) x=x.split(nz(k)).join(""); for(const t of SV) for(const k of SVSYN[t]) x=x.split(nz(k)).join(""); x=x.replace(/受益人|變更|怎麼辦|怎麼改|辦理|流程|可以|方式/g,"");
   return x.replace(/人壽|壽險|產險|產物|保險|公司|理賠|申請|文件|資料|準備|需要|什麼|甚麼|怎麼|如何|要|的|了|嗎|呢|請問|客戶|我|他|她|阿公|阿嬤|爸爸|媽媽|先生|太太|保單|有|在|是|跟|和|與|，|,|。|？|\?|！|!|、|：|:/g,""); }
 function guess(q){ const sc=codes().map(c=>{ const n=nz(DB.co[c].n).replace(/人壽|產物|保險/g,""); let k=0; for(const ch of new Set(q)) if(n.includes(ch)) k++; return [c,k/Math.max(2,n.length)]; }).filter(x=>x[1]>=0.3).sort((a,b)=>b[1]-a[1]); return sc.slice(0,5).map(x=>x[0]); }
 function logMiss(q,why){ try{ const a=JSON.parse(localStorage.getItem(LOGK)||"[]"); a.push({q:String(q).slice(0,60),why,at:new Date().toISOString().slice(0,16)}); localStorage.setItem(LOGK,JSON.stringify(a.slice(-200))); }catch(e){} }
-function srcOf(o,x){ return (o.src||[])[x.s||0]||(o.src||[])[0]||null; }
+function cell(o,t){ return (isSv(t)?(o.sv||{})[t]:o.ty[t])||{st:"待補",d:[],n:[]}; }
+function srcOf(o,x,t){ const a=(t&&isSv(t)?o.ssrc:o.src)||[]; return a[x.s||0]||a[0]||null; }
 /* 給客戶的訊息不放內部備註 */
 function goodUrl(u){ return u&&u.length<110&&!/%[0-9A-F]{2}/i.test(u); }
 function lineText(o,t,x,from){
   const old=from||((o.aka||[]).find(a=>a!==o.n&&/三商美邦人壽|康健人壽|中國人壽/.test(a)&&!/（|\(/.test(a))||"").replace(/（.*?）|\(.*?\)/g,"");
-  const L=[`【${o.n}${old?`（原${old.replace(/^原/,"")}${from?"保單":""}）`:""}｜${t}理賠 要準備的文件】`]; x.d.forEach((d,i)=>L.push(`${i+1}. ${d}`));
-  L.push("","・實際可能另需其他文件，以保險公司通知為準。");
-  const f=(o.forms||[]).find(f=>goodUrl(f.u)); const s0=srcOf(o,x); if(f) L.push(`・${f.t}：${f.u}`); else if(s0&&goodUrl(s0.u)) L.push(`・官網說明：${s0.u}`);
+  const L=[`【${o.n}${old?`（原${old.replace(/^原/,"")}${from?"保單":""}）`:""}｜${isSv(t)?t:t+"理賠 要準備的文件"}】`]; x.d.forEach((d,i)=>L.push(`${i+1}. ${d}`));
+  L.push("",isSv(t)?"・實際辦理方式以保險公司通知為準。":"・實際可能另需其他文件，以保險公司通知為準。");
+  const f=((isSv(t)?o.sforms:o.forms)||[]).find(f=>goodUrl(f.u)); const s0=srcOf(o,x,t); if(f) L.push(`・${f.t}：${f.u}`); else if(s0&&goodUrl(s0.u)) L.push(`・官網說明：${s0.u}`);
   if(o.tel) L.push(`・${o.n}客服：${o.tel}`);
-  L.push("",`※ 依保險公司官網整理（${o.chk||DB.at} 查證）。是否給付及應備文件，以保險公司公告及保單條款為準。`); return L.join("\n");
+  L.push("",`※ 依保險公司官網整理（${o.chk||DB.at} 查證）。${isSv(t)?"實際規定":"是否給付及應備文件"}，以保險公司公告及保單條款為準。`); return L.join("\n");
 }
-const TECH=/抓取|robots|讀不到|讀取|本次|工具|人工|打不開|開不了|對照表|待確認|查不到|無法/;
+const TECH=/https?:|抓取|robots|讀不到|讀取|本次|工具|人工|打不開|開不了|對照表|待確認|查不到|無法/;
 async function copy(t){ try{ await navigator.clipboard.writeText(t); }catch(e){ const a=document.createElement("textarea"); a.value=t; a.style.cssText="position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(_){} a.remove(); } say("已複製，可以貼到 LINE"); }
 function telHTML(o){ return o.tel?`<a class="cb-tel" href="tel:${esc(o.tel.replace(/[^\d+]/g,""))}">☎ ${esc(o.n)}客服 ${esc(o.tel)}</a>`:`<span class="cb-tel off">客服電話：官網尚未查到</span>`; }
-function formsHTML(o){ return (o.forms||[]).slice(0,3).map(f=>`<a href="${esc(f.u)}" target="_blank" rel="noopener">📄 ${esc(f.t)}</a>`).join(""); }
+function formsHTML(o,t){ return ((t&&isSv(t)?o.sforms:o.forms)||[]).slice(0,3).map(f=>`<a href="${esc(f.u)}" target="_blank" rel="noopener">📄 ${esc(f.t)}</a>`).join(""); }
 function answerHTML(c,t,from){
   const o=co(c); if(!o) return "";
   if(o.succ){ const sc=codes().find(k=>DB.co[k].n===o.succ||(DB.co[k].aka||[]).includes(o.succ));
-    let h=`<div class="cb-card cb-succ"><p class="cb-warn"><b>${esc(o.n)}</b> 已由 <b>${esc(o.succ)}</b> 承接，理賠請向${esc(o.succ)}申請。${o.ss?` <a href="${esc(o.ss)}" target="_blank" rel="noopener">官方依據</a>`:""}</p>${sc&&t?"":telHTML(sc?co(sc):o)}</div>`;
+    let h=`<div class="cb-card cb-succ"><p class="cb-warn"><b>${esc(o.n)}</b> 已由 <b>${esc(o.succ)}</b> 承接，${t&&isSv(t)?"保單服務":"理賠"}請向${esc(o.succ)}${t&&isSv(t)?"辦理":"申請"}。${o.ss?` <a href="${esc(o.ss)}" target="_blank" rel="noopener">官方依據</a>`:""}</p>${sc&&t?"":telHTML(sc?co(sc):o)}</div>`;
     if(sc) h+=answerHTML(sc,t,o.n); return h; }
   if(!t) return overviewHTML(c);
-  const x=o.ty[t]||{st:"待補",d:[],n:[]}; const s=srcOf(o,x);
+  const x=cell(o,t); const s=srcOf(o,x,t);
+  if(x.st==="不適用") return `<div class="cb-card"><h4>${esc(o.n)}｜${esc(t)}</h4><p>這家公司沒有這項業務（${esc((x.n||[])[0]||"不適用")}）。</p>${telHTML(o)}</div>${typeBar(c,t)}`;
   if(x.st!=="完成"){ logMiss(`${o.n} ${t}`,"待補");
-    return `<div class="cb-card"><h4>${esc(o.n)}｜${t}</h4><p class="cb-warn">這一項目前<b>沒有資料</b>：保險公司官網還查不到明確的應備文件，我們不用別家的資料代替。</p>${(x.n||[]).filter(n=>!TECH.test(n)).slice(0,2).map(n=>`<p class="cb-fine">${esc(n)}</p>`).join("")}<p>請直接向保險公司確認：</p>${telHTML(o)}<div class="cb-links">${formsHTML(o)}</div><p class="cb-fine">已記下這個問題，之後補上。</p></div>${typeBar(c,t)}`; }
+    return `<div class="cb-card"><h4>${esc(o.n)}｜${t}</h4><p class="cb-warn">這一項目前<b>沒有資料</b>：保險公司官網還查不到明確的${isSv(t)?"說明":"應備文件"}，我們不用別家的資料代替。</p>${(x.n||[]).filter(n=>!TECH.test(n)).slice(0,2).map(n=>`<p class="cb-fine">${esc(n)}</p>`).join("")}<p>請直接向保險公司確認：</p>${telHTML(o)}<div class="cb-links">${formsHTML(o,t)}</div><p class="cb-fine">已記下這個問題，之後補上。</p></div>${typeBar(c,t)}`; }
   const txt=lineText(o,t,x,from); const aka=(o.aka||[]).filter(a=>!/（|\(/.test(a)&&a!==o.n&&/三商美邦人壽|台新人壽|康健人壽|中國人壽/.test(a)).slice(0,1);
-  return `<div class="cb-card" data-line="${esc(txt)}"><h4>${esc(o.n)}｜${t}理賠${from?`<small>（${esc(from)}保單適用）</small>`:aka.length?`<small>（原 ${esc(aka.join("、"))}）</small>`:""}</h4>
+  return `<div class="cb-card" data-line="${esc(txt)}"><h4>${esc(o.n)}｜${lab(t)}${from?`<small>（${esc(from)}保單適用）</small>`:aka.length?`<small>（原 ${esc(aka.join("、"))}）</small>`:""}</h4>
     ${x.lim?`<p class="cb-warn">依特定商品的條款整理，其他商品請對照保單條款。</p>`:""}
-    <p class="cb-h">要準備的文件</p><ol class="cb-docs">${x.d.map(d=>`<li>${esc(d)}</li>`).join("")}</ol>
+    <p class="cb-h">${t==="繳費"?"可以怎麼繳":isSv(t)?"怎麼辦、要準備什麼":"要準備的文件"}</p><ol class="cb-docs">${x.d.map(d=>`<li>${esc(d)}</li>`).join("")}</ol>
     <button type="button" class="cb-copy" data-copy>複製成 LINE 訊息</button>
     ${(x.n||[]).length?`<p class="cb-h">注意事項（給業務員看，不會複製給客戶）</p><ul class="cb-notes">${x.n.slice(0,6).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}
-    <div class="cb-links">${formsHTML(o)}</div>${telHTML(o)}
+    <div class="cb-links">${formsHTML(o,t)}</div>${telHTML(o)}
     <p class="cb-src">出處：${s&&s.u?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t||"保險公司官網")}</a>`:"保險公司官網"}${s&&s.upd?`（官方文件日期 ${esc(s.upd)}）`:""}・查證日 ${esc(o.chk||DB.at)}</p>
-    <p class="cb-dis">本工具只整理「要準備什麼」，不判斷會不會賠；一切以保險公司公告及保單條款為準。</p>
+    <p class="cb-dis">${isSv(t)?"本工具只整理官網公開的辦理方式；實際以保險公司公告及保單條款為準。":"本工具只整理「要準備什麼」，不判斷會不會賠；一切以保險公司公告及保單條款為準。"}</p>
 </div>${typeBar(c,t)}`;
 }
-function typeBar(c,cur){ const o=co(c); return `<div class="cb-types" data-co="${c}">${TYPES.map(t=>{ const st=o.succ?"":(o.ty[t]||{}).st; return `<button type="button" data-ty="${t}" aria-pressed="${t===cur}" class="${st==="完成"?"":"na"}">${t}</button>`; }).join("")}</div>`; }
-function overviewHTML(c){ const o=co(c); return `<div class="cb-card"><h4>${esc(o.n)}</h4><p>要查哪一種理賠？</p>${telHTML(o)}<div class="cb-links">${formsHTML(o)}</div></div>${typeBar(c,null)}`; }
+function typeBar(c,cur){ const o=co(c); const row=(L,cls)=>`<div class="cb-types ${cls}" data-co="${c}">${L.map(t=>{ const st=o.succ?"":cell(o,t).st; return `<button type="button" data-ty="${t}" aria-pressed="${t===cur}" class="${st==="完成"?"":"na"}">${t.replace("基本資料變更","改地址電話").replace("受益人變更","改受益人")}</button>`; }).join("")}</div>`; return `<p class="cb-h cb-rowh">理賠文件</p>${row(TYPES,"")}<p class="cb-h cb-rowh">保單服務</p>${row(SV,"sv")}`; }
+function overviewHTML(c){ const o=co(c); return `<div class="cb-card"><h4>${esc(o.n)}</h4><p>要查哪一項？</p>${telHTML(o)}<div class="cb-links">${formsHTML(o)}</div></div>${typeBar(c,null)}`; }
 function pickHTML(list,t,msg){ return `<div class="cb-card"><p>${esc(msg)}</p><div class="cb-pick">${list.map(c=>`<button type="button" data-pick="${c}">${esc(co(c).n)}</button>`).join("")}</div></div>`; }
 function allCoHTML(t){ const life=codes().filter(c=>DB.co[c].k==="壽"&&!DB.co[c].succ), prop=codes().filter(c=>DB.co[c].k==="產"&&!DB.co[c].succ), old=codes().filter(c=>DB.co[c].succ);
   const g=(n,a)=>`<p class="cb-h">${n}</p><div class="cb-pick">${a.map(c=>`<button type="button" data-pick="${c}">${esc(DB.co[c].n)}</button>`).join("")}</div>`;
-  return `<div class="cb-card"><p>${t?`要查哪一家的「${t}」理賠？`:"選保險公司："}</p>${g("壽險",life)}${g("產險",prop)}${g("已停業／已合併",old)}</div>`; }
+  return `<div class="cb-card"><p>${t?`要查哪一家的「${lab(t)}」？`:"選保險公司："}</p>${g("壽險",life)}${g("產險",prop)}${g("已停業／已合併",old)}</div>`; }
+/* 查商品：用網站已載入的商品清單（P），點了直接開那一張 */
+function prodFind(raw,c){ let L; try{ L=P; }catch(e){ return null; } if(!L||!L.length) return null;
+  const norm=typeof cnDig==="function"?cnDig:(x=>x); const toks=String(raw).trim().toLowerCase().split(/\s+/).map(t=>norm(t)).filter(t=>t.length>=2||/^[a-z0-9]{2,}$/i.test(t)); if(!toks.length) return [];
+  const hit=L.filter(p=>(!c||p.co===c)&&toks.every(t=>p.key.includes(t)));
+  const exact=t=>p=>p.codes.some(k=>k.toLowerCase()===t)?0:1; hit.sort((a,b)=>exact(toks[0])(a)-exact(toks[0])(b)||(a.e?1:0)-(b.e?1:0)||a.name.length-b.name.length);
+  return hit; }
+function prodHTML(raw,c){ const hit=prodFind(raw,c); if(!hit||!hit.length) return "";
+  const coN=k=>{ try{ return (DB.co[k]||{}).n||CO[k]||k; }catch(e){ return k; } };
+  return `<div class="cb-card"><p class="cb-h">找到 ${hit.length} 張商品${hit.length>8?"，先列 8 張（再多打幾個字可以縮小）":""}</p><div class="cb-prod">${hit.slice(0,8).map(p=>`<a href="#p${p.i}" data-prod><b>${esc(p.name)}</b><small>${esc(coN(p.co))}${p.codes.length?"・"+esc(p.codes.slice(0,2).join(" ")):""}・${p.e?"停售":"現售"}</small></a>`).join("")}</div><p class="cb-fine">點一下會開這張商品的條款重點、保費和理賠項目。</p></div>`; }
 function show(h){ const b=$("#cb-out"); b.innerHTML=h; b.scrollTop=0; }
 function done(){ const i=$("#cb-q"); if(!i) return; if(matchMedia("(max-width:600px)").matches) i.blur(); else { try{ i.select(); }catch(e){} } }
 function run(raw){
-  const q0=String(raw||"").trim(); if(!q0) return; if(q0.length>80){ show(`<div class="cb-card"><p class="cb-warn">請只輸入「保險公司＋理賠種類」，例如：富邦 住院。</p></div>`); return; }
+  const q0=String(raw||"").trim(); if(!q0) return; if(q0.length>80){ show(`<div class="cb-card"><p class="cb-warn">請只輸入「保險公司＋要查的事」，例如：富邦 住院、國泰 改受益人。</p></div>`); return; }
   if(hasPII(q0)){ $("#cb-q").value=""; show(`<div class="cb-card"><p class="cb-warn"><b>請不要輸入客戶的身分證字號、電話或保單號碼。</b></p><p>這裡只需要「保險公司＋理賠種類」，例如：富邦 住院。</p></div>`); return; }
   const q=nz(q0); const ts=findTypes(q); const cs=findCo(q); const out=oos(q); const rest=leftover(q);
   const pre=out.map(m=>`<p class="cb-warn cb-oos">${esc(m)}</p>`).join("");
   const multi=h=>ts.length>1?`<p class="cb-fine cb-last">這個情況可能同時要申請 ${ts.map(t=>`「${t}」`).join("、")}，都列在下面。</p>`+h:h;
   const answers=c=>ts.length?multi(ts.map(t=>answerHTML(c,t)).join("")):answerHTML(c,null);
+  if(!ts.length&&!out.length){ const cOnly=cs.length&&!cs[0].amb?cs[0].c:null; const restRaw=rest.replace(/[^a-z0-9\u4e00-\u9fff]/gi,""); if(!cs.length||restRaw.length>=2){ const ph=prodHTML(cOnly?restRaw:q0,cOnly)||(!cs.length?"":prodHTML(q0,null)); if(ph){ show(ph+(cOnly?typeBar(cOnly,null):"")); if(cOnly) ST.co=cOnly; done(); return; } } }
   if(cs.length){ const top=cs.filter(x=>x.amb||x.w>=cs[0].w-1&&x.w>=cs[0].w*0.9).map(x=>x.c);
     const m0=cs[0].m||""; const distinct=[cs[0].c].concat(cs.slice(1).filter(x=>x.m&&x.b>=2&&!m0.includes(x.m)&&!x.m.includes(m0)&&![...x.m].some(ch=>m0.includes(ch)&&q.indexOf(x.m)<q.indexOf(m0)+m0.length&&q.indexOf(m0)<q.indexOf(x.m)+x.m.length)).map(x=>x.c));
     if(cs[0].amb||(top.length>1&&top.some(c=>DB.co[c].k!==DB.co[top[0]].k))){ ST.ty=ts[0]||null; ST.co=null; show(pre+pickHTML(top.slice(0,4),ST.ty,"是哪一家？")); done(); return; }
@@ -107,13 +135,14 @@ function run(raw){
   /* 沒認出公司：只有「單打理賠種類」才沿用上一家 */
   if(ts.length&&rest.length<=1&&!out.length){ ST.ty=ts[0]; let last=null; try{last=localStorage.getItem(LASTK);}catch(e){} if(last&&DB.co[last]){ ST.co=last; show(`<p class="cb-warn cb-last">沒有寫公司，以下是上次查的「<b>${esc(co(last).n)}</b>」。<button type="button" class="cb-lk" data-all>換一家</button></p>`+answers(last)); } else show(allCoHTML(ST.ty)); done(); return; }
   ST.co=null; ST.ty=ts[0]||null;
-  if(out.length&&!ts.length){ show(`<div class="cb-card">${pre}<p>可以查的是六種理賠的應備文件：住院、手術、癌症、意外、重大傷病、身故。</p></div>`); done(); return; }
+  if(out.length&&!ts.length){ show(`<div class="cb-card">${pre}<p>可以查：六種理賠的應備文件、保單服務（改受益人、改地址電話、復效、解約、補發、繳費、借款、體檢），也可以直接打商品名稱或代號。</p></div>`); done(); return; }
   const g=guess(rest||q); logMiss(q0.slice(0,30),"認不出公司");
-  show(`<div class="cb-card">${pre}<p class="cb-warn">認不出是哪一家保險公司${ts.length?`（理賠種類：${ts.join("、")}）`:""}。</p>${g.length?`<p>是不是這幾家？</p><div class="cb-pick">${g.map(c=>`<button type="button" data-pick="${c}">${esc(DB.co[c].n)}</button>`).join("")}</div>`:`<p>這家公司可能沒有收錄。</p>`}<button type="button" class="cb-lk" data-all>看全部保險公司</button></div>`); done();
+  show(`<div class="cb-card">${pre}<p class="cb-warn">${ts.length?`認不出是哪一家保險公司（要查：${ts.join("、")}）。`:"找不到這家保險公司，也找不到這個商品名稱或代號。"}</p>${g.length?`<p>是不是這幾家？</p><div class="cb-pick">${g.map(c=>`<button type="button" data-pick="${c}">${esc(DB.co[c].n)}</button>`).join("")}</div>`:`<p>這家公司可能沒有收錄。</p>`}<button type="button" class="cb-lk" data-all>看全部保險公司</button></div>`); done();
 }
 const CSS=`#cb{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 24px));height:min(900px,calc(100dvh - 24px));z-index:2147482000;display:flex;flex-direction:column;background:var(--surface,#fff);color:var(--ink,#3a2a1c);border:1px solid var(--line,#e6d9c4);border-radius:22px;box-shadow:0 18px 50px -12px rgba(0,0,0,.45);overflow:hidden;font-family:inherit}
 #cb[hidden]{display:none}#cb *{box-sizing:border-box}
 #cb .cb-hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--soft,#fbefdc);border-bottom:1px solid var(--line,#e6d9c4)}#cb .cb-hd img{width:40px;height:40px;flex:none}#cb .cb-hd b{font-size:1.08rem;display:block;line-height:1.2}#cb .cb-hd small{color:var(--muted,#7d6b55);font-size:.78rem}#cb .cb-x{margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:1.5rem;cursor:pointer;flex:none}
+#cb .cb-tabs{display:flex;gap:6px;padding:0 12px 8px}#cb .cb-tabs button{flex:1;min-height:40px;border-radius:999px;border:1.5px solid var(--line,#d9c9ae);background:transparent;color:inherit;font:inherit;font-size:.92rem;cursor:pointer}#cb .cb-tabs button[aria-pressed=true]{background:var(--accent,#e8853a);color:var(--accent-ink,#fff);border-color:transparent;font-weight:700}#cb .cb-quick.sv,#cb .cb-types.sv{grid-template-columns:repeat(4,1fr)}#cb .cb-quick.sv button,#cb .cb-types.sv button{font-size:.82rem}#cb .cb-quick[hidden]{display:none}#cb .cb-ptip{display:block;margin:0;padding:0 14px 10px;font-size:.86rem;color:var(--muted,#7d6b55)}#cb .cb-rowh{margin:10px 2px 4px}#cb .cb-prod{display:grid;gap:6px}#cb .cb-prod a{display:block;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#e6d9c4);text-decoration:none;color:inherit;min-height:44px}#cb .cb-prod a small{display:block;color:var(--muted,#7d6b55);font-size:.8rem}
 #cb .cb-pii{margin:0;padding:6px 12px;font-size:.8rem;background:#fff4d6;color:#7a4b00;border-bottom:1px solid var(--line,#e6d9c4)}
 #cb .cb-in{display:flex;gap:8px;padding:10px 12px 6px}#cb .cb-in input{flex:1;min-width:0;height:46px;border-radius:14px;border:1.5px solid var(--line,#d9c9ae);padding:0 14px;font:inherit;font-size:1rem;background:var(--surface,#fff);color:inherit}#cb .cb-in button{height:46px;padding:0 16px;border-radius:14px;border:0;background:var(--accent,#e8853a);color:var(--accent-ink,#fff);font:inherit;font-weight:700;cursor:pointer;flex:none}
 #cb .cb-quick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 12px 10px}#cb .cb-quick button,#cb .cb-types button{min-height:42px;border-radius:12px;border:1px solid var(--line,#d9c9ae);background:var(--surface,#fff);color:inherit;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;padding:0 2px;white-space:nowrap}
@@ -130,17 +159,22 @@ const CSS=`#cb{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bot
 @media print{#cb{display:none!important}}`;
 function build(){
   const st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);
-  const d=document.createElement("section"); d.id="cb"; d.setAttribute("role","dialog"); d.setAttribute("aria-label","理賠小助手"); d.hidden=true;
-  d.innerHTML=`<div class="cb-hd"><img src="claim-bot.webp" alt=""><div><b>理賠小助手</b><small>查申請理賠要準備的文件</small></div><button type="button" class="cb-x" aria-label="關閉">×</button></div>
+  const d=document.createElement("section"); d.id="cb"; d.setAttribute("role","dialog"); d.setAttribute("aria-label","業務小助手"); d.hidden=true;
+  d.innerHTML=`<div class="cb-hd"><img src="claim-bot.webp" alt=""><div><b>業務小助手</b><small>理賠文件・保單服務・查商品</small></div><button type="button" class="cb-x" aria-label="關閉">×</button></div>
   <p class="cb-pii">⚠ 請勿輸入客戶姓名、身分證字號、電話等個資</p>
-  <form class="cb-in" autocomplete="off"><input id="cb-q" type="search" enterkeyhint="search" placeholder="例如：富邦 住院" aria-label="輸入保險公司和理賠種類"><button type="submit">查</button></form>
-  <div class="cb-quick">${TYPES.map(t=>`<button type="button" data-q="${t}">${t}</button>`).join("")}</div>
+  <form class="cb-in" autocomplete="off"><input id="cb-q" type="search" enterkeyhint="search" placeholder="富邦 住院／國泰 改受益人／HSV" aria-label="輸入保險公司和要查的事，或商品名稱、代號"><button type="submit">查</button></form>
+  <div class="cb-tabs" role="tablist"><button type="button" data-tab="c" aria-pressed="true">理賠文件</button><button type="button" data-tab="s" aria-pressed="false">保單服務</button><button type="button" data-tab="p" aria-pressed="false">查商品</button></div>
+  <div class="cb-quick" data-g="c">${TYPES.map(t=>`<button type="button" data-q="${t}">${t}</button>`).join("")}</div>
+  <div class="cb-quick sv" data-g="s" hidden>${SV.map(t=>`<button type="button" data-q="${t}">${t.replace("基本資料變更","改地址電話").replace("受益人變更","改受益人")}</button>`).join("")}</div>
+  <p class="cb-quick cb-ptip" data-g="p" hidden>在上面打商品名稱或代號（例如 HSV、真安心），會列出本站的商品，點了直接看條款重點、保費和理賠項目。</p>
   <div id="cb-out"></div>
   <div class="cb-ft"><span id="cb-at"></span><a href="claim-progress.html" target="_blank" rel="noopener">各家資料進度</a></div>`;
   document.body.appendChild(d);
   $(".cb-x",d).addEventListener("click",()=>{ d.hidden=true; });
   $("form",d).addEventListener("submit",e=>{ e.preventDefault(); run($("#cb-q").value); });
   d.addEventListener("click",e=>{
+    const tb=e.target.closest("[data-tab]"); if(tb){ d.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b===tb)); d.querySelectorAll("[data-g]").forEach(g=>g.hidden=g.dataset.g!==tb.dataset.tab); if(tb.dataset.tab==="p"){ $("#cb-q").focus(); } return; }
+    if(e.target.closest("[data-prod]")){ if(matchMedia("(max-width:900px)").matches) d.hidden=true; return; }
     const q=e.target.closest("[data-q]"); if(q){ const t=q.dataset.q; ST.ty=t; $("#cb-q").value=""; if(ST.co){ show(answerHTML(ST.co,t)); } else show(allCoHTML(t)); return; }
     const ty=e.target.closest("[data-ty]"); if(ty){ ST.co=ty.parentNode.dataset.co; ST.ty=ty.dataset.ty; show(answerHTML(ST.co,ST.ty)); return; }
     const pk=e.target.closest("[data-pick]"); if(pk){ ST.co=pk.dataset.pick; $("#cb-q").value=""; try{localStorage.setItem(LASTK,ST.co);}catch(_){} show(answerHTML(ST.co,ST.ty)); return; }

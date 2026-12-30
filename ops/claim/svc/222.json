@@ -1,0 +1,105 @@
+{
+ "co": "222",
+ "name": "合作金庫人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "表單下載－契約變更（抓取失敗）",
+   "u": "https://my.tcb-life.com.tw/download/insurance-change",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "契約變更服務頁（抓取失敗）",
+   "u": "https://my.tcb-life.com.tw/services/insuranceChange/112",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "表單下載－繳費服務（僅搜尋到）",
+   "u": "https://my.tcb-life.com.tw/download/payment",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "表單下載－契約變更",
+   "u": "https://my.tcb-life.com.tw/download/insurance-change"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
+    "需用瀏覽器開 https://my.tcb-life.com.tw/download/insurance-change 與 https://my.tcb-life.com.tw/services/insuranceChange/112 人工補。"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
+    "需用瀏覽器開 https://my.tcb-life.com.tw/download/insurance-change 與 https://my.tcb-life.com.tw/services/insuranceChange/112 人工補。"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
+    "需用瀏覽器開 https://my.tcb-life.com.tw/download/insurance-change 與 https://my.tcb-life.com.tw/services/insuranceChange/112 人工補。"
+   ],
+   "src": 0
+  },
+  "解約": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
+    "需用瀏覽器開 https://my.tcb-life.com.tw/download/insurance-change 與 https://my.tcb-life.com.tw/services/insuranceChange/112 人工補。"
+   ],
+   "src": 0
+  },
+  "補發保單": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
+    "需用瀏覽器開 https://my.tcb-life.com.tw/download/insurance-change 與 https://my.tcb-life.com.tw/services/insuranceChange/112 人工補。"
+   ],
+   "src": 0
+  },
+  "繳費": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
+    "需用瀏覽器開 https://my.tcb-life.com.tw/download/payment 及授權書人工補。"
+   ],
+   "src": 2
+  },
+  "保單借款": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
+    "需用瀏覽器開借款合約書 https://my.tcb-life.com.tw/api/assets/1b59b285-2d77-4109-bb9f-2309b3f9d62e 人工補。"
+   ],
+   "src": 0
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
+    "沒有搜尋到體檢額度規定頁。"
+   ],
+   "src": 0
+  }
+ }
+}

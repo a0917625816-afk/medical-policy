@@ -1,0 +1,153 @@
+{
+ "co": "105",
+ "name": "富邦產物",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "個人保險批改申請書（簡式，個傷個健適用）",
+   "u": "https://www.fubon.com/insurance/home/download/file/insurance_02/CP2_endorse.pdf",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "線上服務一覽表",
+   "u": "https://www.fubon.com/insurance/b2c/content/online_service/index.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "網路投保常見問題",
+   "u": "https://www.fubon.com/insurance/b2c/content/main/qanda/index.html",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "繳費方式查詢（富邦產險網投網站）",
+   "u": "https://b2c.518fb.com/FubonCMS/page/16",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "保險費信用卡簽帳單",
+   "u": "https://www.fubon.com/insurance/home/download/file/other/credit_card.pdf",
+   "upd": "109.11.10",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "綜合保單（個人保險）批改申請書（個人綜合險、家庭傷害險）",
+   "u": "https://www.fubon.com/insurance/home/download/file/insurance_02/CP_endorse.pdf",
+   "upd": "",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "個人保險批改申請書（簡式）",
+   "u": "https://www.fubon.com/insurance/home/download/file/insurance_02/CP2_endorse.pdf"
+  },
+  {
+   "t": "綜合保單（個人保險）批改申請書",
+   "u": "https://www.fubon.com/insurance/home/download/file/insurance_02/CP_endorse.pdf"
+  },
+  {
+   "t": "保險費信用卡簽帳單",
+   "u": "https://www.fubon.com/insurance/home/download/file/other/credit_card.pdf"
+  },
+  {
+   "t": "線上保單批改",
+   "u": "https://b2c.518fb.com/FubonEC/service_edit_result.jsp"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "簡式批改申請書（個傷個健適用）沒有受益人欄位：https://www.fubon.com/insurance/home/download/file/insurance_02/CP2_endorse.pdf",
+    "綜合保單批改申請書只在家庭傷害險成員名冊內有身故受益人欄位，未寫個人傷害險變更受益人的文件規定：https://www.fubon.com/insurance/home/download/file/insurance_02/CP_endorse.pdf"
+   ],
+   "src": 5
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "線上保單批改可改：通訊地址、聯絡電話、手機、Email（見線上服務一覽表）",
+    "紙本：填個人保險批改申請書（簡式），可改要保人或被保險人資料、住所與通訊地址"
+   ],
+   "notes": [
+    "要保人（或法定代理人）及被保險人簽章",
+    "線上批改網址：https://b2c.518fb.com/FubonEC/service_edit_result.jsp",
+    "常見問題另寫：可下載批改申請書簽名後郵寄到服務據點"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司沒有保單復效業務"
+   ],
+   "src": 0
+  },
+  "解約": {
+   "st": "完成",
+   "docs": [
+    "填個人保險批改申請書（簡式），勾保單註銷或退保",
+    "勾選已閱讀「終止契約重要事項告知書」",
+    "退費選匯款建議附存摺影本；保單或收據遺失要簽切結書"
+   ],
+   "notes": [
+    "要保人（或法定代理人）及被保險人簽章",
+    "公司收到書面通知時生效",
+    "可能無法全額退還保費；退保後再投保要重新告知、等待期重算",
+    "現金退費代扣千分之四印花稅；支票郵寄郵資從退保費扣"
+   ],
+   "src": 0
+  },
+  "補發保單": {
+   "st": "完成",
+   "docs": [
+    "紙本：投保隔日起可到分支機構申請補發，帶相關證件（常見問題）",
+    "批改申請書（簡式）可勾補發或換發保單、收據並註明份數；遺失要簽切結書",
+    "電子保單：保戶會員服務區下載，開啟密碼是要保人身分證字號"
+   ],
+   "notes": [
+    "費用官網未查到"
+   ],
+   "src": 2
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "超商條碼或紙本繳費單：7-11、全家、OK、萊爾富",
+    "金融機構櫃台：台北富邦、郵局、彰銀、華銀、台企銀、農業金庫",
+    "ATM 轉帳（銀行代號 012，帳號依繳款單）",
+    "金融帳戶繳費、LINE Pay",
+    "信用卡：填保險費信用卡簽帳單交業務員（來源 5）"
+   ],
+   "notes": [
+    "超商代收限 5 萬元以下",
+    "信用卡持卡人簽名要同卡背、要保人簽章要同要保書；非要保人或被保險人持卡要附關係證明",
+    "網路投保只收信用卡",
+    "寬限期天數官網未查到"
+   ],
+   "src": 3
+  },
+  "保單借款": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司沒有保單借款業務"
+   ],
+   "src": 0
+  },
+  "投保體檢": {
+   "st": "不適用",
+   "docs": [],
+   "notes": [
+    "產險公司此項填不適用"
+   ],
+   "src": 0
+  }
+ }
+}

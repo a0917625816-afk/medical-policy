@@ -1,0 +1,164 @@
+{
+ "co": "257",
+ "name": "友邦人壽",
+ "checked": "2026-12-30",
+ "src": [
+  {
+   "t": "保單變更",
+   "u": "https://www.aia.com.tw/zh-tw/help-and-support/customer-support/warranty-change",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "契約內容變更申請書",
+   "u": "https://www.aia.com.tw/content/dam/tw-wise/zh-tw/help-and-support/customer-support/docs/20241230/%E5%A5%91%E7%B4%84%E5%85%A7%E5%AE%B9%E8%AE%8A%E6%9B%B4%E7%94%B3%E8%AB%8B%E6%9B%B8-%E7%B6%B2%E8%B7%AF%E7%89%88-114%2007%E7%89%88.pdf.coredownload.inline.pdf",
+   "upd": "114.07版",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "繳費資訊",
+   "u": "https://www.aia.com.tw/zh-tw/help-and-support/customer-support/pay-information",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "代收保費機構及代收條件",
+   "u": "https://www.aia.com.tw/content/dam/tw-wise/zh-tw/about-aia/info-declaration/docs/%E4%BB%A3%E6%94%B6%E4%BF%9D%E8%B2%BB%E6%A9%9F%E6%A7%8B%E5%8F%8A%E4%BB%A3%E6%94%B6%E6%A2%9D%E4%BB%B61_3_2.pdf.coredownload.inline.pdf",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "友醫靠定期保險條款",
+   "u": "https://www.aia.com.tw/content/dam/tw-wise/zh-tw/our-products/medical/docs/tnc_nahc.pdf",
+   "upd": "",
+   "checked": "2026-12-30"
+  },
+  {
+   "t": "健康告知暨聲明書",
+   "u": "https://www.aia.com.tw/content/dam/tw-wise/zh-tw/help-and-support/customer-support/docs/%E5%81%A5%E5%BA%B7%E5%91%8A%E7%9F%A5%E6%9A%A8%E8%81%B2%E6%98%8E%E6%9B%B8.pdf.coredownload.inline.pdf",
+   "upd": "115.01版",
+   "checked": "2026-12-30"
+  }
+ ],
+ "forms": [
+  {
+   "t": "契約內容變更申請書（網路版）",
+   "u": "https://www.aia.com.tw/content/dam/tw-wise/zh-tw/help-and-support/customer-support/docs/20241230/%E5%A5%91%E7%B4%84%E5%85%A7%E5%AE%B9%E8%AE%8A%E6%9B%B4%E7%94%B3%E8%AB%8B%E6%9B%B8-%E7%B6%B2%E8%B7%AF%E7%89%88-114%2007%E7%89%88.pdf.coredownload.inline.pdf"
+  },
+  {
+   "t": "健康告知暨聲明書",
+   "u": "https://www.aia.com.tw/content/dam/tw-wise/zh-tw/help-and-support/customer-support/docs/%E5%81%A5%E5%BA%B7%E5%91%8A%E7%9F%A5%E6%9A%A8%E8%81%B2%E6%98%8E%E6%9B%B8.pdf.coredownload.inline.pdf"
+  },
+  {
+   "t": "保單借款合約書（台幣／外幣）",
+   "u": "https://www.aia.com.tw/zh-tw/help-and-support/customer-support/download-document"
+  },
+  {
+   "t": "友邦人壽保險費付款授權書",
+   "u": "https://www.aia.com.tw/zh-tw/help-and-support/customer-support/download-document"
+  }
+ ],
+ "topics": {
+  "受益人變更": {
+   "st": "完成",
+   "docs": [
+    "契約內容變更申請書（需要分期給付時加附約定書）",
+    "填受益人姓名、身分證號、生日、國籍、與被保險人關係、聯絡方式、分配方式（均分／順位／比例）"
+   ],
+   "notes": [
+    "要保人和被保險人都要簽名，簽名樣式要和公司留存的一致",
+    "郵寄、交業務員或到客服中心辦理",
+    "比例加總要100%，否則改平均分配",
+    "身故受益人不是配偶、直系血親或法定繼承人時要寫原因"
+   ],
+   "src": 0
+  },
+  "基本資料變更": {
+   "st": "完成",
+   "docs": [
+    "地址、電話、Email：線上就能辦，不用紙本",
+    "姓名、身分證號、生日：契約內容變更申請書＋身分證正反面影本"
+   ],
+   "notes": [
+    "地址電話Email也可打 0800-012-666、郵寄、交業務員或到客服中心",
+    "姓名、身分證號、生日只能郵寄、交業務員或到客服中心；改姓名要簽變更前後兩種姓名"
+   ],
+   "src": 0
+  },
+  "復效": {
+   "st": "完成",
+   "docs": [
+    "契約內容變更申請書",
+    "停效超過6個月另附健康告知暨聲明書"
+   ],
+   "notes": [
+    "停效日起2年內申請，保險期間屆滿後不能申請（依友醫靠定期保險條款）",
+    "停效超過6個月，公司可能要求自行提供體檢報告",
+    "停效期間發生的事故不賠",
+    "郵寄、交業務員或到客服中心"
+   ],
+   "src": 0
+  },
+  "解約": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "保單變更頁和表單下載頁都沒列主約解約的申請書、應備文件和簽名規定",
+    "條款只寫要保人須書面通知，公司收到通知翌日零時生效（友醫靠定期保險）",
+    "待人工查：https://www.aia.com.tw/zh-tw/help-and-support/customer-support/download-document 或客服 0800-012-666"
+   ],
+   "src": 4
+  },
+  "補發保單": {
+   "st": "完成",
+   "docs": [
+    "勾選「申請補發保險單」",
+    "工本費每份新台幣100元"
+   ],
+   "notes": [
+    "可打 0800-012-666 或在保戶會員專區線上辦（出處：保單變更頁）",
+    "原保單作廢"
+   ],
+   "src": 1
+  },
+  "繳費": {
+   "st": "完成",
+   "docs": [
+    "郵政劃撥（台幣保單，用有條碼的繳費通知單）",
+    "超商：7-11、全家、萊爾富、OK、美廉社（超過2萬元不適用）",
+    "ATM 轉帳或臨櫃匯款（一次限繳一張保單）",
+    "信用卡：國內發行 VISA、MASTER、JCB、AE",
+    "金融機構自動轉帳：紙本授權書，或保戶會員專區線上授權（限台幣續期）",
+    "外幣保單：全額匯款到指定外匯帳戶"
+   ],
+   "notes": [
+    "信用卡、紙本轉帳授權要在應繳費日前7個工作天辦",
+    "投資型只有基本保險費可刷卡",
+    "寬限期（依友醫靠定期保險條款）：年繳、半年繳為催告到達翌日起30日；月繳、季繳為交付日翌日起30日；其他商品看各自條款"
+   ],
+   "src": 2
+  },
+  "保單借款": {
+   "st": "完成",
+   "docs": [
+    "保單借款合約書（台幣或外幣版）",
+    "要保人身分證正反面影本",
+    "外幣保單加附外匯存摺影本"
+   ],
+   "notes": [
+    "線上、郵寄、交業務員或到客服中心",
+    "利率與額度公告：https://www.aia.com.tw/content/dam/tw-wise/zh-tw/help-and-support/customer-support/docs/%E5%AE%98%E7%B6%B2-%E6%9B%B4%E6%8F%9B%E4%BF%9D%E5%96%AE%E5%80%9F%E6%AC%BEPDF.FIEL%20202610081.pdf"
+   ],
+   "src": 0
+  },
+  "投保體檢": {
+   "st": "待補",
+   "docs": [],
+   "notes": [
+    "官網沒查到體檢／免體檢額度規定",
+    "健康告知暨聲明書注意事項：背頁簽名欄要簽名；深色筆正楷，不收鉛筆、擦擦筆；塗改由被保險人簽認（第2頁重要事項告知處由要保人簽認）"
+   ],
+   "src": 5
+  }
+ }
+}
