@@ -7,17 +7,16 @@ const TIPS=["不要只寫一個人：受益人若比被保險人早走或同時�
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const C1="#D9662B", C2="#F6D2BF", INK="#4A2B17", MUT="#8A6A55", BG="#FFF8EE", CARD="#FFFFFF";
 /* 頭貼：依關係畫簡單的臉（不用照片，傳給客戶沒有隱私問題） */
-function isFem(name,rel,insF,idx){ const n=String(name||""); if(/太太|媽|母|女|妹|姊|姐|奶|嬤|婆|小姐|美|芳|玲|婷|雅|惠|珍|娟|萍|麗|慧|淑/.test(n)) return true; if(/先生|爸|父|公|哥|弟|兒|爺|伯|叔|雄|豪|強|明|志|偉|傑/.test(n)) return false; if(rel==="本人") return insF; if(rel==="配偶") return !insF; let h=0; for(const ch of n) h=(h*31+ch.charCodeAt(0))%997; return h%2===1; }
+function isFem(name,rel,insF,idx){ const n=String(name||""); if(/太太|媽|母|女|妹|姊|姐|奶|嬤|婆|小姐|美|芳|玲|婷|雅|惠|珍|娟|萍|麗|慧|淑/.test(n)) return true; if(/先生|爸|父|公|哥|弟|兒|爺|伯|叔|雄|豪|強|明|志|偉|傑|寶|翔|宏|凱|軒|宇/.test(n)) return false; if(rel==="本人") return insF; if(rel==="配偶") return !insF; let h=0; for(const ch of n) h=(h*31+ch.charCodeAt(0))%997; return h%2===1; }
 function face(cx,cy,r,rel,idx,fem){
   if(/法定繼承人/.test(rel)) return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FDEFDC"/><circle cx="${cx-9}" cy="${cy-4}" r="7" fill="#E8B58F"/><circle cx="${cx+9}" cy="${cy-4}" r="7" fill="#E8B58F"/><circle cx="${cx}" cy="${cy+1}" r="8" fill="#D9662B"/><path d="M${cx-16} ${cy+20} q16 -16 32 0" fill="#D9662B"/>`;
   const kid=/子女|孫/.test(rel), old=/父母|祖/.test(rel);
   const skin="#FBD9B9", hair=old?"#B9B2AA":"#5B3A26", shirt=["#E8853A","#5BA890","#E0A33A","#7C8FD6","#D97B93"][idx%5];
   const k=r/30; let h=`<clipPath id="fc${cx}_${cy}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FDEFDC"/><g clip-path="url(#fc${cx}_${cy})">`;
   h+=`<ellipse cx="${cx}" cy="${cy+r*1.05}" rx="${r*0.95}" ry="${r*0.55}" fill="${shirt}"/>`;
-  if(fem) h+=`<ellipse cx="${cx}" cy="${cy-2*k}" rx="${17*k}" ry="${19*k}" fill="${hair}"/>`;
+  if(fem) h+=`<path d="M${cx-16*k} ${cy-3*k} Q${cx-17*k} ${cy-22*k} ${cx} ${cy-22*k} Q${cx+17*k} ${cy-22*k} ${cx+16*k} ${cy-3*k} L${cx+18*k} ${cy+21*k} Q${cx+12*k} ${cy+25*k} ${cx+9*k} ${cy+13*k} L${cx-9*k} ${cy+13*k} Q${cx-12*k} ${cy+25*k} ${cx-18*k} ${cy+21*k}Z" fill="${hair}"/>`;
   h+=`<circle cx="${cx}" cy="${cy-1*k}" r="${(kid?13:12.5)*k}" fill="${skin}"/>`;
   h+=fem?`<path d="M${cx-13*k} ${cy-5*k} Q${cx} ${cy-22*k} ${cx+13*k} ${cy-5*k} Q${cx} ${cy-13*k} ${cx-13*k} ${cy-5*k}Z" fill="${hair}"/>`:`<path d="M${cx-13*k} ${cy-4*k} Q${cx-10*k} ${cy-19*k} ${cx+2*k} ${cy-15*k} Q${cx+13*k} ${cy-17*k} ${cx+13*k} ${cy-4*k} Q${cx} ${cy-11*k} ${cx-13*k} ${cy-4*k}Z" fill="${hair}"/>`;
-  if(kid&&fem) h+=`<circle cx="${cx-14*k}" cy="${cy-9*k}" r="${4.5*k}" fill="${hair}"/><circle cx="${cx+14*k}" cy="${cy-9*k}" r="${4.5*k}" fill="${hair}"/>`;
   h+=`<circle cx="${cx-4.5*k}" cy="${cy}" r="${1.5*k}" fill="${INK}"/><circle cx="${cx+4.5*k}" cy="${cy}" r="${1.5*k}" fill="${INK}"/><path d="M${cx-4*k} ${cy+5*k} Q${cx} ${cy+9*k} ${cx+4*k} ${cy+5*k}" stroke="${INK}" stroke-width="${1.3*k}" fill="none" stroke-linecap="round"/>`;
   if(kid) h+=`<circle cx="${cx-8*k}" cy="${cy+4*k}" r="${2.4*k}" fill="#F7B7A3"/><circle cx="${cx+8*k}" cy="${cy+4*k}" r="${2.4*k}" fill="#F7B7A3"/>`;
   if(old&&!fem) h+=`<path d="M${cx-8*k} ${cy-1*k} h${6*k} M${cx+2*k} ${cy-1*k} h${6*k}" stroke="${INK}" stroke-width="${1*k}"/>`;
