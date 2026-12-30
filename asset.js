@@ -12,7 +12,7 @@ let FX={...FXD}; try{ Object.assign(FX,JSON.parse(localStorage.getItem(FXK))||{}
 const fxSave=()=>{ try{ localStorage.setItem(FXK,JSON.stringify(FX)); }catch(e){} };
 const REL=["本人","配偶","子女","父母","兄弟姊妹","祖父母","孫子女","法定繼承人","其他"];
 const MODE=["均分","順位","比例"];
-function openTree(p){ if(window.benTree) return benTree.open(p); const sc=document.createElement("script"); sc.src="bentree.js?b="+(typeof BUILD!=="undefined"?BUILD:Date.now()); sc.onload=()=>benTree.open(p); document.head.appendChild(sc); }
+function openTree(p){ const sv=()=>{ try{ save(); }catch(e){} }; if(window.benTree) return benTree.open(p,sv); const sc=document.createElement("script"); sc.src="bentree.js?b="+(typeof BUILD!=="undefined"?BUILD:Date.now()); sc.onload=()=>benTree.open(p,sv); document.head.appendChild(sc); }
 const BEN=[["death","身故受益人"],["mat","滿期受益人"],["live","生存受益人"]];
 const STAT=["正常","繳清","減額繳清","展期","停效"];
 const nowROC=()=>new Date().getFullYear()-1911;

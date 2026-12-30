@@ -7,7 +7,7 @@ const TIPS=["不要只寫一個人：受益人若比被保險人早走或同時�
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const C1="#D9662B", C2="#F6D2BF", INK="#4A2B17", MUT="#8A6A55", BG="#FFF8EE", CARD="#FFFFFF";
 /* 頭貼：依關係畫簡單的臉（不用照片，傳給客戶沒有隱私問題） */
-function isFem(name,rel,insF,idx){ const n=String(name||""); if(/太太|媽|母|女|妹|姊|姐|奶|嬤|婆|小姐|美|芳|玲|婷|雅|惠|珍|娟|萍|麗|慧|淑/.test(n)) return true; if(/先生|爸|父|公|哥|弟|兒|爺|伯|叔|雄|豪|強|明|志|偉|傑/.test(n)) return false; if(rel==="本人") return insF; if(rel==="配偶") return !insF; return idx%2===1; }
+function isFem(name,rel,insF,idx){ const n=String(name||""); if(/太太|媽|母|女|妹|姊|姐|奶|嬤|婆|小姐|美|芳|玲|婷|雅|惠|珍|娟|萍|麗|慧|淑/.test(n)) return true; if(/先生|爸|父|公|哥|弟|兒|爺|伯|叔|雄|豪|強|明|志|偉|傑/.test(n)) return false; if(rel==="本人") return insF; if(rel==="配偶") return !insF; let h=0; for(const ch of n) h=(h*31+ch.charCodeAt(0))%997; return h%2===1; }
 function face(cx,cy,r,rel,idx,fem){
   if(/法定繼承人/.test(rel)) return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FDEFDC"/><circle cx="${cx-9}" cy="${cy-4}" r="7" fill="#E8B58F"/><circle cx="${cx+9}" cy="${cy-4}" r="7" fill="#E8B58F"/><circle cx="${cx}" cy="${cy+1}" r="8" fill="#D9662B"/><path d="M${cx-16} ${cy+20} q16 -16 32 0" fill="#D9662B"/>`;
   const kid=/子女|孫/.test(rel), old=/父母|祖/.test(rel);
@@ -31,13 +31,13 @@ const short=s=>{ s=String(s||""); return s.length>7?s.slice(0,6)+"…":s; };
 function svgOf(p,withGood){ const W=720, F='font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif"'; let y=0, b="";
   b+=`<text x="40" y="62" font-size="34" font-weight="700" fill="${INK}" ${F}>受益人關係圖</text><text x="40" y="96" font-size="19" fill="${MUT}" ${F}>${esc(short2(p.name||"保單",26))}${p.co?"・"+esc(p.co):""}</text>`; y=120;
   const ins=p.ins||p.own||"被保險人"; let any=false; const insF=p.sex==="女";
-  for(const [k,t,sub] of GROUPS){ const S=share((p.ben||{})[k]||[]); if(!S.length) continue; any=true;
+  for(const [k,t,sub] of GROUPS){ const S0=(p.ben||{})[k]||[]; const S=share(S0); if(!S.length) continue; any=true;
     const per=Math.min(4,S.length), rows=Math.ceil(S.length/per), gh=250+rows*170; b+=`<rect x="24" y="${y}" width="${W-48}" height="${gh}" rx="24" fill="${CARD}" stroke="#EADBC6"/>`;
     b+=`<text x="48" y="${y+40}" font-size="23" font-weight="700" fill="${C1}" ${F}>${t}</text><text x="${W-48}" y="${y+40}" font-size="17" fill="${MUT}" text-anchor="end" ${F}>${sub}</text>`;
-    const cx=W/2, cy=y+100; b+=face(cx,cy,36,"本人",0,isFem(ins,"本人",insF,0))+`<circle cx="${cx}" cy="${cy}" r="36" fill="none" stroke="${C1}" stroke-width="4"/><text x="${cx}" y="${cy+62}" font-size="21" font-weight="700" fill="${INK}" text-anchor="middle" ${F}>${esc(short(ins))}</text><text x="${cx}" y="${cy+86}" font-size="16" fill="${MUT}" text-anchor="middle" ${F}>被保險人</text>`;
+    const cx=W/2, cy=y+100; b+=`<g data-bt="${k}:ins" style="cursor:pointer">`+face(cx,cy,36,"本人",0,p.insG?p.insG==="f":isFem(ins,"本人",insF,0))+`</g>`+`<circle cx="${cx}" cy="${cy}" r="36" fill="none" stroke="${C1}" stroke-width="4"/><text x="${cx}" y="${cy+62}" font-size="21" font-weight="700" fill="${INK}" text-anchor="middle" ${F}>${esc(short(ins))}</text><text x="${cx}" y="${cy+86}" font-size="16" fill="${MUT}" text-anchor="middle" ${F}>被保險人</text>`;
     const ty=cy+100; for(let r=0;r<rows;r++){ const row=S.slice(r*per,r*per+per), gap=(W-96)/row.length, by=ty+70+r*170; const xs=row.map((_,i)=>48+gap*(i+0.5));
       if(r===0) b+=`<path d="M${cx} ${ty} V${ty+14} M${xs[0]} ${ty+14} H${xs[xs.length-1]} ${xs.map(x=>`M${x} ${ty+14} V${ty+26}`).join(" ")}" stroke="${C1}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-      row.forEach((s,i)=>{ const x=xs[i], idx=r*per+i+1; b+=ring(x,by,30,s.pct,s.dash)+face(x,by,30,s.x.r||"",idx,isFem(s.x.n,s.x.r||"",insF,idx))+`<text x="${x}" y="${by+62}" font-size="20" font-weight="700" fill="${INK}" text-anchor="middle" ${F}>${esc(short(s.x.n))}</text><text x="${x}" y="${by+86}" font-size="17" fill="${MUT}" text-anchor="middle" ${F}>${esc(s.x.r||"")}　<tspan fill="${C1}" font-weight="700">${esc(s.lab)}</tspan></text>`; }); }
+      row.forEach((s,i)=>{ const x=xs[i], idx=r*per+i+1; b+=ring(x,by,30,s.pct,s.dash)+`<g data-bt="${k}:${S0.indexOf(s.x)}" style="cursor:pointer">`+face(x,by,30,s.x.r||"",idx,s.x.g?s.x.g==="f":isFem(s.x.n,s.x.r||"",insF,idx))+`</g>`+`<text x="${x}" y="${by+62}" font-size="20" font-weight="700" fill="${INK}" text-anchor="middle" ${F}>${esc(short(s.x.n))}</text><text x="${x}" y="${by+86}" font-size="17" fill="${MUT}" text-anchor="middle" ${F}>${esc(s.x.r||"")}　<tspan fill="${C1}" font-weight="700">${esc(s.lab)}</tspan></text>`; }); }
     y+=gh+18; }
   if(!any){ b+=`<rect x="24" y="${y}" width="${W-48}" height="110" rx="24" fill="${CARD}" stroke="#EADBC6"/><text x="${W/2}" y="${y+64}" font-size="21" fill="${MUT}" text-anchor="middle" ${F}>這張保單還沒有填受益人</text>`; y+=128; }
   if(withGood){ const lines=[]; GOOD.forEach((g,i)=>{ const [h,t]=g.split("："); lines.push({h:`${i+1}. ${h}`}); wrap(t,31).forEach(l=>lines.push({t:l})); }); const gh=70+lines.length*29+44;
@@ -54,12 +54,16 @@ const CSS=`#bt-dlg{border:0;padding:0;border-radius:22px;width:min(760px,calc(10
 #bt-dlg .bt-act{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid var(--line,#e6d9c4)}#bt-dlg .bt-act button{flex:1 1 150px;min-height:46px;border-radius:14px;border:1.5px solid var(--line,#d9c9ae);background:var(--surface,#fff);color:inherit;font:inherit;font-weight:700;cursor:pointer}#bt-dlg .bt-act .pri{background:var(--accent,#e8853a);color:var(--accent-ink,#fff);border-color:transparent}
 #bt-dlg label.bt-ck{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.95rem}#bt-dlg label.bt-ck input{width:22px;height:22px}
 #bt-dlg details{margin-top:10px;border:1px solid var(--line,#e6d9c4);border-radius:14px;padding:0 12px;background:var(--soft,#fbefdc)}#bt-dlg summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer}#bt-dlg details ul{margin:0 0 12px;padding-left:1.2em}#bt-dlg details li{margin:6px 0;line-height:1.6}#bt-dlg .bt-msg{font-size:.9rem;color:var(--muted,#7d6b55);margin:6px 0 0;min-height:1.2em}`;
-let CUR=null;
+let CUR=null, SAVE=null;
 function dlg(){ let d=document.getElementById("bt-dlg"); if(d) return d; const st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);
-  d=document.createElement("dialog"); d.id="bt-dlg"; d.innerHTML=`<div class="bt-hd"><b>受益人關係圖</b><button type="button" class="bt-x" aria-label="關閉">×</button></div><div class="bt-bd"><label class="bt-ck"><input type="checkbox" id="bt-good" checked>圖片下方附上「為什麼要把受益人寫清楚」</label><div class="bt-pic" id="bt-pic"></div><details><summary>業務員提醒（只有你看得到，不會出現在圖片裡）</summary><ul>${TIPS.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details><p class="bt-msg" id="bt-msg" aria-live="polite"></p></div><div class="bt-act"><button type="button" class="pri" id="bt-share">傳給客戶</button><button type="button" id="bt-save">存成圖片</button></div>`;
+  d=document.createElement("dialog"); d.id="bt-dlg"; d.innerHTML=`<div class="bt-hd"><b>受益人關係圖</b><button type="button" class="bt-x" aria-label="關閉">×</button></div><div class="bt-bd"><label class="bt-ck"><input type="checkbox" id="bt-good" checked>圖片下方附上「為什麼要把受益人寫清楚」</label><p class="bt-msg" style="margin:0 0 6px">點一下頭貼可以換男生／女生。</p><div class="bt-pic" id="bt-pic"></div><details><summary>業務員提醒（只有你看得到，不會出現在圖片裡）</summary><ul>${TIPS.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details><p class="bt-msg" id="bt-msg" aria-live="polite"></p></div><div class="bt-act"><button type="button" class="pri" id="bt-share">傳給客戶</button><button type="button" id="bt-save">存成圖片</button></div>`;
   document.body.appendChild(d);
   d.querySelector(".bt-x").addEventListener("click",()=>d.close()); d.addEventListener("click",e=>{ if(e.target===d) d.close(); });
   d.querySelector("#bt-good").addEventListener("change",paint);
+  d.querySelector("#bt-pic").addEventListener("click",e=>{ const g=e.target.closest("[data-bt]"); if(!g||!CUR) return; const [k,i]=g.dataset.bt.split(":"); const insF=CUR.sex==="女";
+    if(i==="ins"){ const now=CUR.insG?CUR.insG==="f":isFem(CUR.ins||CUR.own,"本人",insF,0); CUR.insG=now?"m":"f"; }
+    else { const L=(CUR.ben||{})[k]||[], x=L[+i]; if(!x||/法定繼承人/.test(x.r||"")) return; const idx=L.filter(y=>y&&y.n).indexOf(x)+1; const now=x.g?x.g==="f":isFem(x.n,x.r||"",insF,idx); x.g=now?"m":"f"; (CUR.ben[k]||[]).forEach(y=>{ if(y!==x&&y.n===x.n) y.g=x.g; }); ["death","mat","live"].forEach(kk=>((CUR.ben||{})[kk]||[]).forEach(y=>{ if(y.n===x.n) y.g=x.g; })); }
+    paint(); try{ SAVE&&SAVE(); }catch(_){} });
   const msg=t=>{ d.querySelector("#bt-msg").textContent=t; };
   const file=async()=>{ const g=svgOf(CUR,d.querySelector("#bt-good").checked); const b=await toPng(g); return new File([b],"受益人關係圖.png",{type:"image/png"}); };
   const down=f=>{ const u=URL.createObjectURL(f), a=document.createElement("a"); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); };
@@ -67,5 +71,5 @@ function dlg(){ let d=document.getElementById("bt-dlg"); if(d) return d; const s
   d.querySelector("#bt-share").addEventListener("click",async()=>{ try{ const f=await file(); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:"受益人關係圖"}); msg(""); } else { down(f); msg("這台裝置不能直接分享，已先存成圖片，請到 LINE 選這張圖傳給客戶。"); } }catch(e){ if(e&&e.name==="AbortError") return; msg("分享失敗，請改按「存成圖片」。"); } });
   return d; }
 function paint(){ const d=dlg(); d.querySelector("#bt-pic").innerHTML=svgOf(CUR,d.querySelector("#bt-good").checked).svg; }
-window.benTree={open(p){ CUR=p||{}; const d=dlg(); d.querySelector("#bt-msg").textContent=""; paint(); if(!d.open) d.showModal(); d.querySelector(".bt-bd").scrollTop=0; },_svg:svgOf};
+window.benTree={open(p,onSave){ CUR=p||{}; SAVE=onSave||null; const d=dlg(); d.querySelector("#bt-msg").textContent=""; paint(); if(!d.open) d.showModal(); d.querySelector(".bt-bd").scrollTop=0; },_svg:svgOf};
 })();
