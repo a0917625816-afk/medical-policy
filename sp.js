@@ -413,7 +413,7 @@ window.spCatName=t=>SP_CATN[SP_CAT[t]||"hosp"];
 window.spQuick=function(p){
   const q=id=>document.getElementById(id); const sx=document.querySelector('#quote .q-sex [aria-pressed="true"]');
   const ysS=document.querySelector('#quote .q-static'); const y=q("q-y")?q("q-y").value:(ysS&&/年|歲/.test(ysS.textContent)?ysS.textContent.trim():"");
-  const base={s:sx?sx.dataset.s:"男",age:q("q-a")?+q("q-a").value||30:30,amt:q("q-v")?+q("q-v").value||0:0,y,plan:q("q-p")?q("q-p").value:""};
+  const base={s:sx?sx.dataset.s:"男",age:q("q-a")?(q("q-a").value===""?30:+q("q-a").value):30,amt:q("q-v")?+q("q-v").value||0:0,y,plan:q("q-p")?q("q-p").value:""};
   let dlg=document.getElementById("sp-dlg"); if(!dlg){ dlg=document.createElement("dialog"); dlg.id="sp-dlg"; dlg.className="rep-dlg"; document.body.appendChild(dlg); }
   const ag=propAgent();
   dlg.innerHTML=`<form method="dialog" class="rep-form"><h3>產生${esc(SP_CATN[SP_CAT[p.type]||"hosp"])}建議書</h3><p class="fine" style="margin:0">條件：${esc(base.s)}・${base.age} 歲${base.amt?`・保額 ${fmtN(base.amt)}`:""}${base.plan?`・${esc(base.plan)}`:""}${base.y?`・${esc(base.y)}`:""}（要改請先調整上面的試算）</p>

@@ -7,7 +7,7 @@
 const SNAP_API_KEY="snap-api"; const SNAP_MAX=10;
 const SNAP_API_DEF="https://script.google.com/macros/s/AKfycbxP1h9c4mRHy7AV6cRlAaT4wLWQbmEidWMNCVCzpcRYoXXwGAW0Iw7fkpFyna65AKCt1w/exec";  /* 正式中繼站網址（Google Apps Script 網頁應用程式），開通後填入 */
 const snapApi=()=>{ try{ return localStorage.getItem(SNAP_API_KEY)||SNAP_API_DEF; }catch(e){ return SNAP_API_DEF; } };
-let SN={step:1,imgs:[],rows:[],who:{name:"",s:"",birth:"",age:0},cid:""};
+let SN={step:1,imgs:[],rows:[],who:{name:"",s:"",birth:"",age:""},cid:""};
 const $s=q=>document.getElementById(q);
 const PROMPT=`你是台灣保險保單辨識助手。請讀取我附上的保單／建議書照片（可能有多頁），只回傳一段 JSON，不要任何說明文字，不要用程式碼框。
 格式：
@@ -38,7 +38,7 @@ function parseAmt(a){ const s=String(a||"").replace(/,/g,""); const m=s.match(/(
 
 /* ---------- 畫面 ---------- */
 function steps(){ return `<ol class="sn-steps">${["拍照","辨識確認","完成"].map((t,k)=>`<li class="${SN.step>k+1?"done":SN.step===k+1?"on":""}"><b>${SN.step>k+1?"✓":k+1}</b><span>${t}</span></li>`).join("")}</ol>`; }
-function render(){ const box=$s("snap-box"); if(!box) return; if(window.SNAP_PRESET_CID&&typeof KC!=="undefined"){ const c=KC.find(x=>x.id===window.SNAP_PRESET_CID); window.SNAP_PRESET_CID=null; if(c&&SN.step===1&&!SN.imgs.length){ SN.cid=c.id; SN.who.name=c.name||""; SN.who.s=c.s||""; SN.who.age=c.age||0; } } if(typeof P==="undefined"||!P.length){ box.innerHTML=`<p class="fine">資料載入中…</p>`; setTimeout(render,600); return; }
+function render(){ const box=$s("snap-box"); if(!box) return; if(window.SNAP_PRESET_CID&&typeof KC!=="undefined"){ const c=KC.find(x=>x.id===window.SNAP_PRESET_CID); window.SNAP_PRESET_CID=null; if(c&&SN.step===1&&!SN.imgs.length){ SN.cid=c.id; SN.who.name=c.name||""; SN.who.s=c.s||""; SN.who.age=c.age==null?"":c.age; } } if(typeof P==="undefined"||!P.length){ box.innerHTML=`<p class="fine">資料載入中…</p>`; setTimeout(render,600); return; }
   box.innerHTML=`<div class="sn">${steps()}<div class="sn-body">${SN.step===1?v1():SN.step===2?v2():v3()}</div></div>`; bind(); }
 function v1(){ const api=snapApi();
   return `<section class="sn-card sn-cam"><div class="sn-tip">📷 對準<b>保單首頁</b>或<b>契約內容頁</b>（有主約、附約、保額那一頁），可以連拍多頁</div>
@@ -59,7 +59,7 @@ function v2(){ const w=SN.who; const opts=KC.map(c=>`<option value="${c.id}" ${c
     <label>存到<select id="sn-cid"><option value="">＋ 新客戶</option>${opts}</select></label>
     <label>姓名<input id="sn-nm" value="${esc(w.name)}"></label>
     <label>性別<select id="sn-s"><option ${w.s==="男"?"selected":""}>男</option><option ${w.s==="女"?"selected":""}>女</option></select></label>
-    <label>年齡<input id="sn-age" type="number" min="0" max="99" value="${w.age||""}" class="${w.age?"":"warn"}"></label></div>
+    <label>年齡<input id="sn-age" type="number" min="0" max="99" value="${w.age==null?"":w.age}" class="${w.age===""||w.age==null?"warn":""}"></label></div>
    <h4 class="sn-h">📋 辨識結果（共 ${SN.rows.length} 張：主約 ${SN.rows.filter(r=>!/附/.test(r.kind)).length}／附約 ${SN.rows.filter(r=>/附/.test(r.kind)).length}）</h4>
    ${SN.rows.map((r,k)=>{ const c=r.cands[r.sel]; const [cl,ct]=c?conf(c.sc):["lo","找不到"]; const low=r.sure==="low";
     return `<article class="sn-row sn-${r.manual&&c?"hi":cl}"><button type="button" class="kdel sm sn-del" data-del="${k}" aria-label="刪除這一列" title="刪除這一列">✕</button><div class="sn-l"><span class="sn-kind ${/附/.test(r.kind)?"r":"m"}">${/附/.test(r.kind)?"附約":"主約"}</span><b>${esc(r.company||"")}</b>
@@ -82,7 +82,7 @@ function addFiles(fs){ const L=[...fs].slice(0,SNAP_MAX-SN.imgs.length); let lef
   L.forEach(f=>{ const rd=new FileReader(); rd.onload=()=>{ const im=new Image(); im.onload=()=>{ const s=Math.min(1,1600/Math.max(im.width,im.height)); const cv=document.createElement("canvas"); cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s); cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height); SN.imgs.push(cv.toDataURL("image/jpeg",0.85)); if(--left===0) render(); }; im.src=rd.result; }; rd.readAsDataURL(f); }); }
 function load(j){ let o=j; if(typeof j==="string"){ const m=j.match(/\{[\s\S]*\}/); if(!m) throw new Error("找不到結果"); o=JSON.parse(m[0]); }
   const ins=o.insured||{}; const by=+(String(ins.birth||"").match(/(\d{4})/)||[])[1]; const now=new Date();
-  SN.who={name:ins.name||"",s:/女/.test(ins.gender)?"女":"男",birth:ins.birth||"",age:by?now.getFullYear()-by-((now.getMonth()+1)*100+now.getDate()<(+(String(ins.birth).match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/)||[0,0,0])[1])*100+(+(String(ins.birth).match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/)||[0,0,0])[2])?1:0):0};
+  SN.who={name:ins.name||"",s:/女/.test(ins.gender)?"女":"男",birth:ins.birth||"",age:by?now.getFullYear()-by-((now.getMonth()+1)*100+now.getDate()<(+(String(ins.birth).match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/)||[0,0,0])[1])*100+(+(String(ins.birth).match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/)||[0,0,0])[2])?1:0):""};
   SN.rows=(o.policies||[]).map(r=>{ const cands=matchRow(r); return Object.assign({},r,{cands,sel:cands.length?0:-1}); });
   if(!SN.rows.length) throw new Error("結果裡沒有保單"); SN.step=2; render(); }
 /* 用量回報給百寶箱後台（站長看每張照片均價用）；失敗不影響辨識 */
@@ -97,7 +97,7 @@ async function runAI(){ const api=snapApi(); const b=$s("sn-go");
     load(tx); snapLog(SN.imgs.length,u); }
   catch(e){ const m=String(e&&e.message||e); alert("辨識失敗："+(/fetch|network|Load failed|NetworkError/i.test(m)?"連不上辨識服務，請確認網路後再按一次；若一直失敗，可以先回客戶頁改用「＋ 新增保單」或「✎ 自己輸入」。":/timeout|逾時/i.test(m)?"辨識太久沒有回應，請換一張比較清楚的照片再試一次。":m)); b.disabled=false; b.textContent="🤖 開始 AI 辨識"; } }
 function save(){ let c=KC.find(x=>x.id===SN.cid);
-  const nm=($s("sn-nm")||{}).value||SN.who.name, s=($s("sn-s")||{}).value||SN.who.s, age=+(($s("sn-age")||{}).value)||SN.who.age||30;
+  const nm=($s("sn-nm")||{}).value||SN.who.name, s=($s("sn-s")||{}).value||SN.who.s, age=(v=>v===""||v==null||isNaN(+v)?30:+v)($s("sn-age")?$s("sn-age").value:SN.who.age);
   if(!c){ c=kcNew(nm); } c.name=c.name||nm; c.s=s; c.age=age; KCUR=c.id;
   let g=null, n=0, m=0, rr=0;
   for(const r of SN.rows){ if(r.sel<0||!r.cands[r.sel]) continue; const p=P[r.cands[r.sel].i]; const isR=p.form!==0;
@@ -122,10 +122,10 @@ function bind(){
   document.querySelectorAll("#snap-box [data-amt]").forEach(x=>x.onchange=()=>{ SN.rows[+x.dataset.amt].amount=x.value; });
   document.querySelectorAll("#snap-box [data-plan]").forEach(x=>x.onchange=()=>{ SN.rows[+x.dataset.plan].plan=x.value; });
   const cid=$s("sn-cid"); if(cid) cid.onchange=()=>{ SN.cid=cid.value; const c=KC.find(x=>x.id===SN.cid); if(c){ SN.who.name=c.name; SN.who.s=c.s; SN.who.age=c.age; } render(); };
-  ["sn-nm","sn-s","sn-age"].forEach(id=>{ const x=$s(id); if(x) x.onchange=()=>{ SN.who.name=$s("sn-nm").value; SN.who.s=$s("sn-s").value; SN.who.age=+$s("sn-age").value||0; }; });
+  ["sn-nm","sn-s","sn-age"].forEach(id=>{ const x=$s(id); if(x) x.onchange=()=>{ SN.who.name=$s("sn-nm").value; SN.who.s=$s("sn-s").value; SN.who.age=$s("sn-age").value===""?"":+$s("sn-age").value; }; });
   const bk=$s("sn-back"); if(bk) bk.onclick=()=>{ SN.step=1; render(); };
   const sv=$s("sn-save"); if(sv) sv.onclick=save;
-  const ag=$s("sn-again"); if(ag) ag.onclick=()=>{ SN={step:1,imgs:[],rows:[],who:{name:"",s:"",birth:"",age:0},cid:SN.cid}; render(); };
+  const ag=$s("sn-again"); if(ag) ag.onclick=()=>{ SN={step:1,imgs:[],rows:[],who:{name:"",s:"",birth:"",age:""},cid:SN.cid}; render(); };
   document.querySelectorAll("#snap-box [data-rvgo]").forEach(a=>a.onclick=()=>{ try{ RV_PG=a.dataset.rvgo; localStorage.setItem(KEY+":rv-pg",RV_PG); if(SN.cid){ MC_OPEN=SN.cid; MC_TAB="book"; mcSaveOpen(); } }catch(e){} });
 }
 window.renderSnap=render; window.SNAP_LOAD=load; window.SNAP_MATCH=matchRow; window.SNAP_PROMPT=PROMPT;
