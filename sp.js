@@ -66,10 +66,10 @@ async function spData(c,g){
   const rows=c.rows.map((r,k)=>({r,k})).filter(x=>x.r.g===g&&!x.r.cust&&x.r.proj==null&&P[x.r.i]).sort((a,b)=>kForm(a.r)-kForm(b.r));
   const its=[];
   for(const {r} of rows){ const p=P[r.i], n=Math.floor(p.i/200); const X=(await loadShard(n)||{})[p.i]||{}; const R=p.hr?((await loadRate(n))||{})[p.i]:null;
-    const age=kIssueAge(c.age,r,p,c.bd); let st={}; try{ st=mineSt(p,X,R,{s:c.s,age:c.age,rage:age,bd:c.bd,plan:r.plan||"",amt:r.amt||0,y:r.y||"",d:r.d||"",job:c.job||1}).st; }catch(e){}
+    let st={}, age=kIssueAge(c.age,r,p,c.bd); try{ const RC=await rowCalc(c,r); st=RC.st; age=RC.ia; }catch(e){}
     const prem=+r.pa>0?+r.pa:Math.round(st.prem||(st.paid?st.prem0:0)||0); const yv=String(r.y||st.y||""); const ym=yv.match(/(\d+)\s*年/); const yrs=/躉繳/.test(yv)?1:ym?+ym[1]:(st.yrs||0);
-    const ben=(X.ben||[]).filter(b=>b.fc||!(X.ben||[]).some(z=>z.fc)).map(b=>{ const f=benFreq(b); let A=null; try{ A=itemAmount(b,st,f,X.ben); }catch(e){} return {b,f,A:A>0?Math.round(A):null}; });
-    its.push({r,p,X,st,prem,yrs,yv,age,ben,cfg:st.plan||(st.amt>0?(st.unit?st.amt+" 單位":limFmtS(st.amt)):"") }); }
+    const ben=(X.ben||[]).filter(b=>b.fc||!(X.ben||[]).some(z=>z.fc)).map(b=>{ const f=benFreq(b); let A=null; try{ A=itemAmount(b,st,f,X.ben); }catch(e){} return {b,f,st,A:A>0?Math.round(A):null}; });
+    its.push({r,p,X,st,prem,yrs,yv,age,ben,cfg:st.plan||(st.amt>0?(st.unit?st.amt+" 單位":curFix(limFmtS(st.amt),st)):"") }); }
   const main=its[0]; if(!main) return null;
   const cat=SP_CAT[main.p.type]||"hosp";
   const all=its.flatMap(x=>x.ben.map(y=>Object.assign({it:x},y)));
@@ -123,7 +123,7 @@ function spHTML(D,o){
     <h3>繳別換算</h3><div class="sp-card"><table class="sp-t"><tr><th>繳別</th><th class="n">每期保費（約）</th><th class="n">一年合計（約）</th></tr>${fac}</table>
     <p class="sp-note">※ 半年繳、季繳、月繳依一般係數估算，各公司略有不同，以保險公司正式試算為準。月繳首期通常需繳 2 個月。</p></div>`:`<p class="sp-note">這張保單網站沒有費率可試算，請在客戶頁的保單分頁填入「實繳保費」，這裡就會顯示保費與繳別換算。</p>`}${ft("2")}</section>`;
   /* 3 給付保障利益分析 */
-  const benRows=D.its.map(x=>`<h3 class="sp-ph">${esc(x.p.name)}${x.cfg?`<small>${esc(x.cfg)}</small>`:""}</h3><table class="sp-t sp-ben"><tr><th>給付內容</th><th class="n">金額</th><th>說明</th></tr>${x.ben.map(y=>`<tr><td><b>${esc(y.b.cn||y.b.n)}</b></td><td class="n sp-a">${y.A!=null?`${fmtN(y.A)}<i>${spUnit(y.f)}</i>`:`<small>${esc((y.b.r||[]).slice(0,2).join("・")||"依條款")}</small>`}</td><td class="sp-d">${esc(y.b.d||y.b.fd||"")}</td></tr>`).join("")}</table>`).join("");
+  const benRows=D.its.map(x=>`<h3 class="sp-ph">${esc(x.p.name)}${x.cfg?`<small>${esc(x.cfg)}</small>`:""}</h3><table class="sp-t sp-ben"><tr><th>給付內容</th><th class="n">金額</th><th>說明</th></tr>${x.ben.map(y=>`<tr><td><b>${esc(y.b.cn||y.b.n)}</b></td><td class="n sp-a">${y.A!=null?`${fmtN(y.A)}<i>${curFix(spUnit(y.f),x.st)}</i>`:`<small>${esc((y.b.r||[]).slice(0,2).join("・")||"依條款")}</small>`}</td><td class="sp-d">${esc(y.b.d||y.b.fd||"")}</td></tr>`).join("")}</table>`).join("");
   let sched="";
   if(!D.mon&&D.yr){ const A=D.yr.A, Y=D.years; const sub=D.yr.b.sub||[]; const mx=(sub.find(x=>/最高總額/.test(x.n))||{}).m;
     let g=0; if(mx&&Y>1&&mx>Y&&!D.estN){ g=(mx-Y)/(Y*(Y-1)/2); if(!(g>0.0005&&g<0.2)) g=0; }
@@ -145,7 +145,7 @@ function spHTML(D,o){
     ${gu?`<p class="sp-note">※ 保證給付 ${gu} 個月：開始給付後不論被保險人生存與否，至少給付到第 ${gu} 個月（依條款）。</p>`:""}${g?"":`<p class="sp-note">※ 依目前資料以固定金額計算；若條款約定每年遞增，實際金額依條款附表。</p>`}</div>`; }
   /* 正式試算表（照保險公司建議書格式） */
   const code0=c0=>((c0.p.codes||[])[0]||"");
-  const fHead=t=>`<div class="sf-top"><b class="sf-co">${esc(co)}</b><h2>${t}</h2><div class="sf-cur">保單計價幣別：新臺幣</div>
+  const fHead=t=>`<div class="sf-top"><b class="sf-co">${esc(co)}</b><h2>${t}</h2><div class="sf-cur">保單計價幣別：${esc((D.main&&D.main.st&&D.main.st.cur)||"新臺幣")}${D.main&&D.main.st&&D.main.st.cur?"（保費已換算新臺幣）":""}</div>
     <div class="sf-who"><span>主被保險人：<b>${esc(c.name||"")}</b></span><span>性別：${c.s==="女"?"女":"男"}</span><span>保險年齡：${m.age}歲</span><span>職類：${esc(String(c.job||1))}類</span></div></div>`;
   const fFt=k=>`<div class="sf-ft"><p>本建議書非保險契約，詳細商品內容及變更，以投保當時保單條款內容及保險公司核保、保全作業規定為準</p><div><span>第 <i class="pgno"></i> 頁</span><span>試算日：${ds}</span></div></div>`;
   const ftab=D.its.map(x=>`<tr><td>${esc(c.name||"")}</td><td class="l">${esc(x.p.name)}</td><td>${esc(code0(x)||"－")}</td><td>${x.yrs>1?x.yrs+"年":esc(x.yv||"－")}</td><td>年繳</td><td>${esc(x.cfg||"－")}</td><td class="r">${x.prem>0?fmtN(x.prem)+"元":"依公司試算"}</td></tr>`).join("");
@@ -180,7 +180,7 @@ function spHTML(D,o){
   const top=D.its.flatMap(x=>x.ben).filter(y=>y.A).sort((a,b)=>b.A-a.A).slice(0,6);
   const p4=`<section class="sp-pg"><div class="sp-tag">理賠怎麼領</div><h2>萬一發生，錢怎麼來</h2>
     <div class="sp-steps">${steps.slice(0,5).map(s=>`<div><span class="sp-no">${s[0]}</span><small>${s[1]}</small><p>${s[2]}</p></div>`).join("")}</div>
-    <h3>可以領多少</h3><div class="sp-grid">${top.map(y=>`<div class="sp-gc"><small>${esc(y.b.cn||y.b.n)}</small><b>${fmtN(y.A)}</b><i>${spUnit(y.f)}</i></div>`).join("")||`<p class="sp-note">這張保單的給付依條款計算，請見給付明細。</p>`}</div>
+    <h3>可以領多少</h3><div class="sp-grid">${top.map(y=>`<div class="sp-gc"><small>${esc(y.b.cn||y.b.n)}</small><b>${fmtN(y.A)}</b><i>${curFix(spUnit(y.f),y.st)}</i></div>`).join("")||`<p class="sp-note">這張保單的給付依條款計算，請見給付明細。</p>`}</div>
     ${D.facts.length?`<div class="sp-facts">${D.facts.map(f=>`<span><b>${esc(f[0])}</b>${esc(String(f[1]).slice(0,30))}</span>`).join("")}</div>`:""}
     <h3>申請理賠要準備</h3><div class="sp-docs">${(D.cat==="major"?[["📝","理賠申請書","保險公司官網或業務員提供"],["🩺","診斷證明書","載明病名與確診日期"],(D.terms||{}).nhi?["🪪","重大傷病證明正本","由醫院向健保署申請核定"]:["🔬","病理或檢查報告","例如病理切片、心臟超音波、洗腎紀錄"],["🪪","身分證明文件","被保險人與受益人"],["🏦","存摺封面影本","理賠金匯入帳戶"],["⏰","申請時效","知道理賠事由起 2 年內申請"]]:D.cat==="ltc"?[["📝","理賠申請書","保險公司官網或業務員提供"],["🩺","診斷證明書","載明符合長照狀態（生理功能 ADLs 或認知功能 CDR 評估）"],["📋","專科醫師評估資料","例如巴氏量表、CDR 評估報告"],["🪪","身分證明文件","被保險人與受益人"],["🏦","存摺封面影本","理賠金匯入帳戶"],["🔁","定期複查","分期給付期間，保險公司會定期確認仍在長照狀態"]]:[["📝","理賠申請書","保險公司官網或業務員提供"],["🩺","診斷證明書","載明病名、治療或住院期間"],["🧾","醫療費用收據","實支實付項目需要"],["🪪","身分證明文件","被保險人與受益人"],["🏦","存摺封面影本","理賠金匯入帳戶"],["⏰","申請時效","知道理賠事由起 2 年內申請"]]).map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div>
     <p class="sp-note">※ 實際應備文件以保險公司理賠規定為準。</p>${ft("4")}</section>`;

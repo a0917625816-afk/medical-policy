@@ -7,7 +7,7 @@ const F=v=>Math.round(v).toLocaleString("zh-TW");
 const FW=v=>{ const a=Math.abs(v); return a>=1e4?(Math.round(v/1e3)/10).toLocaleString("zh-TW")+" 萬":F(v); };
 const SYM={"台幣":"NT$","美元":"US$","澳幣":"AU$","人民幣":"RMB ","日圓":"JP¥","歐元":"€"};
 const FXK=(typeof KEY!=="undefined"?KEY:"mpe")+":as-fx";
-const FXD={"台幣":1,"美元":32,"澳幣":21,"人民幣":4.4,"日圓":0.21,"歐元":34.5};
+const FXD={"台幣":1,"美元":31,"澳幣":20.5,"人民幣":4.4,"日圓":0.21,"歐元":34.5};
 let FX={...FXD}; try{ Object.assign(FX,JSON.parse(localStorage.getItem(FXK))||{}); }catch(e){}
 const fxSave=()=>{ try{ localStorage.setItem(FXK,JSON.stringify(FX)); }catch(e){} };
 const REL=["本人","配偶","子女","父母","兄弟姊妹","祖父母","孫子女","法定繼承人","其他"];
@@ -17,7 +17,7 @@ const BEN=[["death","身故受益人"],["mat","滿期受益人"],["live","生存
 const STAT=["正常","繳清","減額繳清","展期","停效"];
 const nowROC=()=>new Date().getFullYear()-1911;
 /* 生效日：民國 yyy/mm/dd 或西元 */
-function effY(s){ const m=String(s||"").match(/(\d{2,4})\D+(\d{1,2})(?:\D+(\d{1,2}))?/); if(!m) return null; let y=+m[1]; if(y>1911) y-=1911; return {y,m:+m[2],d:+(m[3]||1)}; }
+function effY(s){ let m=String(s||"").match(/(\d{2,4})\D+(\d{1,2})(?:\D+(\d{1,2}))?/); if(!m){ const q=String(s||"").trim().match(/^(\d{2,3}|(?:19|20)\d{2})(\d{2})(\d{2})$/); if(q) m=q; } if(!m) return null; let y=+m[1]; if(y>1911) y-=1911; return {y,m:+m[2],d:+(m[3]||1)}; }
 function polYearNow(p){ const e=effY(p.eff); if(!e) return 1; const n=new Date(); const pass=(n.getMonth()+1)*100+n.getDate()>=e.m*100+e.d; return Math.max(1,nowROC()-e.y+(pass?1:0)); } /* 用生效月日判斷，還沒到週年日不算下一年度 */
 function paidYears(p){ const py=polYearNow(p), n=Math.max(1,N(p.yrs)||1); if(N(p.paid)>0) return Math.min(n,N(p.paid)); return Math.min(n,py); }
 
@@ -115,7 +115,7 @@ function listHTML(){ const A=C.assets; let tp=0,tg=0,td=0;
    ${cards}<button type="button" class="as-add" data-as-new>＋ 新增儲蓄險</button>
    <p class="as-note">預定利率解約金＝保單保證的解約金（照保單上的解約金表輸入最準）；宣告利率解約金＝依目前宣告利率往後推算，宣告利率每月可能調整，非保證。實際金額以保險公司保單價值準備金及解約金為準。</p>`; }
 
-function blank(){ return {name:"",co:"",id:"",cur:"美元",pr:"",dr:"",dym:"",eff:"",yrs:6,prem:"",sa:"",age:C.age||"",sex:C.s||"男",st:"正常",own:C.name||"",ins:C.name||"",cv:[{t:1,v:""},{t:3,v:""},{t:5,v:""},{t:10,v:""},{t:20,v:""}],ben:{death:[{n:"",r:"配偶",m:"均分",v:""}],mat:[{n:C.name||"",r:"本人",m:"均分",v:""}],live:[{n:C.name||"",r:"本人",m:"均分",v:""}]}}; }
+function blank(){ return {name:"",co:"",id:"",cur:"美元",pr:"",dr:"",dym:"",eff:"",yrs:6,prem:"",sa:"",age:C.age===0||C.age==="0"?0:(C.age||""),sex:C.s||"男",st:"正常",own:C.name||"",ins:C.name||"",cv:[{t:1,v:""},{t:3,v:""},{t:5,v:""},{t:10,v:""},{t:20,v:""}],ben:{death:[{n:"",r:"配偶",m:"均分",v:""}],mat:[{n:C.name||"",r:"本人",m:"均分",v:""}],live:[{n:C.name||"",r:"本人",m:"均分",v:""}]}}; }
 function names(){ const s=new Set([C.name].filter(Boolean)); try{ (KC||[]).forEach(k=>{ if(k.name) s.add(k.name); (k.assets||[]).forEach(a=>BEN.forEach(([b])=>((a.ben||{})[b]||[]).forEach(x=>x.n&&s.add(x.n)))); }); }catch(e){} return [...s]; }
 
 function formHTML(){ const p=EDIT.p; const cur=Object.keys(SYM);
@@ -211,7 +211,7 @@ function polRowHTML(r,k){ const p=(typeof P!=="undefined")&&r.i!=null?P[r.i]:nul
   else if(r.cust){ nm=r.cust.name||"自訂保單"; co=r.cust.co||""; ty="自己輸入"; }
   else if(p){ nm=p.name; co=(typeof CO!=="undefined"&&CO[p.co])||p.co; ty=(typeof TYPE_INFO!=="undefined"&&TYPE_INFO[p.type]?TYPE_INFO[p.type].n:""); }
   else nm="（資料庫找不到）";
-  const pjPl=r.proj!=null&&typeof PROJ!=="undefined"&&PROJ[r.proj]?((PROJ[r.proj].plans||[])[+r.plan||0]||{}).n:""; const meta=[r.proj!=null?pjPl:r.plan,r.amt?F(r.amt)+(r.amt<100?" 單位":" 元"):"",r.y].filter(Boolean).join("・");
+  const pjPl=r.proj!=null&&typeof PROJ!=="undefined"&&PROJ[r.proj]?((PROJ[r.proj].plans||[])[+r.plan||0]||{}).n:""; const meta=[r.proj!=null?pjPl:r.plan,r.amt?F(r.amt)+(r.amt<100?" 單位":" "+((p&&typeof polCur==="function"&&polCur(p)||{u:"元"}).u)):"",r.y].filter(Boolean).join("・");
   return `<div class="cv-pol"><div><b>${E(nm)}</b><small>${E(co)}${ty?`・${E(ty)}`:""}${meta?`・${E(meta)}`:""}</small></div><div class="cv-pp" data-cvp="${k}">${r.pa>0?`<b>${F(r.pa)}</b> 元`:'<span class="as-note">計算中…</span>'}</div></div>`; }
 window.clientView=function(c){ TGT=null; C=c; if(!C.assets) C.assets=[]; const d=dlg(); VIEW="cv"; drawCV(); if(d.tagName==="DIALOG"&&!d.open) d.showModal(); if(typeof savLoad==="function") savLoad().catch(()=>{}); };
 function drawCV(){ const d=dlg(); const c=C; const rows=c.rows||[];
@@ -226,7 +226,7 @@ function drawCV(){ const d=dlg(); const c=C; const rows=c.rows||[];
      <div class="as-act"><button type="button" class="btn ghost sm" data-cv-tb="${i}">年度解約金表</button></div>
      <div class="as-sec">受益人 <button type="button" class="btn ghost sm" data-cv-tree="${i}" style="margin-left:8px">看關係圖・傳給客戶</button></div>${benEditHTML(i,p)}</div>`; }).join("");
   d.innerHTML=`<div class="as-w"><div class="as-top"><h3>📋 ${E(c.name||"客戶")}・客戶總覽</h3><div class="as-act"><button type="button" class="btn ghost sm" data-cv-print>🖨 列印</button><button type="button" class="btn ghost sm" data-as-close>關閉</button></div></div>
-   <div class="as-sum"><div><small>基本資料</small><b>${E(c.age||"—")} 歲・${E(c.s||"")}性</b>${c.bd?`<small>生日 ${E(c.bd)}</small>`:""}</div><div><small>醫療／壽險保單</small><b>${new Set(med.map(([r])=>r.g)).size} 張</b></div><div><small>產險／車險</small><b>${new Set(prp.map(([r])=>r.g)).size+cars.length} 張</b></div><div><small>儲蓄險</small><b>${A.length} 張</b></div><div><small>保單年繳保費合計</small><b id="cv-tot">計算中…</b></div></div>
+   <div class="as-sum"><div><small>基本資料</small><b>${E(c.age===0||c.age==="0"?"0":(c.age||"—"))} 歲・${E(c.s||"")}性</b>${c.bd?`<small>生日 ${E(c.bd)}</small>`:""}</div><div><small>醫療／壽險保單</small><b>${new Set(med.map(([r])=>r.g)).size} 張</b></div><div><small>產險／車險</small><b>${new Set(prp.map(([r])=>r.g)).size+cars.length} 張</b></div><div><small>儲蓄險</small><b>${A.length} 張</b></div><div><small>保單年繳保費合計</small><b id="cv-tot">計算中…</b></div></div>
    <div class="as-act"><button type="button" class="btn sm" data-cv-go="calc">理賠試算</button><button type="button" class="btn ghost sm" data-cv-go="life">修改保單</button><button type="button" class="btn ghost sm" data-cv-go="asset">💰 資產編輯</button></div>
    <div id="cv-print">
    <h4 class="cv-h">🛡 保障總覽</h4><div id="cv-cover"><p class="as-note">計算中…</p></div>
@@ -241,7 +241,7 @@ const COVK=[["day","住院日額","每天"],["misc","實支・住院雜費","每
 const COVG={hosp:"住院",surg:"手術",cancer:"癌症",major:"重大傷病",disab:"失能",ltc:"長照",death:"身故",acc:"意外",opd:"門診"};
 const NEED_DEF={day:3000,misc:200000,accReal:100000,cancer:1000000,major:1000000,disab:3000000,ltc:30000,death:3000000};
 const NEEDK=[["day","住院日額","元／天"],["misc","實支雜費上限","萬"],["accReal","意外醫療實支","萬"],["cancer","癌症一次金","萬"],["major","重大傷病一次金","萬"],["disab","失能一次金","萬"],["ltc","長照","元／月"],["death","身故","萬"]];
-window.covNeed=function(c){ const o=Object.assign({},NEED_DEF,(c&&c.needs)||{}); if(c&&+c.need>0&&!(c.needs&&c.needs.death)) o.death=+c.need*10000; return o; };
+window.covNeed=function(c){ const o=Object.assign({},NEED_DEF,(c&&c.needs)||{}); if(c&&+c.need>0&&!(c.needs&&c.needs.death!=null&&c.needs.death!=="")) o.death=+c.need*10000; return o; };
 const FY=v=>v>=1e4?FW(v)+"元":F(v)+" 元";
 let COV=null;
 async function fillCover(c,d){ const box=d.querySelector("#cv-cover"); if(!box) return; if(!(c.rows||[]).length||typeof bundleCalc!=="function"){ box.innerHTML='<p class="as-note">沒有保單資料。</p>'; return; }
@@ -266,10 +266,7 @@ function renderCover(c,d,o){ const box=d.querySelector("#cv-cover"); if(!box||!o
 async function fillPrem(c,d){ let tot=0, miss=0; const rows=c.rows||[];
   for(let k=0;k<rows.length;k++){ const r=rows[k]; const cell=d.querySelector(`[data-cvp="${k}"]`); let v=+r.pa||0;
     if(!v&&r.proj!=null&&typeof projCust==="function") v=+((projCust(r,c.age,c.s)||{}).prem)||0; if(!v&&r.cust) v=+r.cust.prem||0;
-    if(!v&&r.i!=null&&typeof P!=="undefined"&&P[r.i]&&typeof mineSt==="function"){ try{ const p=P[r.i], n=Math.floor(p.i/200); const X=p.hd?(await loadShard(n)||{})[p.i]:null; const R=p.hr?((await loadRate(n))||{})[p.i]:null; if(X||R){ const o=mineSt(p,X||{ben:[]},R,{s:c.s,age:c.age,rage:kIssueAge(c.age,r,p,c.bd),bd:c.bd,job:c.job||1,plan:r.plan||"",amt:r.amt||0,y:r.y||"",d:r.d||""}); v=(o&&o.st&&o.st.prem)||0; if(o&&o.st&&o.st.paid){ if(cell) cell.innerHTML='<b>0</b> 元<small>已繳滿</small>'; continue; } }
-      if(!v&&typeof loadFx==="function"){ const fj=await loadFx(n); const f=fxPrice(fj&&fj[p.i],{s:c.s,age:c.age,job:c.job||1,plan:r.plan,amt:r.amt}); v=f&&f.prem||0; }
-      if(!v&&R&&R.o&&typeof occPrem==="function"){ try{ v=occPrem(R.o,{amt:r.amt||0,plan:r.plan||"",age:c.age,unit:0,job:c.job||1,plans:(X&&X.plans)||[]})||0; }catch(e){} }
-      }catch(e){} }
+    if(!v&&r.i!=null&&typeof P!=="undefined"&&P[r.i]&&typeof rowCalc==="function"){ try{ const RC=await rowCalc(c,r); if(RC&&RC.st.paid){ if(cell) cell.innerHTML='<b>0</b> 元<small>已繳滿</small>'; continue; } v=(RC&&RC.st.prem)||0; }catch(e){} }
     if(cell) cell.innerHTML=v>0?`<b>${F(v)}</b> 元`:'<span class="as-note">無法自動算</span>'; if(v>0) tot+=v; else miss++; }
   (c.cars||[]).forEach(x=>{ if(x.prem) tot+=x.prem; });
   const t=d.querySelector("#cv-tot"); if(t) t.innerHTML=tot?`NT$ ${F(tot)}${miss?`<small>另 ${miss} 張無法自動算</small>`:""}`:"—"; }

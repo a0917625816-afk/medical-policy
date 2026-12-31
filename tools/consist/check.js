@@ -1,0 +1,37 @@
+// 跨頁一致性＋邊界值固定檢查：node tools/consist/check.js（需先在 repo 根目錄開 python3 -m http.server 8765）
+// 12/31 起每次上線前必跑。原因：同一張保單在建檔、總覽、存摺、我的客戶、建議書、理賠試算曾經各算各的。
+const pw=require(process.env.PW||'/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});const cx=await b.newContext({viewport:{width:820,height:1180},serviceWorkers:'block',locale:'zh-TW',timezoneId:'Asia/Taipei'});const p=await cx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/index.html',{waitUntil:'load'});await p.waitForFunction(()=>typeof P!=='undefined'&&P.length>1000&&typeof rowCalc==='function',null,{timeout:60000});
+const r=await p.evaluate(async()=>{const out=[];const ok=(name,got,exp,tol)=>out.push({name,got,exp,ok:Array.isArray(exp)?(got>=exp[0]&&got<=exp[1]):Math.abs(got-exp)<=(tol||0)});
+const byCode=c=>P.find(x=>(x.codes||[]).includes(c));const item=r=>({i:r.i,plan:r.plan||"",amt:r.amt||0,amt2:r.amt2||0,y:r.y||"",yq:r.yq,d:r.d||"",pa:r.pa||0});
+const B=(who,rows)=>bundleCalc({items:rows.map(item)},who);
+/* 一、固定案例（稽查找到過的錯） */
+{const o=await B({s:"男",age:50,job:1},[{i:3313,amt:1000,y:"20年期",d:"90/06/12"}]);ok("繳滿後退還已繳保費的身故金不能是 0（三商 XSSI）",o.M.death,[150000,260000]);ok("繳滿後年繳為 0",o.prem,0);}
+{const o=await B({s:"男",age:40,job:1},[{i:1667,amt:50000,d:"110/06/12"}]);ok("美元保單失能不能重複乘匯率（國泰鍾心美福）",o.M.disab,[200000,600000]);}
+{const o=await B({s:"男",age:40,job:1},[{i:10864,amt:33000,d:"114/03/01",pa:310000}]);ok("美元保單填台幣實繳，身故不能暴增（臺銀金美旺）",o.M.death,[300000,1100000]);}
+{const c={s:"男",age:40,job:1,rows:[{i:3068,amt:50000,g:"g"}]};const bk=await rvBookRows(c);const o=await B(c,c.rows);ok("外幣保單存摺要標幣別（富邦 FDE）",/美元/.test(bk[0].items[0].a)?1:0,1);ok("外幣保單重大傷病換成台幣（5 萬美元）",o.M.major,1550000);ok("存摺帶台幣值給儀表板",bk[0].items[0].tw,1550000);}
+{const q=byCode("WKC");if(q){const o=await B({s:"男",age:40,job:1},[{i:q.i,amt:100000}]);ok("澳幣保單要換匯（10 萬澳幣）",o.M.death,2050000);}}
+{const e=await recEval(P[8558],{s:"女",age:35,job:3},{amt:1000000});ok("推薦卡要帶職業類別（台灣人壽 NTYA0902 職 3）",e.prem,2100);}
+{const rc=await rowCalc({s:"男",age:40,job:3},{i:9423,amt:10000});ok("意外險依職業計價（富邦 ADM 職 3）",rc.st.prem,8000);}
+{const rc=await rowCalc({s:"男",age:41,job:1},{i:4716,plan:"計劃五",d:"105/03/01"});ok("一年期附約用現在年齡（全球 MIR 41 歲）",rc.st.prem,8804);}
+{const rc=await rowCalc({s:"男",age:51,job:1},{i:2020,d:"110/03/01"});ok("一年期保證續保用現在年齡（凱基享健康Ａ 51 歲）",rc.st.prem,6880);}
+{const q=byCode("NTYH1901");const a=await B({s:"男",age:30,job:1},[{i:q.i,plan:"計劃3"}]),c=await B({s:"男",age:30,job:1},[{i:q.i,plan:"計劃三"}]);ok("計劃3／計劃三寫法不同，理賠要一樣",a.tot.appx,c.tot.appx);ok("計劃3 的盲腸炎理賠不是 0",a.tot.appx>0?1:0,1);}
+{const q=byCode("DCE");const a=await rowCalc({s:"男",age:35,job:1},{i:q.i,y:"20年"}),c=await rowCalc({s:"男",age:35,job:1},{i:q.i,y:"20年期"});ok("年期 20年／20年期 寫法不同，保費要一樣",a.st.prem,c.st.prem);ok("年期 20年 算得出保費",a.st.prem>0?1:0,1);}
+{const o=await B({s:"男",age:30,job:1},[{i:999,plan:"計劃二",d:"115/01/15"},{i:2714,plan:"計劃5",d:"115/01/15"}]);ok("新制實支合計不超過實際自費（盲腸炎 6 萬）",o.tot.appx,[1,60000]);}
+{const q=byCode("XB7");const o=await B({s:"男",age:15,job:1},[{i:q.i,amt:1000000}]);ok("意外身故保額不能當成意外實支限額（國泰 XB7）",o.M.accReal,0);}
+ok("自費金額全站同一算法（車禍 85,000）",rvCost(Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="car").S)),simFee(Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="car").S)));
+/* 二、隨機客戶：同一列保單，共用算法、總覽、建檔頁、存摺要是同一個保費 */
+let seed=20261231;const rnd=n=>{seed=(seed*1103515245+12345)%2147483648;return seed%n};const pool=P.filter(x=>x.hr&&x.hd&&!x.grp);const fx=pool.filter(x=>polCur(x)),acc=pool.filter(x=>/傷害|意外/.test(x.name));
+const ages=[0,0,5,14,15,16,30,45,65,75,80];let rows=0,bad=0;const ex=[];const box=document.createElement("div");document.body.appendChild(box);
+for(let t=0;t<44;t++){const c={id:"zz"+t,name:"測",s:rnd(2)?"男":"女",age:ages[t%ages.length],job:1+rnd(6),bd:"",cars:[],rows:[]};
+ for(let k=0;k<5;k++){const src=k===0?fx:k===1?acc:pool;const q=src[rnd(src.length)];const r={i:q.i,g:"g"+k};if(!rnd(3))r.d=(115-rnd(3)*12-rnd(4))+"/03/12";if(!rnd(8))r.pa=1234;c.rows.push(r);}
+ KC.push(c);KCUR=c.id;box.innerHTML="";await new Promise(async done=>{try{await kRows(c,{box,done:()=>done()})}catch(e){done()}setTimeout(done,6000)});
+ const o=await B(c,c.rows);
+ for(let k=0;k<c.rows.length;k++){const r=c.rows[k];const rc=await rowCalc(c,r);const a=Math.round(rc.st.prem||0),b1=Math.round((o.comps[k]&&o.comps[k].prem)||0),kv=K_PV.get(r),b2=kv?Math.round(kv.prem||0):a;rows++;if(a!==b1||a!==b2||!(a>=0)||a>5e7){bad++;if(ex.length<8)ex.push([P[r.i].i,P[r.i].name.slice(0,18),c.s,c.age,c.job,a,b1,b2].join(" "));}}
+ KC.pop();}
+ok("隨機 "+rows+" 列：共用算法＝總覽＝建檔頁（含 0 歲、外幣、意外險）",bad,0);
+return {out,ex}});
+let bad=0;for(const x of r.out){if(!x.ok)bad++;console.log(x.ok?"OK ":"NG ",x.name,"→",x.got,"預期",JSON.stringify(x.exp));}
+if(r.ex.length)console.log("不一致例：\n"+r.ex.join("\n"));if(errs.length){bad++;console.log("NG  頁面錯誤",errs.slice(0,3));}
+await b.close();process.exit(bad?1:0)})().catch(e=>{console.log("NG  執行失敗",e.message);process.exit(1)});
