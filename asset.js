@@ -263,13 +263,16 @@ function renderCover(c,d,o){ const box=d.querySelector("#cv-cover"); if(!box||!o
     const names=ax.filter(x=>x.r<1).map(x=>x.n); c.cvs={gap,names,at:Date.now()}; try{ save(); }catch(e){}
     document.dispatchEvent(new CustomEvent("cv-score",{detail:{id:c.id,gap,ax,names}})); }
   box.innerHTML=`<p class="cv-gapl">${gap?`<b class="bad">${gap} 項低於建議額度</b>・`:""}${ok} 項已足夠</p><div class="as-sum cv-cov">${tiles}</div>${ed}${det}<p class="as-note">依網站整理的條款與目前保額加總（同類型多張保單相加），實際以保單條款為準；「沒有」代表目前保單裡沒有這類給付，可以當缺口參考。</p>`; }
-async function fillPrem(c,d){ let tot=0, miss=0; const rows=c.rows||[];
-  for(let k=0;k<rows.length;k++){ const r=rows[k]; const cell=d.querySelector(`[data-cvp="${k}"]`); let v=+r.pa||0;
-    if(!v&&r.proj!=null&&typeof projCust==="function") v=+((projCust(r,c.age,c.s)||{}).prem)||0; if(!v&&r.cust) v=+r.cust.prem||0;
-    if(!v&&r.i!=null&&typeof P!=="undefined"&&P[r.i]&&typeof rowCalc==="function"){ try{ const RC=await rowCalc(c,r); if(RC&&RC.st.paid){ if(cell) cell.innerHTML='<b>0</b> 元<small>已繳滿</small>'; continue; } v=(RC&&RC.st.prem)||0; }catch(e){} }
+async function fillPrem(c,d){ let tot=0, miss=0, one=0; const rows=c.rows||[];
+  for(let k=0;k<rows.length;k++){ const r=rows[k]; const cell=d.querySelector(`[data-cvp="${k}"]`); let v=0;
+    if(r.proj!=null){ if(typeof projCust==="function") v=+((projCust(r,c.age,c.s)||{}).prem)||0; }
+    else if(r.cust) v=+r.cust.prem||0;
+    else if(r.i!=null&&typeof P!=="undefined"&&P[r.i]&&typeof rowCalc==="function"){ /* 保費一律問共用算法（實繳、繳滿、職業、參考保費都在裡面） */
+      try{ const RC=await rowCalc(c,r); if(RC&&RC.st.paid){ if(cell) cell.innerHTML='<b>0</b> 元<small>已繳滿</small>'; continue; } v=(RC&&RC.st.prem)||0; if(v>0&&RC.one){ one+=v; if(cell) cell.innerHTML=`<b>${F(v)}</b> 元<small>一次繳清</small>`; continue; } }catch(e){} }
+    else v=+r.pa||0;
     if(cell) cell.innerHTML=v>0?`<b>${F(v)}</b> 元`:'<span class="as-note">無法自動算</span>'; if(v>0) tot+=v; else miss++; }
   (c.cars||[]).forEach(x=>{ if(x.prem) tot+=x.prem; });
-  const t=d.querySelector("#cv-tot"); if(t) t.innerHTML=tot?`NT$ ${F(tot)}${miss?`<small>另 ${miss} 張無法自動算</small>`:""}`:"—"; }
+  const t=d.querySelector("#cv-tot"); if(t) t.innerHTML=tot||one?`NT$ ${F(tot)}${miss?`<small>另 ${miss} 張無法自動算</small>`:""}${one?`<small>另有一次繳清 ${F(one)} 元</small>`:""}`:"—"; }
 function wireCV(d){
   d.onclick=e=>{ const t=e.target.closest("button"); if(!t) return; const ds=t.dataset;
     if("asClose" in ds){ d.close&&d.close(); return; }

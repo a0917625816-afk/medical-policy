@@ -21,6 +21,11 @@ const B=(who,rows)=>bundleCalc({items:rows.map(item)},who);
 {const o=await B({s:"男",age:30,job:1},[{i:999,plan:"計劃二",d:"115/01/15"},{i:2714,plan:"計劃5",d:"115/01/15"}]);ok("新制實支合計不超過實際自費（盲腸炎 6 萬）",o.tot.appx,[1,60000]);}
 {const q=byCode("XB7");const o=await B({s:"男",age:15,job:1},[{i:q.i,amt:1000000}]);ok("意外身故保額不能當成意外實支限額（國泰 XB7）",o.M.accReal,0);}
 ok("自費金額全站同一算法（車禍 85,000）",rvCost(Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="car").S)),simFee(Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="car").S)));
+{const t=rocToday(),y=Math.floor(t/10000);KC.push({id:"zzb",name:"生日",s:"男",age:40,bd:(y-46)+"/01/02",rows:[]});kcAgeSync();const c=KC.find(c=>c.id==="zzb");ok("有生日的客戶年齡自動依生日更新",c.age,insAge(rocD(c.bd),t));KC=KC.filter(c=>c.id!=="zzb");}
+{const per=async i=>{const pp=P[i];const X=(await loadShard(Math.floor(i/200)))[i];const R=pp.hr?(await loadRate(Math.floor(i/200)))[i]:null;const st=mineSt(pp,X,R,{s:"男",age:40}).st;const res=simRun(X,st,Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="ltc").S),pp);return res.rows.filter(z=>z.periodic&&z.pay>0).map(z=>perLab(z).split("，")[0])[0]||""};
+ ok("每月給付要標每月（臺銀 HU）",(await per(819))==="每月"?1:0,1);ok("每半年給付要標每半年（三商 ALTC）",(await per(3303))==="每半年"?1:0,1);}
+{const b=await bundleCalc({items:[{i:3056,y:"躉繳"},{i:2683}]},{s:"男",age:40,job:1});ok("躉繳不加進年繳合計，另外列",b.one>0&&b.prem<b.one?1:0,1);}
+{const q=byCode("XB7");const X=(await loadShard(Math.floor(q.i/200)))[q.i];const R=(await loadRate(Math.floor(q.i/200)))[q.i];const st=mineSt(q,X,R,{s:"女",age:30,amt:500000}).st;const res=simRun(X,st,Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="car").S,{death:1}),q);ok("一般車禍身故不算大眾運輸加倍（國泰 XB7 50 萬）",res.total,500000);}
 /* 二、隨機客戶：同一列保單，共用算法、總覽、建檔頁、存摺要是同一個保費 */
 let seed=20261231;const rnd=n=>{seed=(seed*1103515245+12345)%2147483648;return seed%n};const pool=P.filter(x=>x.hr&&x.hd&&!x.grp);const fx=pool.filter(x=>polCur(x)),acc=pool.filter(x=>/傷害|意外/.test(x.name));
 const ages=[0,0,5,14,15,16,30,45,65,75,80];let rows=0,bad=0;const ex=[];const box=document.createElement("div");document.body.appendChild(box);

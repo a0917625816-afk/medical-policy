@@ -82,7 +82,9 @@ function addFiles(fs){ const L=[...fs].slice(0,SNAP_MAX-SN.imgs.length); let lef
   L.forEach(f=>{ const rd=new FileReader(); rd.onload=()=>{ const im=new Image(); im.onload=()=>{ const s=Math.min(1,1600/Math.max(im.width,im.height)); const cv=document.createElement("canvas"); cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s); cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height); SN.imgs.push(cv.toDataURL("image/jpeg",0.85)); if(--left===0) render(); }; im.src=rd.result; }; rd.readAsDataURL(f); }); }
 function load(j){ let o=j; if(typeof j==="string"){ const m=j.match(/\{[\s\S]*\}/); if(!m) throw new Error("找不到結果"); o=JSON.parse(m[0]); }
   const ins=o.insured||{}; const by=+(String(ins.birth||"").match(/(\d{4})/)||[])[1]; const now=new Date();
-  SN.who={name:ins.name||"",s:/女/.test(ins.gender)?"女":"男",birth:ins.birth||"",age:by?now.getFullYear()-by-((now.getMonth()+1)*100+now.getDate()<(+(String(ins.birth).match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/)||[0,0,0])[1])*100+(+(String(ins.birth).match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/)||[0,0,0])[2])?1:0):""};
+  /* 生日換成民國日期，年齡用保險年齡（跟客戶頁同一個算法），不是足歲 */
+  const bm=String(ins.birth||"").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); const bdRoc=bm&&+bm[1]>1911?`${+bm[1]-1911}/${String(+bm[2]).padStart(2,"0")}/${String(+bm[3]).padStart(2,"0")}`:""; let ia=null; try{ if(bdRoc&&typeof insAge==="function") ia=insAge(rocD(bdRoc),rocToday()); }catch(e){}
+  SN.who={name:ins.name||"",s:/女/.test(ins.gender)?"女":"男",birth:ins.birth||"",bd:bdRoc,age:ia!=null&&ia>=0?ia:(by?Math.max(0,now.getFullYear()-by):"")};
   SN.rows=(o.policies||[]).map(r=>{ const cands=matchRow(r); return Object.assign({},r,{cands,sel:cands.length?0:-1}); });
   if(!SN.rows.length) throw new Error("結果裡沒有保單"); SN.step=2; render(); }
 /* 用量回報給百寶箱後台（站長看每張照片均價用）；失敗不影響辨識 */
@@ -98,7 +100,7 @@ async function runAI(){ const api=snapApi(); const b=$s("sn-go");
   catch(e){ const m=String(e&&e.message||e); alert("辨識失敗："+(/fetch|network|Load failed|NetworkError/i.test(m)?"連不上辨識服務，請確認網路後再按一次；若一直失敗，可以先回客戶頁改用「＋ 新增保單」或「✎ 自己輸入」。":/timeout|逾時/i.test(m)?"辨識太久沒有回應，請換一張比較清楚的照片再試一次。":m)); b.disabled=false; b.textContent="🤖 開始 AI 辨識"; } }
 function save(){ let c=KC.find(x=>x.id===SN.cid);
   const nm=($s("sn-nm")||{}).value||SN.who.name, s=($s("sn-s")||{}).value||SN.who.s, age=(v=>v===""||v==null||isNaN(+v)?30:+v)($s("sn-age")?$s("sn-age").value:SN.who.age);
-  if(!c){ c=kcNew(nm); } c.name=c.name||nm; c.s=s; c.age=age; KCUR=c.id;
+  if(!c){ c=kcNew(nm); } c.name=c.name||nm; c.s=s; c.age=age; if(SN.who.bd&&!c.bd){ c.bd=SN.who.bd; try{ const a2=insAge(rocD(c.bd),rocToday()); if(a2!=null&&a2===+age) c.age=a2; }catch(e){} } KCUR=c.id;
   let g=null, n=0, m=0, rr=0;
   for(const r of SN.rows){ if(r.sel<0||!r.cands[r.sel]) continue; const p=P[r.cands[r.sel].i]; const isR=p.form!==0;
     if(!isR||!g) g=kgid(); const a=parseAmt(r.amount);
