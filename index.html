@@ -1750,6 +1750,9 @@ section[data-view="rv"],section[data-view="rv"] .intro,#rv-box,.rv,.rv-in,.rv-ba
   <button type="button" id="dk-rep" hidden><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>報告</button>
   <button type="button" id="dk-top"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>頂端</button>
 </div>
+<script>/* 浮動鈕剛好壓到「展示／列印／下載」時先收起來，捲開再出現 */
+(function(){ var t=0; function chk(){ t=0; var d=document.querySelector(".dock"); if(!d) return; var a=d.getBoundingClientRect(), hit=false; document.querySelectorAll("#rv .rv-mode button").forEach(function(b){ var r=b.getBoundingClientRect(); if(r.width&&r.left<a.right+4&&r.right>a.left-4&&r.top<a.bottom+4&&r.bottom>a.top-4) hit=true; }); d.style.visibility=hit?"hidden":""; }
+function q(){ if(!t) t=requestAnimationFrame(chk); } addEventListener("scroll",q,{passive:true}); addEventListener("resize",q); addEventListener("hashchange",function(){ setTimeout(chk,600); }); })();</script>
 <div class="toast" id="toast" role="status"></div>
 <main class="wrap">
   <!-- 觀念 -->
@@ -1988,7 +1991,7 @@ section[data-view="rv"],section[data-view="rv"] .intro,#rv-box,.rv,.rv-in,.rv-ba
 <script>window.BIGP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="data/big.js?h=961ee2b3";s.onload=ok;s.onerror=no;document.head.appendChild(s);});if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <script>
 const HV={"p":"15ea58e4","d/17":"1f5f2477","d/70":"bb7e7cea","d/76":"9ebc8405","d/54":"c03e73ea","d/69":"5ac3b02d","d/67":"70aa12a2","d/49":"db76acf8","d/82":"a6044edd","d/55":"ad5f6c6a","d/41":"734fbc27","d/45":"3c804a2c","d/42":"c30fc669","d/84":"02e251aa","d/81":"60cc17d8","d/3":"22021805","d/20":"fb330f8f","d/74":"397e42ba","d/65":"350e658d","d/33":"e1de489e","d/35":"52f2c78a","d/56":"c281e19b","d/15":"1846dda4","d/40":"c8e84215","d/58":"ecc6883e","d/7":"0d24364b","d/10":"a254f7e7","d/30":"23390d96","d/53":"533abaa5","d/23":"5eef60ff","d/48":"0a96fecf","d/19":"ed72e7ff","d/47":"7e48e6e0","d/36":"a0fe8833","d/12":"f2079920","d/60":"e2334f92","d/80":"48070b72","d/6":"ce4459ea","d/29":"ccae3c0a","d/68":"2daaaed7","d/43":"0107872c","d/57":"cca57f15","d/18":"26138e2c","d/78":"6392aa62","d/75":"0feac13a","d/13":"41589ce9","d/59":"a1b7353f","d/38":"b89d257a","d/73":"d9ff8251","d/83":"0c66cc1f","d/72":"6561bfbc","d/1":"049d2d51","d/26":"c17371c4","d/62":"17fdf0ee","d/2":"425a411d","d/32":"c78cbc68","d/44":"e3d9a552","d/31":"d984522c","d/46":"b3750e2d","d/52":"545698bb","d/77":"ce13fb80","d/63":"dc733ecf","d/24":"4353aadf","d/61":"0d2f10d0","d/9":"3c4dab7c","d/37":"0f00c3b4","d/14":"714ac71c","d/28":"c190ce10","d/64":"fed987e7","d/85":"e22f99dc","d/16":"0f4b5131","d/27":"79afb09f","d/71":"1de821e9","d/21":"eb327581","d/66":"ffc4c07f","d/0":"28bc989b","d/4":"dbb0875c","d/22":"3e7c7fab","d/51":"543d9412","d/79":"34da8980","d/50":"c074af36","d/5":"5c0202e9","d/25":"13daa90e","d/34":"ac065ca2","d/11":"1bc66e7e","d/39":"6ec33ae1","d/86":"302579f1","d/8":"ff2206e5","r/17":"59ba3fe1","r/70":"9712b5df","r/54":"b18d64b6","r/69":"b91279b4","r/67":"1116ab63","r/49":"22bb8937","r/82":"f27a7a35","r/55":"e9fdd7bd","r/41":"f39e94fe","r/45":"89db318f","r/42":"9d5ef44b","r/84":"bf129d0a","r/81":"dc87fd5b","r/3":"8b1c1f6e","r/20":"c17f2e0e","r/74":"1c01a98d","r/65":"a0e398fa","r/33":"25caf6a9","r/35":"8af0280a","r/56":"d3f3a671","r/15":"e9af5c20","r/40":"e9ab582d","r/7":"6f6518cc","r/10":"7a6e50f3","r/30":"1c9b772b","r/53":"e5be1dd5","r/23":"8ede709c","r/48":"c82322a2","r/19":"b5a694e4","r/47":"66921260","r/36":"d6ac7905","r/12":"f725f833","r/60":"33340160","r/80":"5db8f974","r/6":"62d8a683","r/29":"ece846e8","r/68":"fc1859e6","r/43":"0e019848","r/57":"61478978","r/18":"08f2c44d","r/78":"52346955","r/75":"8a4164d4","r/13":"066dd934","r/59":"fa1ee524","r/38":"5f7bd759","r/73":"36b40fc5","r/83":"328c962d","r/1":"8f940ab1","r/26":"b2cf4a59","r/62":"75bf6d4b","r/2":"79a33bc4","r/32":"eb31696a","r/44":"b3dd8389","r/31":"16418b8b","r/46":"6ae1992d","r/52":"4383cf03","r/77":"fa684f91","r/24":"8b02b136","r/9":"8d2ca82b","r/37":"e5de4406","r/14":"d913e844","r/28":"db967470","r/64":"1660bcaa","r/85":"6c5a6a04","r/16":"c12be761","r/27":"4eb3aef3","r/71":"ab4199bf","r/21":"78bd08c3","r/66":"01335c22","r/0":"a802f089","r/4":"15df5152","r/22":"d8bc5e62","r/51":"ac9d6669","r/79":"1e018d95","r/50":"8f290519","r/5":"79243152","r/25":"fd02ded6","r/34":"d8abcf14","r/11":"6462525d","r/39":"6ffe839a","r/86":"469089e2","r/8":"3d87e9d6","s/17":"7308f9ad","s/49":"6123ba78","s/41":"89ab01ec","s/45":"a89c1791","s/42":"08ab1d82","s/3":"9d5a9fa9","s/20":"a408b335","s/33":"bc84b625","s/35":"010c1145","s/15":"490999c5","s/7":"fb185669","s/10":"86579d04","s/30":"4f33cfcb","s/53":"3fa0bbf6","s/23":"cab2239a","s/48":"0ce7d02d","s/19":"213e957b","s/47":"55850fcf","s/12":"093ce3d7","s/6":"d4017377","s/43":"f4f391a4","s/18":"c0dacd53","s/std":"8d31ee55","s/13":"46db31b5","s/38":"bab0fff5","s/1":"e1ec9ec4","s/26":"b8f29195","s/2":"1e348ec4","s/32":"5e6a7329","s/44":"515e9d49","s/46":"d624846c","s/52":"ed998640","s/24":"99917c38","s/9":"aa6c6c7d","s/14":"a5acffc9","s/16":"366348ed","s/21":"b5dd7cc7","s/0":"b32b83bf","s/4":"3269b7f0","s/22":"487e2823","s/5":"eed8b1f0","s/25":"06d18bc5","s/34":"05f598f1","s/11":"31201c42","s/8":"4ea0b047","f/17":"99914b93","f/49":"8be4ef63","f/41":"95215fa0","f/45":"9e574d39","f/42":"2e8539c7","f/3":"99914b93","f/35":"99914b93","f/15":"99914b93","f/7":"99914b93","f/10":"99914b93","f/53":"99914b93","f/23":"99914b93","f/48":"02c53831","f/19":"99914b93","f/47":"c90e2e29","f/12":"a47ab3a1","f/6":"99914b93","f/43":"9093b9df","f/18":"99914b93","f/13":"99914b93","f/44":"d044ff13","f/46":"a023a69d","f/52":"99914b93","f/24":"99914b93","f/14":"99914b93","f/16":"99914b93","f/0":"99914b93","f/4":"99914b93","f/22":"99914b93","f/51":"61cd5269","f/50":"12a1ff7d","f/5":"99914b93","f/11":"99914b93","f/8":"99914b93"};
-const BUILD="202612311614";
+const BUILD="202612311913";
 const TYPE_INFO = [
   {k:0,n:"住院日額",pays:"住院一天給固定金額",d:"不看花多少錢，只看住幾天。加護病房、燒燙傷病房通常另有加給。"},
   {k:1,n:"實支實付",pays:"依收據實報實銷",d:"重點看三項限額：病房費（每天）、住院雜費（每次）、手術費（每次）。"},
@@ -2365,21 +2368,24 @@ function infoCards(p,X){
   return c.length?`<div class="cards">${c.map(([ic,t,d])=>`<div class="icard"><span class="ic">${ic}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("")}</div>`:"";
 }
 const OCC_DESC={1:"第1類 內勤",2:"第2類 外勤",3:"第3類 輕體力",4:"第4類 中體力",5:"第5類 重體力",6:"第6類 高危險"};
+const occNum=t=>{ const m=String(t||"").match(/(\d[\d,]*(?:\.\d+)?)\s*(萬)?/); return m?(+m[1].replace(/,/g,""))*(m[2]?10000:1):0; };
+/* 多列費率表：是「選一個方案」還是「各給付項目分開計價」？後者不能拿單一列當整張保費 */
+function occIsItems(O){ const L=O.t.map(t=>(t.lab||"").replace(/\s/g,"")); if(L.length<2) return false; if(O.b&&new Set(O.t.map(t=>JSON.stringify(t.v))).size===1) return false; if(L.every(l=>/計[劃畫]|方案|型$|^[A-Z]$|型[\d,]/.test(l))) return false; const core=[...new Set(L.map(l=>l.replace(/[\d,.]+\s*萬?\s*元?/g,"")))]; return core.length>1||!L.every(l=>occNum(l)>=1000); }
 function occKind(O){ const labs=O.t.map(t=>(t.lab||"").replace(/\s/g,""));
   const b=labs.findIndex(l=>/^前([\d.]+)萬/.test(l)), a=labs.findIndex(l=>/^每(?:加|增加)([\d.]+)萬/.test(l));
   if(b>=0&&a>=0) return {k:"step",b,a,base:+labs[b].match(/^前([\d.]+)萬/)[1],inc:+labs[a].match(/^每(?:加|增加)([\d.]+)萬/)[1]};
   if(O.b==null&&labs.every(l=>!l||/費率比|係數|對年繳比|比\(%\)|^表$/.test(l))&&labs.some(l=>/費率比|係數|對年繳比/.test(l))) return {k:"ratio"};
-  if(O.b==null&&labs.length>=2&&labs.filter(Boolean).length>=2&&labs.filter(Boolean).every(l=>/\d{1,3}(?:,\d{3})+|\d{4,}|ML-?\d|計劃|計畫|[甲乙丙丁]型/.test(l))) return {k:"plan"};
+  if(O.b==null&&labs.length>=2&&labs.filter(Boolean).length>=2&&labs.filter(Boolean).every(l=>/\d{1,3}(?:,\d{3})+|\d{4,}|ML-?\d|計劃|計畫|[甲乙丙丁]型|^[A-Z]$|\d萬/.test(l))) return {k:"plan"};
   return {k:"plain"}; }
 function occQuoteHTML(p,R,X){
   const O=R.o; const K=occKind(O); const labs=O.t.map(t=>t.lab||"");
   const cls=[...new Set(O.t.flatMap(t=>Object.keys(t.v).map(Number)))].sort((a,b)=>a-b);
   const stepPlans=K.k==="step"?Array.from({length:Math.round((30-K.base)/K.inc)+1},(_,n)=>K.base+n*K.inc):[];
   return `<section class="quote" id="quote"><div class="q-f">
-    <label>職業類別<select id="q-c">${cls.map(c=>`<option value="${c}">${OCC_DESC[c]||("第"+c+"類")}</option>`).join("")}</select></label>
-    ${K.k==="step"?`<label>計畫別<select id="q-l">${stepPlans.map(v=>`<option value="${v}"${v===10?" selected":""}>${v}萬</option>`).join("")}</select></label>`:(K.k!=="ratio"&&labs.filter(Boolean).length>1?`<label>${K.k==="plan"?"計畫別":"方案／年齡"}<select id="q-l">${labs.map((l,k)=>`<option value="${k}">${esc(l||("方案"+(k+1)))}</option>`).join("")}</select></label>`:"")}
+    <label>職業類別<select id="q-c">${cls.map(c=>`<option value="${c}" ${c===(+RECW.job||1)?"selected":""}>${OCC_DESC[c]||("第"+c+"類")}</option>`).join("")}</select></label>
+    ${K.k==="step"?`<label>計畫別<select id="q-l">${stepPlans.map(v=>`<option value="${v}"${v*10000===(stepPlans.includes(defPick(p,R,X).amt/10000)?defPick(p,R,X).amt:100000)?" selected":""}>${v}萬</option>`).join("")}</select></label>`:(K.k!=="ratio"&&labs.filter(Boolean).length>1?`<label>${K.k==="plan"?"計畫別":"方案／年齡"}<select id="q-l">${(D=>labs.map((l,k)=>`<option value="${k}" ${k===(labs.findIndex(z=>D.plan&&z===D.plan)>=0?labs.indexOf(D.plan):labs.every(z=>/^[男女]性?$/.test(z))?labs.findIndex(z=>z[0]===(RECW.s||"男")):(O.b>1&&D.prem>0&&D.amt>0&&!labs.some(z=>occNum(z)===D.amt))?O.t.findIndex(t=>Math.abs((+t.v[+RECW.job||1]||0)*D.amt/O.b-D.prem)<0.6):labs.findIndex(z=>occNum(z)===D.amt))?"selected":""}>${esc(l||("方案"+(k+1)))}</option>`))(defPick(p,R,X)).join("")}</select></label>`:"")}
     <p class="fine" style="grid-column:1/-1;margin:0">職業類別依保險公司的職業分類表認定，不確定時請洽保險公司或業務員。</p>
-    ${O.b===0||K.k!=="plain"?"":`<label>${O.b===1?"投保單位":"保額"}<span><input id="q-v" type="number" inputmode="numeric" value="${X&&X.defAmt>0?X.defAmt:O.b===1?1:(O.b?(/日額|每日/.test((O.u||"")+labs.join(""))?O.b:Math.max(O.b,100000)):100000)}"> ${O.b===1?"單位":"元"}</span><small>可自行修改</small></label>`}
+    ${O.b===0||K.k!=="plain"?"":`<label>${O.b===1?"投保單位":"保額"}<span><input id="q-v" type="number" inputmode="numeric" value="${defPick(p,R,X).amt||(X&&X.defAmt>0?X.defAmt:O.b===1?1:(O.b?Math.max(O.b,1000):100000))}"> ${O.b===1?"單位":"元"}</span><small>可自行修改</small></label>`}
   </div><div class="q-out"><span>${K.k==="ratio"?"職業類別費率比":"年繳保費"}</span><b id="q-prem">－</b><small id="q-note"></small></div></section>`;
 }
 function wireOcc(p,R,X){const O=R.o;const K=occKind(O);const ost={ex:false};const g=id=>{const e=document.getElementById(id);return e?e.value:""};
@@ -2389,7 +2395,9 @@ function wireOcc(p,R,X){const O=R.o;const K=occKind(O);const ost={ex:false};cons
     else { const k=+(g("q-l")||0);const t=O.t[k]||O.t[0];const rate=t.v[c];
       if(rate==null){pe.textContent="－";ne.textContent="這個職業類別不在承保範圍";return;}
       if(K.k==="ratio"){ pe.textContent=String(rate); ne.textContent="這張費率表是各職業類別的相對費率比（或係數），實際保費依保險公司的基本費率乘以此比例計算"; }
-      else if(K.k==="plan"){ prem=rate; pe.textContent=fmtN(rate)+" 元"; ne.textContent=`依費率表（${esc(t.lab||"")}）${O.n?"："+O.n:""}`; const m=(t.lab||"").replace(/,/g,"").match(/(\d{4,})/); claimAmt=m?+m[1]:0; }
+      else if(occIsItems(O)&&!(O.b&&K.k==="plain"&&occPrem(O,{amt,job:c,age:RECW.age==null?30:RECW.age,s:/^女/.test(t.lab||"")?"女":"男",plan:t.lab})>0)){ pe.textContent="－"; ne.textContent=`這張是各給付項目分開計價，「${t.lab||"這一項"}」的費率是 ${rate}${O.u?`（${O.u}）`:""}；整張保費要把各項加起來，請洽保險公司`; }
+      else if(O.b>1&&rate>O.b){ pe.textContent="－"; ne.textContent="費率表數值異常（保費比保額還高），待核對官方費率表"; }
+      else if(K.k==="plan"){ prem=rate; pe.textContent=fmtN(rate)+" 元"; ne.textContent=`依費率表（${esc(t.lab||"")}）${O.n?"："+O.n:""}`; const nv=occNum(t.lab); claimAmt=nv>=1000?nv:0; }
       else if(O.b==null){ pe.textContent="－"; ne.textContent=`費率表數值 ${rate}（費率表未標示單位，無法換算保費，請以官方費率表為準）`; }
       else { prem=O.b===0?rate:(O.b===1?rate*amt:rate*amt/O.b); pe.textContent=prem!=null?fmtN(prem)+" 元":"－"; ne.textContent=`依費率表 ${O.u||""}：${rate} 元${O.n?"（"+O.n+"）":""}`; }
       if(K.k!=="plan") claimAmt=O.b===0?0:amt; }
@@ -2401,11 +2409,13 @@ function wireOcc(p,R,X){const O=R.o;const K=occKind(O);const ost={ex:false};cons
 function pjOwn(p,X){ return (p.form||0)>0&&!!(X&&X.ben&&X.ben.length); }
 /* 給付金額寫在保單上、要自己填金額的條款 */
 function amtOpen(X){ return !!(X&&!X.rn&&(X.ben||[]).some(b=>!b.pv&&(b.r||[]).some(z=>/實支實付|^按住院天數計$/.test(z)))); }
+/* 商品頁的預設保額／計劃，直接問建檔用的同一個算法 */
+function defPick(p,R,X){ try{ return mineSt(p,X,R,{s:RECW.s||"男",age:RECW.age==null?30:RECW.age,job:RECW.job||1}).st; }catch(e){ return {amt:0,plan:""}; } }
 function quoteHTML(p,R,X){
   const PJA=pjOwn(p,X)?[]:pjAllPlans(p);
   if(PJA.length) return `<section class="quote pjq" id="quote">${pjPlanPickerHTML(PJA)}
     <div class="q-out"><span>年繳保費（依 DM）</span><b id="q-prem">－</b><small id="q-pjp"></small></div></section>`;
-  if(FXCUR&&FXCUR.i===p.i&&FXCUR.Q&&FXCUR.Q.prem&&!FXCUR.Q.T) return fxQuoteHTML(p,FXCUR);
+  if(FXCUR&&FXCUR.i===p.i&&FXCUR.Q&&FXCUR.Q.prem&&!FXCUR.Q.T&&!(R&&R.c&&R.c.length)&&!(R&&R.o&&defPick(p,R,X).prem>0)) return fxQuoteHTML(p,FXCUR,R,X); /* 有費率表就用費率表，跟建檔同一個順序；參考保費只在沒有費率表時用 */
   if(R&&R.o&&!(R.c&&R.c.length)) return occQuoteHTML(p,R,X);
   const plans=(R&&[...new Set(R.c.map(c=>c.p).filter(Boolean))].length?[...new Set(R.c.map(c=>c.p).filter(Boolean))]:(X&&X.plans)||[]);
   const ys=R?[...new Set(R.c.map(c=>c.y).filter(Boolean))]:[];
@@ -2420,8 +2430,8 @@ function quoteHTML(p,R,X){
       <div class="q-sex" role="group" aria-label="性別"><span>性別</span><button type="button" data-s="男" aria-pressed="true">男性</button><button type="button" data-s="女" aria-pressed="false">女性</button></div>`:""}
       ${ys.length>1?`<label>年期<select id="q-y">${ys.map(v=>`<option>${esc(v)}</option>`).join("")}</select></label>`:(ys[0]?`<label>年期<span class="q-static">${esc(ys[0])}</span></label>`:(p.term===1?`<label>年期<span class="q-static">一年期</span></label>`:""))}
       ${plans.length?`<label>計劃別<select id="q-p">${plans.map(v=>`<option>${esc(v)}</option>`).join("")}</select></label>`:""}
-
-      ${needAmt?(()=>{ const L=X&&Array.isArray(X.lim)?X.lim:null, u={unit:R&&R.b===1}; let v=defAmt(p,R,X); if(L) v=Math.min(Math.max(v,L[0]),L[1]); return `<label>${unitLab}<span><input id="q-v" type="number" inputmode="numeric" value="${v}"${L?` min="${L[0]}" max="${L[1]}"`:""}> ${R&&R.b===1?"單位":"元"}</span><small id="q-vn">${L?(L[0]===L[1]?`只能投保 ${limFmt(L[0],u)}`:`可投保 ${limFmt(L[0],u)}～${limFmt(L[1],u)}`):(X&&X.vn)||(R?"可自行修改":"依保單上寫的金額填")}</small></label>${X&&X.alt2?`<label>${esc(X.alt2)}<span><input id="q-v2" type="number" inputmode="numeric" min="0" placeholder="例如 1000"> 元</span><small>填了會和實支比較，算較高的一種</small></label>`:""}`; })():""}
+      ${(()=>{ const js=R?[...new Set(R.c.map(c=>+c.j||0).filter(Boolean))].sort((a,b)=>a-b):[]; return js.length?`<label>職業類別<select id="q-j">${js.map(j=>`<option value="${j}" ${j===(+RECW.job||1)?"selected":""}>${OCC_DESC[j]||("第"+j+"類")}</option>`).join("")}</select></label>`:""; })()}
+      ${needAmt?(()=>{ const L=X&&Array.isArray(X.lim)?X.lim:null, u={unit:R&&R.b===1}; let v=defPick(p,R,X).amt||defAmt(p,R,X); if(L) v=Math.min(Math.max(v,L[0]),L[1]); return `<label>${unitLab}<span><input id="q-v" type="number" inputmode="numeric" value="${v}"${L?` min="${L[0]}" max="${L[1]}"`:""}> ${R&&R.b===1?"單位":"元"}</span><small id="q-vn">${L?(L[0]===L[1]?`只能投保 ${limFmt(L[0],u)}`:`可投保 ${limFmt(L[0],u)}～${limFmt(L[1],u)}`):(X&&X.vn)||(R?"可自行修改":"依保單上寫的金額填")}</small></label>${X&&X.alt2?`<label>${esc(X.alt2)}<span><input id="q-v2" type="number" inputmode="numeric" min="0" placeholder="例如 1000"> 元</span><small>填了會和實支比較，算較高的一種</small></label>`:""}`; })():""}
     </div>
     ${needAmt?pjChipsHTML(p):""}
     <div class="q-out">${R?`<span>年繳保費</span><b id="q-prem">－</b><small id="q-note"></small>`:`<span>這張保單的費率表無法試算</span><small id="q-pjp">${window.RNR?esc(window.RNR)+"。":""}理賠金額仍可依計劃或保額換算</small>`}</div>
@@ -2493,8 +2503,12 @@ function claimsToggle(st,rerender){const t=document.getElementById("ex-t"); if(!
 function qSexPut(){ document.querySelectorAll("#quote .q-sex button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===RECW.s?"true":"false")); }
 function wireProduct(p,R,X){ qSexPut();
   const st={pn:p.name,pt:p.type,s:RECW.s||"男",age:RECW.age==null?30:RECW.age,y:"",plan:"",pi:-1,amt:0,unit:!!(R&&R.b===1),ex:false};
+  if(R&&R.c&&R.c.length&&!R.c.some(c=>!c.s||c.s==="女")&&R.c.some(c=>c.s==="男")){ st.s="男"; document.querySelectorAll(".q-sex button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s==="男"?"true":"false")); }
   if(R&&R.c&&R.c.length&&!R.c.some(c=>!c.s||c.s==="男")&&R.c.some(c=>c.s==="女")){ st.s="女"; document.querySelectorAll(".q-sex button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s==="女"?"true":"false")); }
-  if(R&&R.c&&R.c.length){ const ae=document.getElementById("q-a"); const c0=R.c.find(c=>(!c.s||c.s===st.s)); if(ae&&c0&&ageKey(c0.a,+ae.value)==null){ const ks=Object.keys(c0.a).flatMap(k=>k.split("-").map(Number)).filter(n=>!isNaN(n)).sort((a,b)=>a-b); const near=ks.reduce((b,n)=>Math.abs(n-30)<Math.abs(b-30)?n:b,ks[0]); if(near!=null) ae.value=near; } }
+  let ageFix="";
+  if(R&&R.c&&R.c.length){ const ae=document.getElementById("q-a"), want=st.age, sc=R.c.filter(c=>!c.s||c.s===st.s);
+    if(ae&&!sc.some(c=>ageKey(c.a,want)!=null)){ const ks=[...new Set(sc.flatMap(c=>Object.keys(c.a)).flatMap(k=>k.split("-").map(Number)))].filter(n=>!isNaN(n)); if(ks.length){ const near=ks.reduce((b,n)=>Math.abs(n-want)<Math.abs(b-want)?n:b,ks[0]); ae.value=near; if(RECW.age!=null&&near!==want) ageFix=`⚠ ${want} 歲沒有這張的費率，先用最接近的 ${near} 歲試算`; } } else if(ae) ae.value=want;
+    const ye=document.getElementById("q-y"); if(ye){ const dy=defYear([...ye.options].map(o=>o.value),R,st.s,+ae.value); if(dy) ye.value=dy; } }
   const plans=[...document.querySelectorAll("#q-p option")].map(o=>o.value);
   const read=()=>{const g=id=>{const e=document.getElementById(id);return e?e.value:""};
     { const av=g("q-a"); st.age=av!==""&&!isNaN(+av)?+av:st.age; } st.y=g("q-y"); st.plan=g("q-p"); st.amt=Math.max(0,+g("q-v")||0); st.amt2=Math.max(0,+g("q-v2")||0); { const L=X&&Array.isArray(X.lim)?X.lim:null; if(L&&st.amt>0) st.amt=Math.min(Math.max(st.amt,L[0]),L[1]); } if(!(st.amt>0)&&X&&X.plan_amt&&st.plan){ const k=(X.plans||[]).findIndex(n=>n.replace(/\s/g,"")===st.plan.replace(/\s/g,"")); if(k>=0&&X.plan_amt[k]>0) st.amt=X.plan_amt[k]; } if(!document.getElementById("q-v")&&!R&&X&&(X.ben||[]).some(b=>(b.r||[]).some(z=>/^每單位/.test(z)))){ st.unit=true; st.amt=1; }
@@ -2507,7 +2521,7 @@ function wireProduct(p,R,X){ qSexPut();
     let n=document.getElementById("q-ynote"); if(!n){ n=document.createElement("small"); n.id="q-ynote"; n.className="limn"; sel.parentNode.appendChild(n); }
     const bad=[...sel.options].filter(o=>o.disabled).map(o=>o.value); const crg=yAgeRng(R,sel.value,st.s); n.textContent=bad.length===sel.options.length?`⚠ ${st.age} 歲超過所有年期的投保年齡，不能投保`:fix?`⚠ ${st.age} 歲不能選「${fix}」，已改成「${sel.value}」`:(crg?`此年期可投保 ${crg[0]}～${crg[1]} 歲`:"")+(bad.length?`；${st.age} 歲不能選 ${bad.join("、")}`:""); };
   const run=()=>{read(); yGuard();
-    if(R&&!document.querySelector("#quote.pjq")){const cands=R.c.filter(c=>(!c.s||c.s===st.s)&&(!st.y||!c.y||c.y===st.y)&&(!st.plan||!c.p||pnorm(c.p)===pnorm(st.plan)));
+    if(R&&!document.querySelector("#quote.pjq")){const qj=+(document.getElementById("q-j")||{}).value||1; st.job=qj; const cands=R.c.filter(c=>(!c.s||c.s===st.s)&&(!c.j||+c.j===qj)&&(!st.y||!c.y||c.y===st.y)&&(!st.plan||!c.p||pnorm(c.p)===pnorm(st.plan)));
       const col=cands.find(c=>ageKey(c.a,st.age)!=null);const pe=document.getElementById("q-prem"),ne=document.getElementById("q-note");
       if(!col){st.prem=0;pe.textContent="－";ne.textContent="這個年齡沒有可用的費率（不在投保範圍，或費率表讀取不完整）";const ch=document.getElementById("q-chart"); if(ch) ch.innerHTML="";}
       else{const rate=ageKey(col.a,st.age);let prem=null;
@@ -2515,7 +2529,8 @@ function wireProduct(p,R,X){ qSexPut();
         st.prem=prem||0; const yv=st.y||(R.c[0]&&R.c[0].y)||"",ym=yv.match(/(\d+)\s*年/); st.yrs=/躉繳/.test(yv)?1:ym&&+ym[1]>0?+ym[1]:(p.term===1?1:0);
         const usd=recCur(p); pe.textContent=prem!=null?(usd==="元"?fmtN(prem)+" 元":`${fmtN(prem)} ${usd}${usd!=="元"?`（約 ${fmtN(Math.round(prem*polCur(p).k))} 元）`:""}`):"－"; if(usd!=="元"&&pe.parentNode&&!document.getElementById("q-cur")) pe.parentNode.insertAdjacentHTML("beforeend",`<small id="q-cur" class="limn">⚠ 這是${usd}保單：這一頁的保額和理賠金額都是${usd}</small>`);
         const nxr=col.nx?ageKey(col.nx,st.age+1):null; const nxp=nxr!=null&&prem!=null?(R.b===0?nxr:(R.b===1?nxr*st.amt:nxr*st.amt/R.b)):null;
-        ne.textContent=prem!=null?`${prem>=2000000&&!/躉繳/.test(st.y||"")?`⚠ 保費超過 200 萬，請確認${X&&X.vl?"填的是「"+X.vl+"」":"金額單位"}。`:""}依費率表 ${R.u||""}：${fmtN(rate)} 元${R.src==="ref"&&!/待官方/.test(R.u||"")?"（參考保費，待官方費率表核對）":""}${nxp!=null?`；這是首年保費，明年 ${st.age+1} 歲續保約 ${fmtN(nxp)} 元`:""}`:(R.b==null?"費率表未標示單位，請以官方費率表為準":`輸入${R.b===1?"投保單位":"保額"}後顯示`);
+        ne.textContent=(ageFix&&+(document.getElementById("q-a")||{}).value===st.age?ageFix+"。":"")+(prem!=null?`${prem>=2000000&&!/躉繳/.test(st.y||"")?`⚠ 保費超過 200 萬，請確認${X&&X.vl?"填的是「"+X.vl+"」":"金額單位"}。`:""}依費率表 ${R.u||""}：${fmtN(rate)} 元${R.src==="ref"&&!/待官方/.test(R.u||"")?"（參考保費，待官方費率表核對）":""}${nxp!=null?`；這是首年保費，明年 ${st.age+1} 歲續保約 ${fmtN(nxp)} 元`:""}`:(R.b==null?"費率表未標示單位，請以官方費率表為準":`輸入${R.b===1?"投保單位":"保額"}後顯示`));
+        if(prem>0&&st.age>=30&&recCur(p)==="元"&&FXCUR&&FXCUR.i===p.i&&FXCUR.Q&&FXCUR.Q.prem&&!FXCUR.Q.T){ try{ const f=fxPrice(FXCUR,{s:st.s,age:st.age,job:qj,plan:st.plan,amt:st.amt}); if(f&&f.prem>0&&(f.arr||st.age===30)&&Math.abs(f.prem-prem)>prem*0.02&&(!FXCUR.Q.term||!st.y||FXCUR.Q.term.replace(/期/,"")===st.y.replace(/期/,""))) ne.textContent+=`；⚠ 另一個參考來源是 ${fmtN(f.prem)} 元，兩者不同，待向保險公司確認`; }catch(e){} }
         const ch=document.getElementById("q-chart"); if(ch) ch.innerHTML=prem!=null?premChartHTML(p,col,st.age,st.y||yv,r=>R.b===0?r:(st.amt>0?(R.b===1?r*st.amt:(R.b?r*st.amt/R.b:null)):null)):"";}}
     if((X&&X.ben)||(FXCUR&&FXCUR.i===p.i)){renderClaims(X,st); if(X&&X.ben) simRender(X,st,p);CUR_ST=st;}};
   window.__pjRerender=()=>{ if((X&&X.ben)||document.querySelector("#quote.pjq")){ renderClaims(X,st); } };
@@ -2760,7 +2775,9 @@ function surgPay(b,A,st,S,T,real,bens){ const m=surgMatch(T,S.surgName)||(T&&T.u
   if(T.u==="%"){ const v=real?Math.min(fee0,base*m.v/100):base*m.v/100; return {v,base,calc:`${m.name} 比率 ${m.v}%：${fmtN(base)} 元 × ${m.v}%${real?`（自費 ${fmtN(S.surgFee)} 元${dnote}以內）`:""} = ${fmtN(v)} 元${note}`}; }
   if(real){ const raw=base*m.v, v=Math.min(fee0,raw); return {v,base,calc:`${m.name} ${m.v} 倍：${fmtN(base)} 元 × ${m.v}（自費 ${fmtN(S.surgFee||0)} 元${dnote}以內） = ${fmtN(v)} 元${note}`}; }
   const v=base*m.v; return {v,base,calc:`${m.name} ${m.v} 倍：${fmtN(base)} 元 × ${m.v} = ${fmtN(v)} 元${note}`}; }
-function defAmt(p,R,X){ const v0=defAmt0(p,R,X); return (polCur(p)&&v0>=50000)?Math.round(v0/polCur(p).k/1000)*1000||1000:v0; }
+function defAmt(p,R,X){ let v0=defAmt0(p,R,X); if(R&&R.o&&!(R.c&&R.c.length)&&R.o.b>1&&v0<R.o.b&&!(X&&X.defAmt>0)) v0=R.o.b;
+  if(R&&R.o&&!(R.c&&R.c.length)&&R.o.t.length>1&&!R.o.b&&!occIsItems(R.o)){ const ns=R.o.t.map(t=>occNum(t.lab)); if(ns.every(n=>n>=1000)&&!R.o.t.some(t=>/計[劃畫]/.test(t.lab||""))) v0=ns.reduce((b,n)=>Math.abs(n-v0)<Math.abs(b-v0)?n:b,ns[0]); } /* 費率表只列幾種限額時，預設取最接近的一種 */
+  return (polCur(p)&&v0>=50000)?Math.round(v0/polCur(p).k/1000)*1000||1000:v0; }
 function defAmt0(p,R,X){ if(X&&X.defAmt>0) return X.defAmt; if(p&&p.type===15&&/定期/.test(p.name||"")&&!(R&&R.b===1)) return 1000000; if(R&&R.b===1) return 1; if(!R&&(X&&X.ben||[]).some(b=>(b.r||[]).some(z=>/^每單位/.test(z)))) return 1; if(dailyBasis(X)>0||(R&&/日額/.test(R.u))||(R&&R.b===100)||(!R&&guessUnit(X)==="日額")) return 1000; if((p.type===7||p.type===8)&&R&&R.b<=1000) return 10000; if(/手術/.test(p.name||"")&&(X&&X.ben||[]).filter(b=>/手術|處置|醫材/.test(b.n)).length>=Math.max(2,((X&&X.ben)||[]).length*0.6)) return 10000; if(/失能|殘廢|長照|長期照顧|長期看護|照護/.test(p.name||"")&&(X&&X.ben||[]).some(b=>(b.r||[]).some(z=>{const m=z.match(/^保額 × ([\d.]+) 倍$/); return m&&+m[1]>=10;}))) return 10000; if((p.type===7||p.type===8||/扶助|照護|長照/.test(p.name||""))&&(X&&X.ben||[]).some(b=>/每月/.test(b.n)&&(b.r||[]).some(z=>/^保額 × 1 倍$/.test(z)))) return 10000; return 100000; }
 function cnMoney(t){ const D={零:0,〇:0,壹:1,一:1,貳:2,二:2,兩:2,參:3,叁:3,三:3,肆:4,四:4,伍:5,五:5,陸:6,六:6,柒:7,七:7,捌:8,八:8,玖:9,九:9}, U={拾:10,十:10,佰:100,百:100,仟:1000,千:1000}; if(/^[\d,]+$/.test(t)) return +t.replace(/,/g,""); let tot=0,sec=0,cur=0; for(const c of t){ if(c in D) cur=D[c]; else if(c in U){ sec+=(cur||1)*U[c]; cur=0; } else if(c==="萬"){ tot+=(sec+cur)*10000; sec=0; cur=0; } } return tot+sec+cur; }
 function cnDec(t){ t=String(t).replace(/ㄧ/g,"一").replace(/[‧・．]/g,"點"); if(/^[\d.]+$/.test(t)) return +t; const D={零:0,〇:0,一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9}; const [a,b]=t.split("點"); let v=a?CNN(a):0; if(b){ let f=""; for(const c of b){ f+=(c in D)?D[c]:(/\d/.test(c)?c:""); } if(f) v+=+("0."+f); } return v; }
@@ -3384,12 +3401,13 @@ function limNote(st){ if(!st||!st.lim) return ""; const [lo,hi]=st.lim; const r=
 function occPrem(o,q){ const job=String(q.job||1), T=o.t, amt=+q.amt||0; const val=r=>+((r&&r.v||{})[job])||0;
   const zh="一二三四五六七八九十"; const numOf=t=>{ const m=String(t||"").match(/(\d[\d,]*(?:\.\d+)?)\s*(萬)?/); return m?(+m[1].replace(/,/g,""))*(m[2]?10000:1):NaN; };
   let row=null, direct=false;
-  if(T.length===1){ row=T[0]; }
+  if(T.length===1||(o.b&&new Set(T.map(t=>JSON.stringify(t.v))).size===1)){ row=T[0]; }
+  else if(T.length===2&&T.every(r=>/^[男女]性?$/.test(r.lab||""))){ row=T.find(r=>(r.lab||"")[0]===(q.s==="女"?"女":"男")); }
   else {
     const isPlan=T.every(r=>/計[劃畫]|^[A-Z]型?$|型$/.test(r.lab||""));
     if(isPlan&&q.plan){ const m=String(q.plan).match(/(\d+)|([一二三四五六七八九十])|([A-Z])/); const k=m?(m[1]?+m[1]:m[2]?zh.indexOf(m[2])+1:m[3].charCodeAt(0)-64):0;
-      row=T.find(r=>{ const t=r.lab||""; return t.replace(/\s/g,"").includes(String(q.plan).replace(/\s/g,"")); })||((q.plans||[]).length===T.length&&q.plans.indexOf(q.plan)>=0?T[q.plans.indexOf(q.plan)]:(k>0?T[k-1]:null)); direct=true; }
-    else if(T.every(r=>/限額|保額|日額|萬/.test(r.lab||""))&&amt>0){ row=T.find(r=>numOf(r.lab)===amt); direct=!o.b; }
+      const ltr=x=>(String(x||"").match(/[A-Z]/)||[])[0]; const allL=T.every(r=>/^\s*(?:計[劃畫])?\s*[A-Z]/.test(r.lab||"")); row=T.find(r=>{ const t=r.lab||""; return t.replace(/\s/g,"").includes(String(q.plan).replace(/\s/g,"")); })||(allL&&ltr(q.plan)?(T.find(r=>ltr(r.lab)===ltr(q.plan))||{v:{}}):null)||((q.plans||[]).length===T.length&&q.plans.indexOf(q.plan)>=0?T[q.plans.indexOf(q.plan)]:(k>0?T[k-1]:null)); direct=true; }
+    else if(T.every(r=>/限額|保額|保險金額|日額|萬/.test(r.lab||""))&&amt>0){ row=T.find(r=>numOf(r.lab)===amt); direct=!o.b; }
     else if(T.every(r=>/\d+\s*(歲)?\s*[-~～至]\s*\d+|\d+\s*歲?(含)?以[上下]|未滿\s*\d+|\d+足?歲/.test(r.lab||""))&&o.b>0){
       const a=+q.age; row=T.find(r=>{ const t=r.lab||""; let m=t.match(/(\d+)\s*歲?\s*[-~～至]\s*(\d+)/); if(m) return a>=+m[1]&&a<=+m[2]; m=t.match(/(\d+)\s*足?歲?(?:（含）|\(含\))?以上/); if(m) return a>=+m[1]; m=t.match(/(\d+)\s*足?歲?(?:（含）|\(含\))?以下/); if(m) return a<=+m[1]; m=t.match(/未滿\s*(\d+)/); if(m) return a<+m[1]; return false; }); }
   }
@@ -3413,6 +3431,7 @@ function fxPrice(fx,q){ const Q=fx&&fx.Q; if(!Q||!Q.prem) return null; const js=
 function mineSt(p,X,R,cfg){
   cfg=cfg||{}; const plans=(R&&R.c&&[...new Set(R.c.map(c=>c.p).filter(Boolean))].length?[...new Set(R.c.map(c=>c.p).filter(Boolean))]:(X&&X.plans)||[]);
   const unit=!!(R&&R.b===1)||((!R||!R.c||!R.c.length||(R.b===0&&!(X&&X.plans&&X.plans.length)))&&!!X&&(X.ben||[]).some(b=>(b.r||[]).some(z=>/^每單位/.test(z)))); const needAmt=!plans.length||(R&&R.b>0)||!!(X&&X.typeAmt)||!!(X&&!(X.plans&&X.plans.length)&&X.ben&&X.ben.length);
+  if(!plans.length&&R&&R.o&&!(R.c&&R.c.length)&&R.o.t.length>1&&R.o.t.every(t=>/計[劃畫]/.test(t.lab||""))) plans.push(...R.o.t.map(t=>t.lab));
   let plan=cfg.plan||plans[0]||""; let amt=cfg.amt;
   let pi=X&&X.plans&&plan?X.plans.findIndex(n=>n.replace(/\s/g,"")===plan.replace(/\s/g,"")):-1; if(pi<0&&X&&X.plans&&plan) pi=X.plans.findIndex(n=>pnorm(n)===pnorm(plan)); if(pi<0&&plans.length) pi=plans.indexOf(plan);
   if(!(amt>0)&&X&&X.plan_amt&&pi>=0&&X.plan_amt[pi]>0) amt=X.plan_amt[pi];
@@ -3428,7 +3447,7 @@ function mineSt(p,X,R,cfg){
   if(R&&R.c&&R.c.length){const cands=R.c.filter(c=>(!c.s||c.s===s)&&(!c.j||+c.j===(+cfg.job||1))&&(!y||!c.y||c.y===y)&&(!plan||!c.p||pnorm(c.p)===pnorm(plan))); const col=cands.find(c=>ageKey(c.a,rage)!=null);
     if(col){ const dd=rocD(cfg.d), rn=cfg.renew||(dd&&polYear(dd)>1); const r0=ageKey(col.a,rage), r1=col.nx?ageKey(col.nx,rage):null; const rate=rn&&r1!=null?r1:r0; if(col.nx&&!rn){ const r2=ageKey(col.nx,rage+1); if(r2!=null) nxPrem=R.b===0?r2:amt>0?(R.b===1?r2*amt:(R.b?r2*amt/R.b:0)):0; } if(R.b===0) prem=rate; else if(amt>0) prem=R.b===1?rate*amt:(R.b?rate*amt/R.b:0); const yv=y||(col.y||""),ym=yv.match(/(\d+)\s*年/); yrs=/躉繳/.test(yv)?1:ym&&+ym[1]>0?+ym[1]:(p.term===1?1:0);}}
   if(!yrs&&prem>0&&X){ const fy=(X.facts||[]).find(z=>z&&z[0]==="繳費年期"&&/^(\d+)\s*年$/.test(z[1]||"")); if(fy) yrs=+fy[1].match(/\d+/)[0]; }
-  if(!(prem>0)&&R&&R.o&&R.o.t&&R.o.t.length){ const o=occPrem(R.o,{amt,plan,age:rage,unit,job:cfg.job,plans}); if(o>0){ prem=o; yrs=1; } }
+  if(!(prem>0)&&R&&R.o&&R.o.t&&R.o.t.length){ const o=occPrem(R.o,{amt,plan,age:rage,unit,job:cfg.job,plans,s}); if(o>0){ prem=o; yrs=1; } }
   const CU=polCur(p); if(prem>0&&CU&&(!R||!/新[臺台]幣/.test(R.u||""))){ prem=Math.round(prem*CU.k); nxPrem=Math.round(nxPrem*CU.k); }
   const d=rocD(cfg.d), py=d?polYear(d):0;
   const yv0=y||(R&&R.c&&R.c[0]&&R.c[0].y)||""; const paid=!!(!cfg.yq&&d&&py&&p&&p.term!==1&&!/一年|^1年/.test(yv0)&&((yrs>1&&py>yrs)||(/躉繳/.test(yv0)&&py>1)))||!!(!cfg.yq&&d&&p&&p.term!==1&&(yv0.match(/(?:至|到)\s*(\d+)\s*歲/)||[])[1]>0&&age>=+(yv0.match(/(?:至|到)\s*(\d+)\s*歲/)||[])[1]); const prem0=prem||0; if(paid) prem=0;
@@ -3440,6 +3459,8 @@ const FX_RATE={"美元":31,"澳幣":20.5,"人民幣":4.4};
 function polCur(p){ const n=(p&&(p.name||p.pn))||""; const u=/美元|美金/.test(n)?"美元":/澳幣|澳元/.test(n)||(/外幣/.test(n)&&/澳/.test(n))?"澳幣":/人民幣/.test(n)?"人民幣":/外幣/.test(n)?"美元":""; return u?{u,k:FX_RATE[u]}:null; }
 const curFix=(t,st)=>st&&st.cur?String(t).replace(/元/,st.cur):t;
 const curTw=(A,st)=>A!=null&&st&&st.fx?Math.round(A*st.fx):A;
+/* 年期沒指定時的預設：20 年期優先，其次這個年齡可投保的分期繳，最後才躉繳。商品頁與建檔共用 */
+function defYear(ys,R,s,ia){ const ok=v=>!R||!R.c||yAgeOK(R,v,s,ia); return ys.find(v=>/^20年/.test(v)&&ok(v))||ys.find(v=>!/躉繳/.test(v)&&ok(v))||ys.find(ok)||ys[0]||""; }
 /* ========== 全站唯一的「一列保單怎麼算」 ==========
    年齡（0 歲是合法值）、投保當時年齡、預設年期、依職業類別的參考保費、實繳保費、第二保額，全部在這裡處理。
    各頁一律呼叫 rowCalc，不要再各自呼叫 mineSt 算保費——以前就是各算各的，同一張保單才會出現不同數字。 */
@@ -3452,10 +3473,10 @@ async function rowCalc(who,r){ const p=P[r.i]; if(!p) return null; const n=Math.
   if(r.y&&ys.length&&!ys.includes(r.y)){ const k=v=>String(v).replace(/\s|期|繳費?/g,""); const m=ys.find(v=>k(v)===k(r.y)); if(m) r.y=m; }
   let y=r.y||"", yq=r.yq, o=run(y,yq); let defY=false;
   if(r.plan&&o.plans&&o.plans.length&&!o.plans.includes(r.plan)){ const m=o.plans.find(v=>pnorm(v)===pnorm(r.plan)); if(m){ r.plan=m; o=run(y,yq); } }
-  if(!y&&ys.length){ y=ys.length>1?(ys.find(v=>/^20年/.test(v)&&(!R||!R.c||yAgeOK(R,v,s,o.ia)))||(o.st.y&&!/躉繳/.test(o.st.y)?o.st.y:"")||ys.find(v=>!/躉繳/.test(v)&&(!R||!R.c||yAgeOK(R,v,s,o.ia)))||o.st.y||ys[0]):(o.st.y||ys[0]); /* 有分期繳可選時，預設不拿躉繳 */ if(ys.length>1) yq=1; if(y){ defY=true; o=run(y,yq); }
+  if(!y&&ys.length){ y=ys.length>1?defYear(ys,R,s,o.ia):(o.st.y||ys[0]); if(ys.length>1) yq=1; if(y){ defY=true; o=run(y,yq); }
     if(defY&&ys.length>1&&!(o.st.prem>0)&&!o.st.paid){ for(const v of ys){ if(v===y) continue; const o2=run(v,1); if(o2.st.prem>0){ y=v; o=o2; break; } } } /* 預設年期在這個年齡沒有費率時，改用第一個算得出來的年期 */ }
   const st=o.st; let fxq=null, why="";
-  if(!(st.prem>0)&&!st.paid){ try{ const fj=await loadFx(n); const f=fxPrice(fj&&fj[p.i],{s,age,job,plan:r.plan||st.plan,amt:r.amt||st.amt}); if(f){ if(f.prem>0){ st.prem=f.prem; fxq=f.Q; if(f.plan&&!st.plan) st.plan=f.plan; } else if(f.why) why=f.why; } }catch(e){} }
+  if(!(st.prem>0)&&!st.paid){ try{ const fj=await loadFx(n); const f=fxPrice(fj&&fj[p.i],{s,age,job,plan:r.plan||st.plan,amt:r.amt||st.amt}); if(f){ if(f.prem>0){ st.prem=f.prem; fxq=f.Q; if(f.e30&&!f.Q.chk) st.e30=1; if(f.plan&&!st.plan) st.plan=f.plan; } else if(f.why) why=f.why; } }catch(e){} }
   const est=st.prem||0, pa=+r.pa||0; if(pa>0){ if(st.paid) st.prem0=pa; else st.prem=pa; }
   const one=/躉繳/.test(y||st.y||"")&&p.term!==1&&!st.paid; /* 一次繳清：不算進「年繳」合計，另外列 */
   return {p,X,R,st,plans:o.plans,needAmt:o.needAmt,ia:o.ia,y,yq,ys,defY,fxq,why,est,pa,one}; }
@@ -4275,7 +4296,7 @@ async function kRows(c,opts){ kRows._one=0;
       if(RC.fxq){ st._fxq=RC.fxq; if(st.plan&&!x.r.plan) x.r.plan=st.plan; if(!plans.length&&RC.fxq.plans&&RC.fxq.plans.length) plans.push(...RC.fxq.plans); } else if(RC.why) st._why=RC.why; st.prem=RC.est; /* 先顯示試算值，下面再套實繳 */
       el.querySelector('[data-c="prem"]').innerHTML=st.paid?`<b>0</b> 元<small class="limn">已繳滿 ${st.yrs} 年${st.prem0>0?`（原年繳約 ${fmtN(st.prem0)} 元）`:""}</small>`:st.prem>0?`<b>${fmtN(st.prem)}</b> 元${ia!==+c.age?`<small class="limn">依投保時 ${ia} 歲計算</small>`:""}${X&&X.ia&&c.age>X.ia[1]?`<small class="limn">新投保限 ${X.ia[1]} 歲，這是續保保費</small>`:""}`:`<span class="fine">${R?(R.c&&R.c.length?(()=>{ const ks=R.c.flatMap(z=>Object.keys(z.a)).flatMap(k=>k.split("-").map(Number)).filter(n=>!isNaN(n)); const lo=Math.min(...ks), hi=Math.max(...ks); const yy=x.r.y||st.y||"", yr=yy?yAgeRng(R,yy,c.s):null; const at=ia!==+c.age?`投保時 ${ia} 歲`:`${ia} 歲`; if(yr&&(ia<yr[0]||ia>yr[1])&&ia>=lo&&ia<=hi) return `「${esc(yy)}」限 ${yr[0]}～${yr[1]} 歲投保（${at}），請換年期`; return ia>hi?`超過投保年齡（最高 ${hi} 歲，${at}）`:ia<lo?`未達投保年齡（最低 ${lo} 歲，${at}）`:`費率表缺 ${ia} 歲`; })():"無費率表"):(p.type===15&&/利率變動|還本|增額|養老|分紅|美元|外幣/.test(p.name)?`儲蓄型保單，保費請用 <a href="#sav">儲蓄險試算</a>`:"無費率表")}</span>`;
       { const est=st.prem||0, pa=+x.r.pa||0, ref=R&&R.src==="ref"; if(pa>0&&!st.paid) st.prem=pa; const cell=el.querySelector('[data-c="prem"]');
-        cell.innerHTML=`${pa>0&&!st.paid?`<b>${fmtN(pa)}</b> 元<small class="limn">實繳（試算 ${est>0?fmtN(est)+" 元":"—"}）</small>`:cell.innerHTML}${ref&&!pa?`<small class="limn">⚠ 參考費率，尚未對過官方費率表</small>`:""}<input class="kpa" type="number" min="0" inputmode="numeric" data-pa placeholder="填實繳保費" value="${pa||""}" title="保單或保險公司 App 上的實際年繳保費；填了就以這個為準">`;
+        cell.innerHTML=`${pa>0&&!st.paid?`<b>${fmtN(pa)}</b> 元<small class="limn">實繳（試算 ${est>0?fmtN(est)+" 元":"—"}）</small>`:cell.innerHTML}${ref&&!pa?`<small class="limn">⚠ 參考費率，尚未對過官方費率表</small>`:""}${st.e30&&!pa&&!st.paid?`<small class="limn">⚠ 只查到 30 歲起的參考保費，${ia} 歲先用 30 歲估</small>`:""}${est>=2000000&&!pa&&!RC.one&&!st.paid?`<small class="limn">⚠ 年繳超過 200 萬，請確認${st.unit?`「${st.amt} 單位」是不是填成金額了`:"保額有沒有多打一個 0"}</small>`:""}<input class="kpa" type="number" min="0" inputmode="numeric" data-pa placeholder="填實繳保費" value="${pa||""}" title="保單或保險公司 App 上的實際年繳保費；填了就以這個為準">`;
         cell.querySelector("[data-pa]").addEventListener("change",e=>{ x.r.pa=Math.max(0,+e.target.value||0); kcSave(); kRows(c,opts); }); }
       try{ K_PV.set(x.r,{prem:st.prem||0,y:x.r.y||st.y||"",plan:st.plan||"",amt:st.amt||0,unit:!!st.unit,paid:!!st.paid,one:!!RC.one}); }catch(e){}
       if(st.prem>0&&RC.one){ kRows._one+=st.prem; const pc=el.querySelector('[data-c="prem"]'); if(pc&&!pc.querySelector(".k-one")) pc.insertAdjacentHTML("beforeend",'<small class="limn k-one">一次繳清，不計入年繳合計</small>'); } else if(st.prem>0){ tot+=st.prem; gs+=st.prem; } else if(!st.paid){ miss++; gmiss++; }
@@ -4443,7 +4464,7 @@ function renderRv(){
   box.querySelector("#rv-cl").addEventListener("change",e=>{ KCUR=e.target.value; re(); });
   box.querySelector("#rv-nm").addEventListener("change",e=>{ c.name=e.target.value.trim(); re(); });
   box.querySelector("#rv-s").addEventListener("change",e=>{ c.s=e.target.value; re(); });
-  box.querySelector("#rv-age").addEventListener("change",e=>{ c.age=Math.max(0,Math.min(99,+e.target.value||0)); re(); });
+  box.querySelector("#rv-age").addEventListener("change",e=>{ const v=e.target.value; if(v===""||isNaN(+v)){ e.target.value=c.age; return; } c.age=Math.max(0,Math.min(110,Math.round(+v))); { const bd=rocD(c.bd), a=bd?insAge(bd,rocToday()):null; if(a!=null&&a!==c.age){ c.age=a; toast(`有填生日（${c.bd}），年齡依生日算是 ${a} 歲`); } } re(); });
   box.querySelector("#rv-job").addEventListener("change",e=>{ const n0=c.job||(c.rows.length?"1":""); if(n0&&n0!==e.target.value) toast("⚠ 職業類別有變更：已投保的傷害險要通知保險公司；沒通知又換成較危險的工作，理賠可能按保費比例打折"); c.job=e.target.value; re(); });
   box.querySelector("#rv-bk").addEventListener("change",e=>{ c.bk=e.target.value; re(); });
   box.querySelector("#rv-need").addEventListener("change",e=>{ c.need=Math.max(0,+e.target.value||0); re(); });
@@ -5468,18 +5489,18 @@ let FXCUR=null;
 const fxNorm=s=>String(s||"").replace(/計畫|計劃|方案|型|\s|[()（）]/g,"").replace(/[一二三四五六七八九十]/g,c=>"一二三四五六七八九十".indexOf(c)+1).toUpperCase();
 /* 參考報價（職業類別 × 計畫別／保額） */
 const FX_JOB={1:"第1類 內勤",2:"第2類 外勤",3:"第3類 輕體力",4:"第4類 中體力",5:"第5類 重體力",6:"第6類 高危險"};
-function fxQuoteHTML(p,fx){ const Q=fx.Q; const ab=Q.age||{min:0,max:75}; const T=Q.T;
-  const unitLab=fx.u===1?"日額／保額":"保額"; const defA=Q.amt?(fx.u===10000?Q.amt*10000:Q.amt):(fx.u===10000?100000:1);
-  const terms=T?(Q.terms||[]):[]; const plans=Q.plans||[];
+function fxQuoteHTML(p,fx,R,X){ const Q=fx.Q; const ab=Q.age||{min:0,max:75}; const T=Q.T;
+  const unitLab=fx.u===1?"日額／保額":"保額"; const defA=(()=>{ let v=0; v=defPick(p,R,X).amt; return v>0?v:Q.amt?(fx.u===10000?Q.amt*10000:Q.amt):(fx.u===10000?100000:1); })(); /* 預設保額跟建檔同一個來源 */
+  const terms=T?(Q.terms||[]):[]; const plans=Q.plans||[]; const dp=(()=>{ const w=defPick(p,R,X).plan; return plans.includes(w)?w:plans.includes("10萬")?"10萬":(plans.includes(Q.plan)?Q.plan:plans[0]); })();
   return `<section class="quote fxq" id="quote"><div class="q-f">
     <label class="q-age">年齡<span><input id="q-a" type="number" inputmode="numeric" min="${ab.min}" max="${ab.max}" value="${Math.min(Math.max(RECW.age==null?30:RECW.age,ab.min),ab.max)}"> 歲</span><small>可投保 ${ab.min}～${ab.max} 歲</small></label>
     ${Q.fem||T?`<div class="q-sex" role="group" aria-label="性別"><span>性別</span><button type="button" data-s="男" aria-pressed="true">男性</button><button type="button" data-s="女" aria-pressed="false">女性</button></div>`:""}
     ${terms.length>1?`<label>年期<select id="q-y">${terms.map(v=>`<option${v===Q.term?" selected":""}>${esc(v)}</option>`).join("")}</select></label>`:(Q.term||terms[0]?`<label>年期<span class="q-static">${esc(Q.term||terms[0])}</span></label>`:"")}
-    ${Q.jobs&&Q.jobs.length&&!T?`<label>職業類別<select id="q-j">${Q.jobs.map(j=>`<option value="${j}">${FX_JOB[j]||("第"+j+"類")}</option>`).join("")}</select></label>`:""}
-    ${plans.length?`<label>計畫別<select id="q-p">${plans.map(v=>`<option${v===Q.plan||/^10萬$|^計畫[一1]$/.test(v)?" selected":""}>${esc(v)}</option>`).join("")}</select></label>`:`<label>${fx.u===0?"投保單位":unitLab}<span><input id="q-v" type="number" inputmode="numeric" value="${defA}"> ${fx.u===0?"單位":"元"}</span><small>可自行修改</small></label>`}
+    ${Q.jobs&&Q.jobs.length&&!T?`<label>職業類別<select id="q-j">${Q.jobs.map(j=>`<option value="${j}" ${+j===(+RECW.job||1)?"selected":""}>${FX_JOB[j]||("第"+j+"類")}</option>`).join("")}</select></label>`:""}
+    ${plans.length?`<label>計畫別<select id="q-p">${plans.map(v=>`<option${v===dp?" selected":""}>${esc(v)}</option>`).join("")}</select></label>`:`<label>${fx.u===0?"投保單位":unitLab}<span><input id="q-v" type="number" inputmode="numeric" value="${defA}"> ${fx.u===0?"單位":"元"}</span><small>可自行修改</small></label>`}
     ${Q.jobs&&Q.jobs.length&&!T?`<p class="fine" style="grid-column:1/-1;margin:0">職業類別依保險公司的職業分類表認定，不確定時請洽保險公司或業務員。</p>`:""}
   </div><div class="q-out"><span>年繳保費</span><b id="q-prem">－</b><small id="q-note"></small></div></section>`; }
-function wireFxQuote(p,X,fx){ const Q=fx.Q; const T=Q.T; const st={s:"男",age:30,plan:"",amt:0,unit:fx.u===0,ex:false,pi:-1,prem:0,yrs:1};
+function wireFxQuote(p,X,fx){ const Q=fx.Q; const T=Q.T; qSexPut(); const st={s:RECW.s||"男",age:30,plan:"",amt:0,unit:fx.u===0,ex:false,pi:-1,prem:0,yrs:1};
   const g=id=>{const e=document.getElementById(id);return e?e.value:""};
   const run=()=>{ { const av=g("q-a"); st.age=av!==""&&!isNaN(+av)?+av:30; } st.plan=g("q-p")||""; st.pi=X&&X.plans&&st.plan?X.plans.indexOf(st.plan):-1; const v=+g("q-v")||0; st.amt=(Q.plans&&Q.plans.length)?0:v; let prem=null, note="";
     if(T){ const term=g("q-y")||Q.term||(Q.terms||[])[0]||""; const tg=T[st.s==="女"?"f":"m"]||T.m||{}; const tt=tg[term]||tg[Object.keys(tg)[0]]||{}; const tab=tt[st.plan]||tt[Object.keys(tt)[0]]||{};
@@ -5555,7 +5576,9 @@ function carModels(ti){ return CAR.models.map((m,i)=>({i,ti:m[0],code:m[1],name:
 function motoBrands(mt){ const set={}; CAR.moto.models.forEach(m=>{ if(m[5]===mt) set[m[0]]=(set[m[0]]||0)+1; }); return Object.entries(set).map(([c,n])=>({code:c,name:CAR.moto.brands[c]||c,n})).sort((a,b)=>b.n-a.n); }
 function motoModels(mt,mb){ return CAR.moto.models.map((m,i)=>({i,b:m[0],st:m[1],name:m[2],price:m[3],cc:m[4],mt:m[5]})).filter(m=>m.mt===mt&&m.b===mb).sort((a,b)=>(CAR.moto.styles[a.st]||["",""])[1].localeCompare((CAR.moto.styles[b.st]||["",""])[1])||a.price-b.price); }
 function carModelName(n){ return n.replace(/^[^/／]*[/／]/,"").replace(/\s+/g," ").trim(); }
-function renderCar(){ const box=document.getElementById("car-box"); if(!box||typeof CAR==="undefined") return;
+/* 目前選的客戶換人時，車險頁帶入他的年齡性別（同一位客戶手動改過就不再蓋掉） */
+function carFromClient(){ try{ const c=KC.find(x=>x.id===KCUR); if(!c||CS._cid===c.id||c.age===""||c.age==null||!(+c.age>=16)) return; CS._cid=c.id; CS.age=+c.age; CS.s=c.s==="女"?"女":"男"; csSave(); }catch(e){} }
+function renderCar(){ const box=document.getElementById("car-box"); if(!box||typeof CAR==="undefined") return; carFromClient();
   const kind=CS.kind, isCar=kind==="car"; const PL=isCar?CAR_PLANS:MOTO_PLANS; if(CS.plan!=="custom"&&!PL[CS.plan]) CS.plan="safe";
   if(!CS.opts||!Object.keys(CS.opts).length||CS._pk!==kind+CS.plan){ const k=PL[CS.plan]?CS.plan:"safe"; CS.plan=k; CS.opts=Object.assign({compel:true},PL[k].o); CS._pk=kind+k; }
   const years=[]; for(let y=CAR_NOW;y>=2008;y--) years.push(y);
@@ -5685,7 +5708,9 @@ function carClaimCalc(items,price,age){ const has=k=>items.find(i=>i.k===k); con
 function carSaveToClient(items,tot,carName){ if(typeof KC==="undefined"){ toast("客戶資料功能尚未載入"); return; }
   const dlg=document.createElement("dialog"); dlg.className="kdlg"; dlg.innerHTML=`<form method="dialog"><h3>存到哪一位客戶？</h3><p class="fine">${esc(carName)}・年繳約 ${fmtN(tot)} 元</p><div class="kp-list">${KC.map(c=>`<button type="button" class="kp-it" data-c="${c.id}"><b>${esc(c.name||"未命名")}</b><small>${kPolN(c)} 張保單${(c.cars||[]).length?`・${c.cars.length} 台車`:""}</small></button>`).join("")}<button type="button" class="kp-it" data-c="new"><b>＋ 新客戶</b></button></div><menu><button class="btn ghost">取消</button></menu></form>`;
   document.body.appendChild(dlg); dlg.showModal(); dlg.addEventListener("close",()=>dlg.remove());
-  dlg.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{ let c=KC.find(x=>x.id===b.dataset.c); if(!c){ c={id:kgid(),name:carName.slice(0,10)+" 車主",s:CS.s,age:CS.age,rows:[],cars:[]}; KC.push(c); } (c.cars=c.cars||[]).push({name:carName,kind:CS.kind,y:CS.y,prem:tot,items:items.map(i=>[i.n,i.amt,i.prem]),cs:JSON.parse(JSON.stringify(CS)),at:Date.now()}); kcSave(); dlg.close(); toast(`✓ 已存到「${c.name}」`); }));
+  dlg.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{ let c=KC.find(x=>x.id===b.dataset.c); if(!c){ c={id:kgid(),name:carName.slice(0,10)+" 車主",s:CS.s,age:CS.age,rows:[],cars:[]}; KC.push(c); }
+    let warn=""; if(b.dataset.c!=="new"&&c.age!==""&&c.age!=null&&+c.age>=16&&(+c.age!==+CS.age||c.s!==CS.s)){ CS.age=+c.age; CS.s=c.s; CS._cid=c.id; csSave(); items=carItems(); tot=items.reduce((t,i)=>t+i.prem,0); warn=`，已改用他的年齡 ${c.age} 歲${c.s}性重算：年繳約 ${fmtN(tot)} 元`; renderCar(); }
+    (c.cars=c.cars||[]).push({name:carName,kind:CS.kind,y:CS.y,prem:tot,items:items.map(i=>[i.n,i.amt,i.prem]),cs:JSON.parse(JSON.stringify(CS)),at:Date.now()}); kcSave(); dlg.close(); toast(`✓ 已存到「${c.name}」${warn}`); }));
 }
 function carRowsHTML(c){ const cars=c.cars||[]; if(!cars.length) return ""; return `<h4 class="kcat c"><span>車險</span><small>${cars.length} 台</small></h4>${cars.map((x,i)=>`<section class="kpol iscar"><header class="kpol-h"><span class="kbadge">${x.kind==="car"?"車":"機"}</span><div class="kpol-t"><b>${esc(x.name)}</b><small>${x.kind==="car"?"汽車":"機車"}・${x.y||""}${x.kind==="car"?" 年出廠":""}・${(x.items||[]).map(z=>z[0]).join("、")}</small></div><div class="kpol-sum"><small>年繳估算</small><b>${fmtN(x.prem)} 元</b></div><button type="button" class="kdel" data-rmcar="${i}" aria-label="刪除">✕</button></header><div class="krider-add"><button type="button" class="linkbtn" data-edcar="${i}">重新試算</button></div></section>`).join("")}`; }
 function carRowsWire(c,box,rerender){ box.querySelectorAll("[data-rmcar]").forEach(b=>b.addEventListener("click",()=>{ c.cars.splice(+b.dataset.rmcar,1); kcSave(); rerender(); })); box.querySelectorAll("[data-edcar]").forEach(b=>b.addEventListener("click",()=>{ Object.assign(CS,c.cars[+b.dataset.edcar].cs||{}); csSave(); location.hash="#car"; })); }
@@ -6967,7 +6992,7 @@ function simProj(X,S,r){ if(!r||!r.rows||r.gate) return; let ch=0; for(const x o
 </script>
 
 <script src="sp.js?b=f8fee2bb"></script>
-<script src="asset.js?b=bba9d538"></script>
+<script src="asset.js?b=8c4455a0"></script>
 <script src="snap.js?b=f6c8edb5"></script>
 </body>
 </html>

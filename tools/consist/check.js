@@ -26,6 +26,12 @@ ok("自費金額全站同一算法（車禍 85,000）",rvCost(Object.assign({},S
  ok("每月給付要標每月（臺銀 HU）",(await per(819))==="每月"?1:0,1);ok("每半年給付要標每半年（三商 ALTC）",(await per(3303))==="每半年"?1:0,1);}
 {const b=await bundleCalc({items:[{i:3056,y:"躉繳"},{i:2683}]},{s:"男",age:40,job:1});ok("躉繳不加進年繳合計，另外列",b.one>0&&b.prem<b.one?1:0,1);}
 {const q=byCode("XB7");const X=(await loadShard(Math.floor(q.i/200)))[q.i];const R=(await loadRate(Math.floor(q.i/200)))[q.i];const st=mineSt(q,X,R,{s:"女",age:30,amt:500000}).st;const res=simRun(X,st,Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="car").S,{death:1}),q);ok("一般車禍身故不算大眾運輸加倍（國泰 XB7 50 萬）",res.total,500000);}
+/* 商品頁＝建檔：年齡不能被換掉、預設保額與保費要一樣 */
+{const w=ms=>new Promise(r=>setTimeout(r,ms));const L=[1334,9267,9276,9255,9714,10340,8404,8558,9411,9420,9001,9231,2565,8497,8999,10344,4810,14947,5738];let bad=[];const o0=Object.assign({},RECW);
+ for(const [sx,age,job] of [["男",50,1],["女",45,3]]) for(const i of L){RECW.s=sx;RECW.age=age;RECW.job=job;location.hash="#learn";await w(15);location.hash="#p"+i;for(let k=0;k<200;k++){await w(8);const d=document.getElementById("dblock"),e=document.getElementById("q-prem");if(d&&+d.dataset.i===i&&e&&e.textContent)break;}await w(20);
+  const g=id=>{const e=document.getElementById(id);return e?e.value:""};const m=(document.getElementById("q-prem")||{textContent:""}).textContent.match(/([\d,.]+)/);const pp=m?+m[1].replace(/,/g,""):0;const J=+(g("q-j")||g("q-c"))||job;const rc=await rowCalc({s:sx,age,job:J},{i});
+  if((g("q-a")!==""&&+g("q-a")!==age)||(rc.st.prem>0&&Math.abs(pp-rc.st.prem)>Math.max(1.5,pp*0.002)))bad.push([i,sx,age,job,g("q-a"),pp,rc.st.prem].join("/"));}
+ Object.assign(RECW,o0);if(bad.length)console.log(bad.join(" "));ok("商品頁與建檔的年齡、預設保費一致"+(bad.length?"："+bad.slice(0,4).join("、"):""),bad.length,0);}
 /* 二、隨機客戶：同一列保單，共用算法、總覽、建檔頁、存摺要是同一個保費 */
 let seed=20261231;const rnd=n=>{seed=(seed*1103515245+12345)%2147483648;return seed%n};const pool=P.filter(x=>x.hr&&x.hd&&!x.grp);const fx=pool.filter(x=>polCur(x)),acc=pool.filter(x=>/傷害|意外/.test(x.name));
 const ages=[0,0,5,14,15,16,30,45,65,75,80];let rows=0,bad=0;const ex=[];const box=document.createElement("div");document.body.appendChild(box);
