@@ -32,6 +32,10 @@ ok("自費金額全站同一算法（車禍 85,000）",rvCost(Object.assign({},S
   const g=id=>{const e=document.getElementById(id);return e?e.value:""};const m=(document.getElementById("q-prem")||{textContent:""}).textContent.match(/([\d,.]+)/);const pp=m?+m[1].replace(/,/g,""):0;const J=+(g("q-j")||g("q-c"))||job;const rc=await rowCalc({s:sx,age,job:J},{i});
   if((g("q-a")!==""&&+g("q-a")!==age)||(rc.st.prem>0&&Math.abs(pp-rc.st.prem)>Math.max(1.5,pp*0.002)))bad.push([i,sx,age,job,g("q-a"),pp,rc.st.prem].join("/"));}
  Object.assign(RECW,o0);if(bad.length)console.log(bad.join(" "));ok("商品頁與建檔的年齡、預設保費一致"+(bad.length?"："+bad.slice(0,4).join("、"):""),bad.length,0);}
+/* 未成年身故 */
+{const D=async(i,age,x)=>{const rc=await rowCalc({s:"男",age,job:1},Object.assign({i},x||{}));const R=simRun(rc.X,rc.st,Object.assign({},SIM_DEF,{death:1,cause:"意外"}),P[i]);return R.rows.filter(z=>z.kind==="死亡").reduce((t,z)=>t+z.pay,0)};
+ ok("滿 16 歲才有的意外身故，10 歲不給（國泰 XB7）",await D(8809,10),0);ok("同一張 40 歲照給",await D(8809,40),100000);
+ const q=await rowCalc({s:"男",age:10,job:1},{i:1743});ok("未滿 16 歲身故改退還保費（國泰鍾心滿福）",await D(1743,10),q.st.prem,1);ok("同一張 40 歲給保額",await D(1743,40),100000);ok("保費不明時未成年不能顯示成保額（12710）",await D(12710,10),0);}
 /* 二、隨機客戶：同一列保單，共用算法、總覽、建檔頁、存摺要是同一個保費 */
 let seed=20261231;const rnd=n=>{seed=(seed*1103515245+12345)%2147483648;return seed%n};const pool=P.filter(x=>x.hr&&x.hd&&!x.grp);const fx=pool.filter(x=>polCur(x)),acc=pool.filter(x=>/傷害|意外/.test(x.name));
 const ages=[0,0,5,14,15,16,30,45,65,75,80];let rows=0,bad=0;const ex=[];const box=document.createElement("div");document.body.appendChild(box);
