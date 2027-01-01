@@ -270,7 +270,8 @@ async function fillPrem(c,d){ let tot=0, miss=0, one=0; const rows=c.rows||[];
     else if(r.i!=null&&typeof P!=="undefined"&&P[r.i]&&typeof rowCalc==="function"){ /* 保費一律問共用算法（實繳、繳滿、職業、參考保費都在裡面） */
       try{ const RC=await rowCalc(c,r); if(RC&&RC.st.paid){ if(cell) cell.innerHTML='<b>0</b> 元<small>已繳滿</small>'; continue; } v=(RC&&RC.st.prem)||0; if(v>0&&RC.one){ one+=v; if(cell) cell.innerHTML=`<b>${F(v)}</b> 元<small>一次繳清</small>`; continue; } }catch(e){} }
     else v=+r.pa||0;
-    if(cell) cell.innerHTML=v>0?`<b>${F(v)}</b> 元`:'<span class="as-note">無法自動算</span>'; if(v>0) tot+=v; else miss++; }
+    const free=!v&&r.i!=null&&P[r.i]&&typeof isRider0==="function"&&isRider0(P[r.i]);
+    if(cell) cell.innerHTML=v>0?`<b>${F(v)}</b> 元`:`<span class="as-note">${free?"沒有獨立保費":"無法自動算"}</span>`; if(v>0) tot+=v; else if(!free) miss++; }
   (c.cars||[]).forEach(x=>{ if(x.prem) tot+=x.prem; });
   const t=d.querySelector("#cv-tot"); if(t) t.innerHTML=tot||one?`NT$ ${F(tot)}${miss?`<small>另 ${miss} 張無法自動算</small>`:""}${one?`<small>另有一次繳清 ${F(one)} 元</small>`:""}`:"—"; }
 function wireCV(d){
