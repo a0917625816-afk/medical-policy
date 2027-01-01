@@ -11,10 +11,13 @@ for(let a=0;a<ids.length;a+=200)L.push(...await p.evaluate(async ids=>{const out
  o.prem=prem===1?'有':prem===2?'參考':typeof noPremKind==='function'&&noPremKind(p,X)||'真缺';
  if(X){if(!X.ben||!X.ben.length)o.ben=X.rn||noBenWhy(p)?'說明':'真缺';else{o.ben='有';o.nb=X.ben.length;X.ben.forEach((b,k)=>{if(/豁免|祝壽|滿期|生存|還本|解約|紅利/.test(b.n))return;let v=null;try{v=itemAmount(b,rc.st,benFreq(b),X.ben)}catch(e){o.err=e.message}if(v>0)return;
   const why=amtKind(b,p,rc.st);o.amt.push({k,n:b.n,r:(b.r||[]).join('；'),d:(b.d||'').slice(0,260),why})})}}
+ /* 算得出來嗎：保額單位對不上（每日幾十萬）、或按單位投保卻算不出倍數 */
+ if(X&&X.ben&&o.g==='人壽醫療類'){const nx=X.ben.filter(b=>/^(?:保額|日額) × [\d.]+ 倍$/.test((b.r||[]).find(r=>/×/.test(r))||'')&&!b.rg&&!b.only&&!b.pin);if(rc.st.unit&&nx.length&&nx.every(b=>!(itemAmount(b,rc.st,benFreq(b),X.ben)>0)))o.calc='按單位投保，倍數算不出';
+  const S=Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==='stroke').S);if(simRun(X,rc.st,S,p).rows.some(z=>/金額異常偏高/.test(z.note||'')))o.calc='每日金額異常偏高'}
  out.push(o)}return out},ids.slice(a,a+200)));
-fs.writeFileSync(OUT,JSON.stringify(L));const G={};for(const o of L){const g=G[o.g]=G[o.g]||{現售:0,缺條款:0,缺給付項目:0,缺金額:0,缺保費:0,程式錯誤:0};g.現售++;if(!o.cl)g.缺條款++;if(o.ben==='真缺')g.缺給付項目++;if(o.amt.some(a=>a.why==='真缺'))g.缺金額++;if(o.prem==='真缺')g.缺保費++;if(o.err)g.程式錯誤++}
+fs.writeFileSync(OUT,JSON.stringify(L));const G={};for(const o of L){const g=G[o.g]=G[o.g]||{現售:0,缺條款:0,缺給付項目:0,缺金額:0,缺保費:0,算不出:0,程式錯誤:0};g.現售++;if(!o.cl)g.缺條款++;if(o.ben==='真缺')g.缺給付項目++;if(o.amt.some(a=>a.why==='真缺'))g.缺金額++;if(o.prem==='真缺')g.缺保費++;if(o.calc)g.算不出++;if(o.err)g.程式錯誤++}
 console.table(G);
 /* 上線門檻：缺口只能變少不能變多，也不能有程式錯誤。補好之後用 --save 更新基準 */
-const BF='tools/audit/baseline.json';const cur={};for(const g in G)cur[g]={缺條款:G[g].缺條款,缺給付項目:G[g].缺給付項目,缺金額:G[g].缺金額,缺保費:G[g].缺保費,程式錯誤:G[g].程式錯誤};
+const BF='tools/audit/baseline.json';const cur={};for(const g in G)cur[g]={缺條款:G[g].缺條款,缺給付項目:G[g].缺給付項目,缺金額:G[g].缺金額,缺保費:G[g].缺保費,算不出:G[g].算不出,程式錯誤:G[g].程式錯誤};
 let bad=0;if(fs.existsSync(BF)&&!process.argv.includes('--save')){const B=JSON.parse(fs.readFileSync(BF));for(const g in cur)for(const k in cur[g])if(cur[g][k]>((B[g]||{})[k]??0)){bad++;console.log('NG  ',g,k,'從',(B[g]||{})[k],'變成',cur[g][k])}}else fs.writeFileSync(BF,JSON.stringify(cur,null,1));
-const need=L.filter(o=>!o.cl||o.ben==='真缺'||o.prem==='真缺'||o.amt.some(a=>a.why==='真缺')).map(o=>({i:o.i,c:o.c,n:o.n,co:o.co,g:o.g,缺:[!o.cl?'條款':'',o.ben==='真缺'?'給付項目':'',o.prem==='真缺'?'保費':'',...o.amt.filter(a=>a.why==='真缺').map(a=>'金額：'+a.n)].filter(Boolean)}));fs.writeFileSync('ops/need_all.json',JSON.stringify(need).replace(/\},\{/g,'},\n{'));console.log('待補總表',need.length,'張；',bad?'有缺口變多，不能上線':'門檻通過');if(bad)process.exitCode=1;await b.close()})().catch(e=>{console.log('普查失敗',e.message);process.exit(1)});
+const need=L.filter(o=>!o.cl||o.ben==='真缺'||o.prem==='真缺'||o.calc||o.amt.some(a=>a.why==='真缺')).map(o=>({i:o.i,c:o.c,n:o.n,co:o.co,g:o.g,缺:[!o.cl?'條款':'',o.ben==='真缺'?'給付項目':'',o.prem==='真缺'?'保費':'',o.calc||'',...o.amt.filter(a=>a.why==='真缺').map(a=>'金額：'+a.n)].filter(Boolean)}));fs.writeFileSync('ops/need_all.json',JSON.stringify(need).replace(/\},\{/g,'},\n{'));console.log('待補總表',need.length,'張；',bad?'有缺口變多，不能上線':'門檻通過');if(bad)process.exitCode=1;await b.close()})().catch(e=>{console.log('普查失敗',e.message);process.exit(1)});
