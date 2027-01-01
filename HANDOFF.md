@@ -53,3 +53,6 @@
 - 資料檔版本改用內容雜湊（const HV），由 tools/stamp.py 產生；build_dz.py、apply_codes.py 結尾會自動跑。手動改資料或 snap.js 後也要跑一次 python3 tools/stamp.py。
 - sw.js 離線快取：有版本號的資料直接用快取；網頁本身先連網。
 - 圖示改 ic/*.webp；Google 字型改成不阻擋畫面。
+
+## 上線前總檢查（2027/1/1 起必跑）
+`tools/check_all.sh`：全站普查（每張現售商品的條款、給付項目、金額、保費）＋121 項理賠＋跨頁一致。缺口變多就不能上線。待補總表在 `ops/need_all.json`，補完後 `node tools/audit/full.js /tmp/full.json --save` 更新基準。
