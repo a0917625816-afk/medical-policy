@@ -32,6 +32,8 @@ ok("自費金額全站同一算法（車禍 85,000）",rvCost(Object.assign({},S
   const g=id=>{const e=document.getElementById(id);return e?e.value:""};const m=(document.getElementById("q-prem")||{textContent:""}).textContent.match(/([\d,.]+)/);const pp=m?+m[1].replace(/,/g,""):0;const J=+(g("q-j")||g("q-c"))||job;const rc=await rowCalc({s:sx,age,job:J},{i});
   if((g("q-a")!==""&&+g("q-a")!==age)||(rc.st.prem>0&&Math.abs(pp-rc.st.prem)>Math.max(1.5,pp*0.002)))bad.push([i,sx,age,job,g("q-a"),pp,rc.st.prem].join("/"));}
  Object.assign(RECW,o0);if(bad.length)console.log(bad.join(" "));ok("商品頁與建檔的年齡、預設保費一致"+(bad.length?"："+bad.slice(0,4).join("、"):""),bad.length,0);}
+/* 上面換計劃，下面理賠金額要一起換 */
+{const w=ms=>new Promise(r=>setTimeout(r,ms));RECW.job=1;for(const [i,lab,prem] of [[16923,"計劃A04（含實支實付）",7525],[17074,"計劃C（含醫療附約）",4340],[9108,"計劃5",3628]]){location.hash="#learn";await w(20);location.hash="#p"+i;let q=null;for(let k=0;k<200;k++){await w(10);const d=document.getElementById("dblock");q=document.getElementById("q-l");if(d&&+d.dataset.i===i&&q)break;}await w(30);q.value=[...q.options].find(o=>o.textContent===lab).value;q.dispatchEvent(new Event("input",{bubbles:true}));ok("換計劃保費與理賠一起換（"+i+" "+lab+"）",CUR_ST&&CUR_ST.plan===lab&&document.querySelectorAll("#claims [data-pp]").length===0?CUR_ST.prem:-1,prem);}}
 /* 未成年身故 */
 {const D=async(i,age,x)=>{const rc=await rowCalc({s:"男",age,job:1},Object.assign({i},x||{}));const R=simRun(rc.X,rc.st,Object.assign({},SIM_DEF,{death:1,cause:"意外"}),P[i]);return R.rows.filter(z=>z.kind==="死亡").reduce((t,z)=>t+z.pay,0)};
  ok("滿 16 歲才有的意外身故，10 歲不給（國泰 XB7）",await D(8809,10),0);ok("同一張 40 歲照給",await D(8809,40),100000);

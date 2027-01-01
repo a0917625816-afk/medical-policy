@@ -6,7 +6,7 @@ await p.goto('http://localhost:8765/index.html',{waitUntil:'load'});await p.wait
 const ids=await p.evaluate(()=>P.filter(x=>onSale(x)&&!x.grp).map(x=>x.i));const L=[];
 for(let a=0;a<ids.length;a+=200)L.push(...await p.evaluate(async ids=>{const out=[];for(const i of ids){const p=P[i];const co=CO[p.co]||p.co;const pc=/產物|產險/.test(co+p.name)&&!/人壽/.test(co+p.name);
  const o={i,c:(p.codes||[])[0]||'',n:p.name,co,t:p.type,g:pc?'產險':p.type===15?'壽險儲蓄':p.type===11?'海外突發':[8,9,14].includes(p.type)?'人壽意外':'人壽醫療類',cl:1,ben:'',amt:[],prem:''};
- let X=null,prem=0,rc=null;try{for(const [s,age] of [['男',30],['女',30],['男',0],['女',10],['男',20],['女',45],['男',55],['男',62]]){const q=await rowCalc({s,age,job:1},{i});rc=rc||q;if(q.st.prem>0){prem=q.fxq?2:1;rc=q;break}}X=rc&&rc.X}catch(e){o.err=e.message}
+ let X=null,prem=0,rc=null;try{for(const [s,age,job] of [['男',30],['女',30],['男',0],['女',10],['男',20],['女',45],['男',55],['男',62],['男',70],['男',40,5]]){const q=await rowCalc({s,age,job:job||1},{i});rc=rc||q;if(q.st.prem>0){prem=q.fxq?2:1;rc=q;break}}X=rc&&rc.X}catch(e){o.err=e.message}
  if(!p.hd||!X)o.cl=0;
  o.prem=prem===1?'有':prem===2?'參考':typeof noPremKind==='function'&&noPremKind(p,X)||'真缺';
  if(X){if(!X.ben||!X.ben.length)o.ben=X.rn||noBenWhy(p)?'說明':'真缺';else{o.ben='有';o.nb=X.ben.length;X.ben.forEach((b,k)=>{if(/豁免|祝壽|滿期|生存|還本|解約|紅利/.test(b.n))return;let v=null;try{v=itemAmount(b,rc.st,benFreq(b),X.ben)}catch(e){o.err=e.message}if(v>0)return;
@@ -17,8 +17,8 @@ for(let a=0;a<ids.length;a+=200)L.push(...await p.evaluate(async ids=>{const out
  out.push(o)}return out},ids.slice(a,a+200)));
 /* 保費缺口再分：不另收保費、官方登錄時就沒公開數字、真缺（查得到但還沒補） */
 const NR={};for(const f of fs.readdirSync('r'))if(/^\d+\.json$/.test(f)){const d=JSON.parse(fs.readFileSync('r/'+f));for(const k in d)if(d[k]&&d[k].nr)NR[k]=d[k].nr}
-for(const o of L)if(o.prem==='真缺'&&NR[o.i]){o.nr=NR[o.i];o.prem=/不另收保費/.test(o.nr)?'不另收':/只列計算公式|請洽本公司|沒有基準保費|不適用個人/.test(o.nr)?'官方未公開':'真缺'}
-fs.writeFileSync(OUT,JSON.stringify(L));const G={};for(const o of L){const g=G[o.g]=G[o.g]||{現售:0,缺條款:0,缺給付項目:0,缺金額:0,缺保費:0,官方未公開保費:0,算不出:0,程式錯誤:0};g.現售++;if(!o.cl)g.缺條款++;if(o.ben==='真缺')g.缺給付項目++;if(o.amt.some(a=>a.why==='真缺'))g.缺金額++;if(o.prem==='真缺')g.缺保費++;if(o.prem==='官方未公開')g.官方未公開保費++;if(o.calc)g.算不出++;if(o.err)g.程式錯誤++}
+for(const o of L)if(/^(真缺|專案價|依天數計價|併入主約)$/.test(o.prem)&&NR[o.i]){o.nr=NR[o.i];o.prem=/不另收保費/.test(o.nr)?'不另收':/只列計算公式|請洽本公司|沒有基準保費|不適用個人/.test(o.nr)?'官方未公開':o.prem}
+fs.writeFileSync(OUT,JSON.stringify(L));const G={};for(const o of L){const g=G[o.g]=G[o.g]||{現售:0,缺條款:0,缺給付項目:0,缺金額:0,缺保費:0,官方未公開保費:0,專案價:0,依天數計價:0,併入主約:0,算不出:0,程式錯誤:0};g.現售++;if(!o.cl)g.缺條款++;if(o.ben==='真缺')g.缺給付項目++;if(o.amt.some(a=>a.why==='真缺'))g.缺金額++;if(o.prem==='真缺')g.缺保費++;if(o.prem==='官方未公開')g.官方未公開保費++;if(['專案價','依天數計價','併入主約'].includes(o.prem))g[o.prem]++;if(o.calc)g.算不出++;if(o.err)g.程式錯誤++}
 console.table(G);
 /* 上線門檻：缺口只能變少不能變多，也不能有程式錯誤。補好之後用 --save 更新基準 */
 const BF='tools/audit/baseline.json';const cur={};for(const g in G)cur[g]={缺條款:G[g].缺條款,缺給付項目:G[g].缺給付項目,缺金額:G[g].缺金額,缺保費:G[g].缺保費,官方未公開保費:G[g].官方未公開保費,算不出:G[g].算不出,程式錯誤:G[g].程式錯誤};
