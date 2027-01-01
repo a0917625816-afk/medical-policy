@@ -65,7 +65,7 @@ const spCall=c=>(c.name||"客戶")+(c.s==="女"?" 小姐":" 先生");
 async function spData(c,g){
   const rows=c.rows.map((r,k)=>({r,k})).filter(x=>x.r.g===g&&!x.r.cust&&x.r.proj==null&&P[x.r.i]).sort((a,b)=>kForm(a.r)-kForm(b.r));
   const its=[];
-  for(const {r} of rows){ const p=P[r.i], n=Math.floor(p.i/200); const X=(await loadShard(n)||{})[p.i]||{}; const R=p.hr?((await loadRate(n))||{})[p.i]:null;
+  for(const {r} of rows){ const p=P[r.i], n=Math.floor(p.i/200); const X=(await loadShard(n)||{})[p.i]||{}; const R=await rateOf(p);
     let st={}, age=kIssueAge(c.age,r,p,c.bd); try{ const RC=await rowCalc(c,r); st=RC.st; age=RC.ia; }catch(e){}
     const prem=+r.pa>0?+r.pa:Math.round(st.prem||(st.paid?st.prem0:0)||0); const yv=String(r.y||st.y||""); const ym=yv.match(/(\d+)\s*年/); const yrs=/躉繳/.test(yv)?1:ym?+ym[1]:(st.yrs||0);
     const ben=(X.ben||[]).filter(b=>b.fc||!(X.ben||[]).some(z=>z.fc)).map(b=>{ const f=benFreq(b); let A=null; try{ A=itemAmount(b,st,f,X.ben); }catch(e){} return {b,f,st,A:A>0?Math.round(A):null}; });

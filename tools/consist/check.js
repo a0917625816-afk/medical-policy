@@ -22,7 +22,7 @@ const B=(who,rows)=>bundleCalc({items:rows.map(item)},who);
 {const q=byCode("XB7");const o=await B({s:"男",age:15,job:1},[{i:q.i,amt:1000000}]);ok("意外身故保額不能當成意外實支限額（國泰 XB7）",o.M.accReal,0);}
 ok("自費金額全站同一算法（車禍 85,000）",rvCost(Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="car").S)),simFee(Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="car").S)));
 {const t=rocToday(),y=Math.floor(t/10000);KC.push({id:"zzb",name:"生日",s:"男",age:40,bd:(y-46)+"/01/02",rows:[]});kcAgeSync();const c=KC.find(c=>c.id==="zzb");ok("有生日的客戶年齡自動依生日更新",c.age,insAge(rocD(c.bd),t));KC=KC.filter(c=>c.id!=="zzb");}
-{const per=async i=>{const pp=P[i];const X=(await loadShard(Math.floor(i/200)))[i];const R=pp.hr?(await loadRate(Math.floor(i/200)))[i]:null;const st=mineSt(pp,X,R,{s:"男",age:40}).st;const res=simRun(X,st,Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="ltc").S),pp);return res.rows.filter(z=>z.periodic&&z.pay>0).map(z=>perLab(z).split("，")[0])[0]||""};
+{const per=async i=>{const pp=P[i];const X=(await loadShard(Math.floor(i/200)))[i];const R=await rateOf(pp);const st=mineSt(pp,X,R,{s:"男",age:40}).st;const res=simRun(X,st,Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="ltc").S),pp);return res.rows.filter(z=>z.periodic&&z.pay>0).map(z=>perLab(z).split("，")[0])[0]||""};
  ok("每月給付要標每月（臺銀 HU）",(await per(819))==="每月"?1:0,1);ok("每半年給付要標每半年（三商 ALTC）",(await per(3303))==="每半年"?1:0,1);}
 {const b=await bundleCalc({items:[{i:3056,y:"躉繳"},{i:2683}]},{s:"男",age:40,job:1});ok("躉繳不加進年繳合計，另外列",b.one>0&&b.prem<b.one?1:0,1);}
 {const q=byCode("XB7");const X=(await loadShard(Math.floor(q.i/200)))[q.i];const R=(await loadRate(Math.floor(q.i/200)))[q.i];const st=mineSt(q,X,R,{s:"女",age:30,amt:500000}).st;const res=simRun(X,st,Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==="car").S,{death:1}),q);ok("一般車禍身故不算大眾運輸加倍（國泰 XB7 50 萬）",res.total,500000);}
@@ -35,7 +35,7 @@ ok("自費金額全站同一算法（車禍 85,000）",rvCost(Object.assign({},S
 /* 未成年身故 */
 {const D=async(i,age,x)=>{const rc=await rowCalc({s:"男",age,job:1},Object.assign({i},x||{}));const R=simRun(rc.X,rc.st,Object.assign({},SIM_DEF,{death:1,cause:"意外"}),P[i]);return R.rows.filter(z=>z.kind==="死亡").reduce((t,z)=>t+z.pay,0)};
  ok("滿 16 歲才有的意外身故，10 歲不給（國泰 XB7）",await D(8809,10),0);ok("同一張 40 歲照給",await D(8809,40),100000);
- const q=await rowCalc({s:"男",age:10,job:1},{i:1743});ok("未滿 16 歲身故改退還保費（國泰鍾心滿福）",await D(1743,10),q.st.prem,1);ok("同一張 40 歲給保額",await D(1743,40),100000);ok("保費不明時未成年不能顯示成保額（12710）",await D(12710,10),0);}
+ const q=await rowCalc({s:"男",age:10,job:1},{i:1743});ok("未滿 16 歲身故改退還保費（國泰鍾心滿福）",await D(1743,10),q.st.prem,1);ok("同一張 40 歲給保額",await D(1743,40),100000);const q2=await rowCalc({s:"男",age:10,job:1},{i:12710});ok("未成年身故退還保費＝該列保費（12710）",await D(12710,10),q2.st.prem,1);{const q3=await rowCalc({s:"男",age:10,job:1},{i:13334});ok("保費不明時未成年不能顯示成保額（13334）",q3.st.prem?1:await D(13334,10),0);}}
 /* 依已繳保費給付 */
 {const D=async(i,x)=>{const rc=await rowCalc({s:"女",age:45,job:1},Object.assign({i},x||{}));const R=simRun(rc.X,rc.st,Object.assign({},SIM_DEF,{death:1}),P[i]);return [R.rows.filter(z=>z.kind==="死亡").reduce((t,z)=>t+z.pay,0),rc.st.prem]};
  const q=await D(1326);ok("身故依已繳保費 1.02 倍（保誠樂齡長青）",q[0],q[1]*1.02,1);
