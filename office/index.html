@@ -470,7 +470,7 @@ const R_={
 sum(d){const s=d.sum,mc=Math.max(...Object.values(s.cat)),mb=s.byco[0][2];return `<p class="note">資料日期 ${esc(d.upd)}。數字直接取自保單大全目前的資料。</p><div class="grid">
 <div class="tile"><small>保單總數</small><b>${n(s.pol)}<em>張</em></b></div><div class="tile g"><small>現售中</small><b>${n(s.on)}<em>張</em></b></div>
 <div class="tile g"><small>近 ${d.days} 天新上架</small><b>${n(s.new)}<em>張</em></b></div><div class="tile"><small>儲蓄壽險現售</small><b>${n(s.savOn)}<em>／${n(s.sav)}</em></b></div>
-<div class="tile r"><small>巡查確認停售</small><b>${n(s.stop)}<em>張</em></b></div><div class="tile"><small>銷售狀態待確認</small><b>${n(s.check)}<em>張</em></b></div></div>
+<div class="tile r"><small>巡查確認停售</small><b>${n(s.stop)}<em>張</em></b></div><div class="tile"><small>停售巡查：待確認</small><b>${n(s.check)}<em>張</em></b></div></div>
 <h3>三大類（現售／全部）</h3>${Object.keys(s.cat).map(k=>bar(k,s.catOn[k]||0,mc,n(s.catOn[k]||0)+'／'+n(s.cat[k]))).join('')}
 <h3>現售商品最多的公司</h3>${s.byco.slice(0,10).map(r=>bar(r[0].replace(/（.*）/,''),r[2],mb)).join('')}
 <h3>資料健檢</h3><div class="card"><ul><li>費率檢查（${esc(md(s.qa.d))}）：查了 ${n(s.qa.checked)} 張，${n(s.qa.flagged)} 張數字可疑、待覆核</li><li>停售巡查：上次 ${esc(md(s.patrol))}</li><li>儲蓄險清單更新 ${esc(md(s.savUpd))}；宣告利率更新 ${esc(md(s.decl.upd))}${s.decl.late.length?'，還沒拿到本月利率：'+esc(s.decl.late.join('、')):''}</li><li>待補資料工單（${esc(md(s.tkUpd))}）：${Object.entries(s.tk).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' '+n(v)).join('、')}</li></ul></div>`},
