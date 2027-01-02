@@ -16,8 +16,8 @@ for(let a=0;a<ids.length;a+=200)L.push(...await p.evaluate(async ids=>{const out
   const S=Object.assign({},SIM_DEF,SIM_PRESETS.find(z=>z.k==='stroke').S);if(simRun(X,rc.st,S,p).rows.some(z=>/金額異常偏高/.test(z.note||'')))o.calc='每日金額異常偏高'}
  out.push(o)}return out},ids.slice(a,a+200)));
 /* 保費缺口再分：不另收保費、官方登錄時就沒公開數字、真缺（查得到但還沒補） */
-const NR={};for(const f of fs.readdirSync('r'))if(/^\d+\.json$/.test(f)){const d=JSON.parse(fs.readFileSync('r/'+f));for(const k in d)if(d[k]&&d[k].nr)NR[k]=d[k].nr}
-for(const o of L)if(/^(真缺|專案價|依天數計價|併入主約)$/.test(o.prem)&&NR[o.i]){o.nr=NR[o.i];o.prem=/不另收保費/.test(o.nr)?'不另收':/只列計算公式|請洽本公司|沒有基準保費|不適用個人/.test(o.nr)?'官方未公開':o.prem}
+const NR={};for(const f of fs.readdirSync('r'))if(/^\d+\.json$/.test(f)){const d=JSON.parse(fs.readFileSync('r/'+f));for(const k in d)if(d[k]&&(d[k].nr||d[k].why))NR[k]=d[k].nr||d[k].why}
+for(const o of L)if(/^(真缺|專案價|依天數計價|併入主約)$/.test(o.prem)&&NR[o.i]){o.nr=NR[o.i];o.prem=/不另收保費/.test(o.nr)?"不另收":/依投保天數/.test(o.nr)?"依天數計價":/未登錄這張商品|請業務員報價|年金險沒有固定保費|不能換算|不能用單一年齡|分開計價|只列計算公式|請洽本公司|沒有基準保費|不適用個人/.test(o.nr)?'官方未公開':o.prem}
 fs.writeFileSync(OUT,JSON.stringify(L));const G={};for(const o of L){const g=G[o.g]=G[o.g]||{現售:0,缺條款:0,缺給付項目:0,缺金額:0,缺保費:0,官方未公開保費:0,專案價:0,依天數計價:0,併入主約:0,算不出:0,程式錯誤:0};g.現售++;if(!o.cl)g.缺條款++;if(o.ben==='真缺')g.缺給付項目++;if(o.amt.some(a=>a.why==='真缺'))g.缺金額++;if(o.prem==='真缺')g.缺保費++;if(o.prem==='官方未公開')g.官方未公開保費++;if(['專案價','依天數計價','併入主約'].includes(o.prem))g[o.prem]++;if(o.calc)g.算不出++;if(o.err)g.程式錯誤++}
 console.table(G);
 /* 上線門檻：缺口只能變少不能變多，也不能有程式錯誤。補好之後用 --save 更新基準 */
