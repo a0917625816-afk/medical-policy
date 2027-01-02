@@ -1,4 +1,4 @@
-/* 理賠小助手：業務員查「申請理賠要準備什麼」。資料在 claims/all.json（只取自各保險公司官網），不呼叫 AI。 */
+/* 理賠小助手：業務員查「申請理賠要準備什麼」。資料在 claims/all.json（各保險公司官網與保發中心公開的各家條款），不呼叫 AI。 */
 (function(){
 "use strict";
 const TYPES=["住院","手術","癌症","意外","重大傷病","身故"];
@@ -74,9 +74,8 @@ function lineText(o,t,x,from){
   L.push("",isSv(t)?"・實際辦理方式以保險公司通知為準。":"・實際可能另需其他文件，以保險公司通知為準。");
   const f=formsOf(o,t).find(f=>goodUrl(f.u)); const s0=srcOf(o,x,t); if(f) L.push(`・${f.t}：${f.u}`); else if(s0&&goodUrl(s0.u)) L.push(`・官網說明：${s0.u}`);
   if(o.tel) L.push(`・${o.n}客服：${o.tel}`);
-  L.push("",`※ 依保險公司官網整理（${o.chk||DB.at} 查證）。${isSv(t)?"實際規定":"是否給付及應備文件"}，以保險公司公告及保單條款為準。`); return L.join("\n");
+  L.push("",`※ 依${x.lim?"這家公司特定商品的保單條款":"保險公司官網"}整理（${o.chk||DB.at} 查證）${x.lim?"，您的商品可能略有不同":""}。${isSv(t)?"實際規定":"是否給付及應備文件"}，以保險公司公告及保單條款為準。`); return L.join("\n");
 }
-const TECH=/https?:|被擋|阻擋|沒寫|未讀|任務|此格|暫存|摘要|抓取|robots|讀不到|讀取|本次|工具|人工|打不開|開不了|對照表|待確認|查不到|無法/;
 async function copy(t){ try{ await navigator.clipboard.writeText(t); }catch(e){ const a=document.createElement("textarea"); a.value=t; a.style.cssText="position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(_){} a.remove(); } say("已複製，可以貼到 LINE"); }
 function telHTML(o){ return o.tel?`<a class="cb-tel" href="tel:${esc(o.tel.replace(/[^\d+]/g,""))}">☎ ${esc(o.n)}客服 ${esc(o.tel)}</a>`:`<span class="cb-tel off">客服電話：官網尚未查到</span>`; }
 const FRE={"受益人變更":/變更|批改|契約內容/,"基本資料變更":/變更|批改|契約內容/,"補發保單":/補發|變更|批改|契約內容/,"解約":/終止|解約|退保/,"復效":/復效/,"繳費":/繳費|授權|扣款|付款/,"保單借款":/借款|貸款/,"投保體檢":/體檢|告知/};
@@ -89,15 +88,15 @@ function answerHTML(c,t,from){
     if(sc) h+=answerHTML(sc,t,o.n); return h; }
   if(!t) return overviewHTML(c);
   const x=cell(o,t); const s=srcOf(o,x,t);
-  if(x.st==="不適用") return `<div class="cb-card"><h4>${esc(o.n)}｜${esc(t)}</h4><p>${o.k==="產"?"產險公司沒有這項業務。":"這家公司沒有這項業務。"}</p>${telHTML(o)}</div>${typeBar(c,t)}`;
+  if(x.st==="不適用") return `<div class="cb-card"><h4>${esc(o.n)}｜${esc(t)}</h4><p>${isSv(t)?(o.k==="產"?"產險公司沒有這項業務。":"這家公司沒有這項業務。"):`<b>這家公司沒有這類商品</b>，所以沒有應備文件清單。`}</p>${isSv(t)?"":(x.n||[]).slice(0,2).map(n=>`<p class="cb-fine">${esc(n)}</p>`).join("")}${telHTML(o)}</div>${typeBar(c,t)}`;
   if(x.st!=="完成"){ logMiss(`${o.n} ${t}`,"待補");
-    return `<div class="cb-card"><h4>${esc(o.n)}｜${t}</h4><p class="cb-warn">這一項目前<b>沒有資料</b>：保險公司官網還查不到明確的${isSv(t)?"說明":"應備文件"}，我們不用別家的資料代替。</p>${(x.n||[]).filter(n=>!TECH.test(n)).slice(0,2).map(n=>`<p class="cb-fine">${esc(n)}</p>`).join("")}<p>請直接向保險公司確認：</p>${telHTML(o)}<div class="cb-links">${formsHTML(o,t)}</div><p class="cb-fine">已記下這個問題，之後補上。</p></div>${typeBar(c,t)}`; }
+    return `<div class="cb-card"><h4>${esc(o.n)}｜${t}</h4><p class="cb-warn">這一項目前<b>沒有資料</b>：保險公司官網還查不到明確的${isSv(t)?"說明":"應備文件"}，我們不用別家的資料代替。</p>${(x.n||[]).slice(0,2).map(n=>`<p class="cb-fine">${esc(n)}</p>`).join("")}<p>請直接向保險公司確認：</p>${telHTML(o)}<div class="cb-links">${formsHTML(o,t)}</div><p class="cb-fine">已記下這個問題，之後補上。</p></div>${typeBar(c,t)}`; }
   const txt=lineText(o,t,x,from); const aka=(o.aka||[]).filter(a=>!/（|\(/.test(a)&&a!==o.n&&/三商美邦人壽|台新人壽|康健人壽|中國人壽/.test(a)).slice(0,1);
   return `<div class="cb-card" data-line="${esc(txt)}"><h4>${esc(o.n)}｜${lab(t)}${from?`<small>（${esc(from)}保單適用）</small>`:aka.length?`<small>（原 ${esc(aka.join("、"))}）</small>`:""}</h4>
     ${x.lim?`<p class="cb-warn">依特定商品的條款整理，其他商品請對照保單條款。</p>`:""}
     <p class="cb-h">${t==="繳費"?"可以怎麼繳":isSv(t)?"怎麼辦、要準備什麼":"要準備的文件"}</p><ol class="cb-docs">${x.d.map(d=>`<li>${esc(d)}</li>`).join("")}</ol>
     <button type="button" class="cb-copy" data-copy>複製成 LINE 訊息</button>
-    ${(x.n||[]).filter(n=>!TECH.test(n)).length?`<p class="cb-h">注意事項（給業務員看，不會複製給客戶）</p><ul class="cb-notes">${x.n.filter(n=>!TECH.test(n)).slice(0,6).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}
+    ${(x.n||[]).length?`<p class="cb-h">注意事項（給業務員看，不會複製給客戶）</p><ul class="cb-notes">${x.n.slice(0,8).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}
     <div class="cb-links">${formsHTML(o,t)}</div>${telHTML(o)}
     <p class="cb-src">出處：${s&&s.u?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t||"保險公司官網")}</a>`:"保險公司官網"}${s&&s.upd?`（官方文件日期 ${esc(s.upd)}）`:""}・查證日 ${esc(o.chk||DB.at)}</p>
     <p class="cb-dis">${isSv(t)?"本工具只整理官網公開的辦理方式；實際以保險公司公告及保單條款為準。":"本工具只整理「要準備什麼」，不判斷會不會賠；一切以保險公司公告及保單條款為準。"}</p>
