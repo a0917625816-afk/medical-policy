@@ -4,42 +4,55 @@
  "checked": "2026-12-30",
  "src": [
   {
-   "t": "傷害暨健康保險契約批改申請書",
-   "u": "https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf",
+   "t": "第一產物保險問與答（傷健險）",
+   "u": "https://www.firstins.com.tw/WebOW/SERVICE/FAQ?type=20261109163606555",
    "upd": "",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   },
   {
    "t": "保險 Q&A",
-   "u": "https://www.firstins.com.tw/service/qna",
+   "u": "https://www.firstins.com.tw/WebOW/SERVICE/FAQ",
    "upd": "",
-   "checked": "2026-12-30"
-  }
- ],
- "forms": [
+   "checked": "2027-01-02"
+  },
   {
-   "t": "傷害暨健康保險契約批改申請書",
-   "u": "https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf"
+   "t": "「第一產物樂活高齡個人傷害保險」條款（保發中心公開）",
+   "u": "https://insprod.tii.org.tw/DetailList.aspx?productId=110151424500250101",
+   "upd": "",
+   "checked": "2027-01-02"
+  },
+  {
+   "t": "「第一產物新視界健康保險」條款（保發中心公開）",
+   "u": "https://insprod.tii.org.tw/DetailList.aspx?productId=110161630100060003",
+   "upd": "",
+   "checked": "2027-01-02"
   }
  ],
+ "forms": [],
  "topics": {
   "受益人變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "傷害暨健康保險契約批改申請書抓取失敗：https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf"
+   "st": "完成",
+   "docs": [
+    "填公司的變更申請書",
+    "附被保險人的同意書"
    ],
-   "src": 0
+   "notes": [
+    "依「第一產物樂活高齡個人傷害保險」條款整理，申請書名稱和其他附件請先問客服",
+    "要在保險事故發生前申請",
+    "失能、醫療保險金的受益人是被保險人本人，不能變更"
+   ],
+   "src": 2
   },
   "基本資料變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "傷害暨健康保險契約批改申請書抓取失敗：https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf",
-    "常見問題的「批改相關問題」沒標險種、內容以火險為主，不能確定適用傷害／健康險（https://www.firstins.com.tw/service/qna）",
-    "Q&A 寫改通訊地址：填批改申請書由要／被保險人簽章"
+   "st": "完成",
+   "docs": [
+    "要保人用書面或公司同意的其他方式，通知公司改住所"
    ],
-   "src": 1
+   "notes": [
+    "依「第一產物新視界健康保險」條款整理，申請書名稱和其他附件請先問客服",
+    "沒通知的話，公司會照原本的住所寄通知"
+   ],
+   "src": 3
   },
   "復效": {
    "st": "不適用",
@@ -50,22 +63,22 @@
    "src": 0
   },
   "解約": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "傷害暨健康保險契約批改申請書抓取失敗：https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf",
-    "常見問題的「批改相關問題」沒標險種、內容以火險為主，不能確定適用傷害／健康險（https://www.firstins.com.tw/service/qna）",
-    "Q&A 寫退保：批改申請書（要／被保險人簽章）、收回保單與收據正副本、身分證明、匯款帳號"
+   "st": "完成",
+   "docs": [
+    "要保人用書面通知公司終止契約"
    ],
-   "src": 1
+   "notes": [
+    "依「第一產物樂活高齡個人傷害保險」條款整理，申請書名稱和其他附件請先問客服",
+    "公司收到通知時生效",
+    "按短期費率扣掉已經過的保費，退還剩下的未滿期保費"
+   ],
+   "src": 2
   },
   "補發保單": {
    "st": "待補",
    "docs": [],
    "notes": [
-    "傷害暨健康保險契約批改申請書抓取失敗：https://www.firstins.com.tw/laravel-filemanager/files/shares/63746496355d8.pdf",
-    "常見問題的「批改相關問題」沒標險種、內容以火險為主，不能確定適用傷害／健康險（https://www.firstins.com.tw/service/qna）",
-    "Q&A 寫補發：批改申請書加切結書說明原因，要／被保險人簽章"
+    "第一產物官網改版後，沒有公開這一項的做法"
    ],
    "src": 1
   },
@@ -73,7 +86,7 @@
    "st": "待補",
    "docs": [],
    "notes": [
-    "官網搜尋與 Q&A 沒有找到繳費方式說明：https://www.firstins.com.tw/service/qna"
+    "第一產物官網改版後，沒有公開這一項的做法"
    ],
    "src": 1
   },

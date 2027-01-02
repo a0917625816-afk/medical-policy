@@ -20,9 +20,29 @@
    "u": "https://ec2.hotains.com.tw/payment/officialpayment",
    "upd": "",
    "checked": "2026-12-30"
+  },
+  {
+   "t": "人身保險批改申請書",
+   "u": "https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20241115_64a75668-92cb-4a15-84d0-73f1c0800486/4f0af79b-523e-452a-bc57-81dc6cba15f0.pdf",
+   "upd": "2024.08",
+   "checked": "2027-01-02"
+  },
+  {
+   "t": "人身保險終止／註銷申請書",
+   "u": "https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20241115_c9c4a87d-d9fb-4b09-93b1-7436186f505d/03db708f-d83d-4b73-9626-37fd6d14139b.pdf",
+   "upd": "2024.08",
+   "checked": "2027-01-02"
   }
  ],
  "forms": [
+  {
+   "t": "人身保險批改申請書",
+   "u": "https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20241115_64a75668-92cb-4a15-84d0-73f1c0800486/4f0af79b-523e-452a-bc57-81dc6cba15f0.pdf"
+  },
+  {
+   "t": "人身保險終止／註銷申請書",
+   "u": "https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20241115_c9c4a87d-d9fb-4b09-93b1-7436186f505d/03db708f-d83d-4b73-9626-37fd6d14139b.pdf"
+  },
   {
    "t": "個人財產保險批改申請書（僅個人綜合保障保險）",
    "u": "https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20250729_22bd4ffb-e6eb-4533-a39c-0a8440971592/d09c9193-1262-437d-9b78-76510777bb97.pdf"
@@ -38,23 +58,28 @@
  ],
  "topics": {
   "受益人變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "傷害／健康險批改表單清單抓不到（頁面內容沒載入）：https://www.hotains.com.tw/download/change/health/1",
-    "只讀到「個人綜合保障保險（G50）」用的個人財產保險批改申請書（2025.07 版）：https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20250729_22bd4ffb-e6eb-4533-a39c-0a8440971592/d09c9193-1262-437d-9b78-76510777bb97.pdf"
+   "st": "完成",
+   "docs": [
+    "填人身保險批改申請書的「身故保險金受益人」",
+    "完整寫出變更後的所有受益人、關係、聯絡方式和給付方式"
    ],
-   "src": 0
+   "notes": [
+    "要保人、被保險人親簽；未成年或受監護宣告者另由法定代理人親簽",
+    "沒指定比例或順位就平均分配"
+   ],
+   "src": 3
   },
   "基本資料變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "傷害／健康險批改表單清單抓不到（頁面內容沒載入）：https://www.hotains.com.tw/download/change/health/1",
-    "只讀到「個人綜合保障保險（G50）」用的個人財產保險批改申請書（2025.07 版）：https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20250729_22bd4ffb-e6eb-4533-a39c-0a8440971592/d09c9193-1262-437d-9b78-76510777bb97.pdf",
-    "G50 表單可改姓名、身分證字號、生日、電話、Email、地址，要保人簽章；不確定是否適用一般傷害／健康險"
+   "st": "完成",
+   "docs": [
+    "填人身保險批改申請書的要保人或被保險人資料欄",
+    "傷害暨健康險也可在官網線上改要保人的地址、電話、電子信箱"
    ],
-   "src": 1
+   "notes": [
+    "要保人、被保險人親簽；未成年或受監護宣告者另由法定代理人親簽",
+    "線上辦理要滿 18 歲並註冊會員"
+   ],
+   "src": 3
   },
   "復效": {
    "st": "不適用",
@@ -65,33 +90,45 @@
    "src": 0
   },
   "解約": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "傷害／健康險批改表單清單抓不到（頁面內容沒載入）：https://www.hotains.com.tw/download/change/health/1",
-    "只讀到「個人綜合保障保險（G50）」用的個人財產保險批改申請書（2025.07 版）：https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20250729_22bd4ffb-e6eb-4533-a39c-0a8440971592/d09c9193-1262-437d-9b78-76510777bb97.pdf",
-    "G50 表單：退保或註銷由要保人簽章、附身分證明；現金退費扣千分之四印花稅並須本人臨櫃"
+   "st": "完成",
+   "docs": [
+    "填人身保險終止／註銷申請書，勾「終止／退保」",
+    "退費選匯款：附要保人存摺影本",
+    "保險單或收據遺失：填同一張表下方的切結書"
    ],
-   "src": 1
+   "notes": [
+    "要保人、被保險人親簽；未成年或受監護宣告者另由法定代理人親簽",
+    "現金退費要扣千分之四印花稅，限要保人帶身分證、印章到櫃台領",
+    "支票或匯款的郵資從退費中扣",
+    "公司收到書面通知時生效",
+    "可能無法全額領回已繳保費；之後再投保要重新告知、等待期重算"
+   ],
+   "src": 4
   },
   "補發保單": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "傷害／健康險批改表單清單抓不到（頁面內容沒載入）：https://www.hotains.com.tw/download/change/health/1",
-    "只讀到「個人綜合保障保險（G50）」用的個人財產保險批改申請書（2025.07 版）：https://www.hotains.com.tw/WebImage/Portal/DocumentDownload/20250729_22bd4ffb-e6eb-4533-a39c-0a8440971592/d09c9193-1262-437d-9b78-76510777bb97.pdf",
-    "G50 表單有補發項目，遺失或未收到要簽切結書"
+   "st": "完成",
+   "docs": [
+    "填人身保險批改申請書下方的補發申請書，寫要補發的文件和份數",
+    "保險單或收據遺失、未收到：勾遺失切結書"
    ],
-   "src": 1
+   "notes": [
+    "要保人、被保險人親簽；未成年或受監護宣告者另由法定代理人親簽",
+    "申請書沒寫補發費用，請先問客服"
+   ],
+   "src": 3
   },
   "繳費": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "線上繳費頁可查詢繳費（保戶服務 0800-880-550），但頁面沒列出有哪些付款方式：https://ec2.hotains.com.tw/payment/officialpayment",
-    "常見問題頁內容沒載入：https://www.hotains.com.tw/faq/insurance"
+   "st": "完成",
+   "docs": [
+    "信用卡：填信用卡繳付保險費授權書",
+    "改成現金繳續年度保費：填人身保險批改申請書，並附繳款憑證",
+    "也可到官網「繳費服務」線上繳費"
    ],
-   "src": 2
+   "notes": [
+    "信用卡有效期限或卡號有變，要填批改申請書更新",
+    "官網沒寫寬限期幾天，請以保單條款為準"
+   ],
+   "src": 3
   },
   "保單借款": {
    "st": "不適用",

@@ -38,6 +38,12 @@
    "u": "https://www.fubon.com/insurance/home/download/file/insurance_02/CP_endorse.pdf",
    "upd": "",
    "checked": "2026-12-30"
+  },
+  {
+   "t": "「富邦產物新璀璨人生傷害保險」條款（保發中心公開）",
+   "u": "https://insprod.tii.org.tw/DetailList.aspx?productId=105151424500510000",
+   "upd": "",
+   "checked": "2027-01-02"
   }
  ],
  "forms": [
@@ -60,13 +66,17 @@
  ],
  "topics": {
   "受益人變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "簡式批改申請書（個傷個健適用）沒有受益人欄位：https://www.fubon.com/insurance/home/download/file/insurance_02/CP2_endorse.pdf",
-    "綜合保單批改申請書只在家庭傷害險成員名冊內有身故受益人欄位，未寫個人傷害險變更受益人的文件規定：https://www.fubon.com/insurance/home/download/file/insurance_02/CP_endorse.pdf"
+   "st": "完成",
+   "docs": [
+    "填公司的變更申請書",
+    "附被保險人的同意書（要保人和被保險人同一人時免附）"
    ],
-   "src": 5
+   "notes": [
+    "依「富邦產物新璀璨人生傷害保險」條款整理，申請書名稱和其他附件請先問客服",
+    "要在保險事故發生前申請",
+    "失能、醫療保險金的受益人是被保險人本人，不能變更"
+   ],
+   "src": 6
   },
   "基本資料變更": {
    "st": "完成",

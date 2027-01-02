@@ -10,10 +10,10 @@
    "checked": "2026-12-30"
   },
   {
-   "t": "健傷險批改申請書",
+   "t": "健康傷害險保單批改申請書",
    "u": "https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E6%89%B9%E6%94%B9%E7%94%B3%E8%AB%8B%E6%9B%B8+-11201%E7%89%88.pdf",
-   "upd": "11201（依檔名）",
-   "checked": "2026-12-30"
+   "upd": "112.01",
+   "checked": "2027-01-02"
   },
   {
    "t": "線上繳費",
@@ -34,19 +34,28 @@
  ],
  "topics": {
   "受益人變更": {
-   "st": "待補",
-   "docs": [],
+   "st": "完成",
+   "docs": [
+    "填健康傷害險保單批改申請書，勾「變更受益人」",
+    "寫受益人姓名、身分證字號、與被保險人關係",
+    "受益人不是直系親屬：另填受益人變更同意書，並附相關證明文件"
+   ],
    "notes": [
-    "健傷險批改申請書（11201 版）多次抓取失敗（網站 robots.txt 讀不到）：https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E6%89%B9%E6%94%B9%E7%94%B3%E8%AB%8B%E6%9B%B8+-11201%E7%89%88.pdf"
+    "要保人、被保險人都要簽名；未成年另由法定代理人簽名",
+    "只限傷害險",
+    "沒勾分配方式就平均分配"
    ],
    "src": 1
   },
   "基本資料變更": {
-   "st": "待補",
-   "docs": [],
+   "st": "完成",
+   "docs": [
+    "改地址：填健康傷害險保單批改申請書",
+    "改姓名、生日或身分證字號：另附身分證影本或戶口名簿影本"
+   ],
    "notes": [
-    "健傷險批改申請書（11201 版）多次抓取失敗（網站 robots.txt 讀不到）：https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E6%89%B9%E6%94%B9%E7%94%B3%E8%AB%8B%E6%9B%B8+-11201%E7%89%88.pdf",
-    "常見問題只寫：資料有誤或地址、電話變更要儘速通知公司（https://www.taian.com.tw/HomeOfficial/MoreQA）"
+    "要保人、被保險人都要簽名；未成年另由法定代理人簽名",
+    "塗改的地方要簽名"
    ],
    "src": 1
   },
@@ -59,20 +68,29 @@
    "src": 0
   },
   "解約": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "健傷險批改申請書（11201 版）多次抓取失敗（網站 robots.txt 讀不到）：https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E6%89%B9%E6%94%B9%E7%94%B3%E8%AB%8B%E6%9B%B8+-11201%E7%89%88.pdf",
-    "常見問題只有旅平險：保險起保前提出，備申請書、要保人存摺影本、被保險人身分證影本（https://www.taian.com.tw/HomeOfficial/MoreQA）"
+   "st": "完成",
+   "docs": [
+    "填健康傷害險保單批改申請書，勾「退保解約」",
+    "保險單、保險費收據（遺失就填切結書）",
+    "要保人（有委託時加代理人）身分證影本",
+    "退費選匯款：附存摺影本"
    ],
-   "src": 0
+   "notes": [
+    "要保人、被保險人都要簽名；未成年另由法定代理人簽名",
+    "退費限給要保人本人",
+    "公司收到書面通知時生效",
+    "可能無法全額領回已繳保費；之後再投保要重新告知、等待期重算"
+   ],
+   "src": 1
   },
   "補發保單": {
-   "st": "待補",
-   "docs": [],
+   "st": "完成",
+   "docs": [
+    "填健康傷害險保單批改申請書，勾「補發保單」"
+   ],
    "notes": [
-    "健傷險批改申請書（11201 版）多次抓取失敗（網站 robots.txt 讀不到）：https://www.taian.com.tw/Base/GetFile?path=BackendUpload%2FFilesDownload%2F%E5%81%A5%E5%82%B7%E9%9A%AA%E6%89%B9%E6%94%B9%E7%94%B3%E8%AB%8B%E6%9B%B8+-11201%E7%89%88.pdf",
-    "常見問題沒有補發保單的問答"
+    "要保人、被保險人都要簽名；未成年另由法定代理人簽名",
+    "申請書沒寫補發費用，請先問客服"
    ],
    "src": 1
   },

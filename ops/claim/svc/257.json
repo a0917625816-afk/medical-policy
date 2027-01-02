@@ -38,6 +38,12 @@
    "u": "https://www.aia.com.tw/content/dam/tw-wise/zh-tw/help-and-support/customer-support/docs/%E5%81%A5%E5%BA%B7%E5%91%8A%E7%9F%A5%E6%9A%A8%E8%81%B2%E6%98%8E%E6%9B%B8.pdf.coredownload.inline.pdf",
    "upd": "115.01版",
    "checked": "2026-12-30"
+  },
+  {
+   "t": "「友邦人壽滿意人生傷害還本終身保險」條款（保發中心公開）",
+   "u": "https://insprod.tii.org.tw/DetailList.aspx?productId=257191MZ2A00223A11Z10000004",
+   "upd": "",
+   "checked": "2027-01-02"
   }
  ],
  "forms": [
@@ -100,14 +106,16 @@
    "src": 0
   },
   "解約": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "保單變更頁和表單下載頁都沒列主約解約的申請書、應備文件和簽名規定",
-    "條款只寫要保人須書面通知，公司收到通知翌日零時生效（友醫靠定期保險）",
-    "待人工查：https://www.aia.com.tw/zh-tw/help-and-support/customer-support/download-document 或客服 0800-012-666"
+   "st": "完成",
+   "docs": [
+    "要保人用書面通知公司終止契約"
    ],
-   "src": 4
+   "notes": [
+    "依「友邦人壽滿意人生傷害還本終身保險」條款整理，申請書名稱和其他附件請先問客服",
+    "公司收到通知的隔天零時生效",
+    "繳費滿 1 年或有保單價值準備金，公司 1 個月內給付解約金"
+   ],
+   "src": 6
   },
   "補發保單": {
    "st": "完成",
