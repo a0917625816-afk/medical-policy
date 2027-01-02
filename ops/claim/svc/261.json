@@ -1,7 +1,7 @@
 {
  "co": "261",
  "name": "元大人壽",
- "checked": "2026-12-30",
+ "checked": "2027-01-02",
  "src": [
   {
    "t": "元大e小額終身壽險保單條款",
@@ -44,6 +44,12 @@
    "u": "https://www.yuantalife.com.tw/our-services/insurance-policy/hospital/",
    "upd": "",
    "checked": "2026-12-30"
+  },
+  {
+   "t": "保單變更",
+   "u": "https://www.yuantalife.com.tw/our-services/insurance-policy/update/",
+   "upd": "",
+   "checked": "2027-01-02"
   }
  ],
  "forms": [
@@ -84,13 +90,17 @@
    "src": 0
   },
   "基本資料變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "官網只查到契約內容變更可臨櫃、郵寄或傳真（含電子傳輸）辦理，沒列地址、電話、姓名、Email 變更要附什麼，也沒寫能否線上改",
-    "待人工查：表單下載頁與「保單變更」頁 https://www.yuantalife.com.tw/our-services/insurance-policy/update（該頁只有選單）"
+   "st": "完成",
+   "docs": [
+    "地址電話：保險單契約內容變更申請書（簡式）",
+    "改姓名、生日、身分證字號：申請書＋身分證明文件"
    ],
-   "src": 1
+   "notes": [
+    "要保人簽章；改被保險人資料，被保險人也要簽。",
+    "地址電話可在會員專區線上改，也可以請公司透過保險聯盟鏈一起通知其他公司。",
+    "收費地址不能寫公司、業務員、保經代或銀行的地址。"
+   ],
+   "src": 7
   },
   "復效": {
    "st": "完成",
@@ -116,12 +126,16 @@
    "src": 4
   },
   "補發保單": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "官網沒查到補發保單的文件與費用；表單下載頁 https://www.yuantalife.com.tw/our-services/form/catalog/ 待人工確認"
+   "st": "完成",
+   "docs": [
+    "保險單契約內容變更申請書（簡式）"
    ],
-   "src": 4
+   "notes": [
+    "每份工本費 100 元。",
+    "要保人簽章；未成年人要加法定代理人簽章。",
+    "可以郵寄、臨櫃或委託辦理。"
+   ],
+   "src": 7
   },
   "繳費": {
    "st": "完成",

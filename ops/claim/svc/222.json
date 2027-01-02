@@ -1,7 +1,7 @@
 {
  "co": "222",
  "name": "合作金庫人壽",
- "checked": "2026-12-30",
+ "checked": "2027-01-02",
  "src": [
   {
    "t": "表單下載－契約變更（抓取失敗）",
@@ -16,90 +16,125 @@
    "checked": "2026-12-30"
   },
   {
-   "t": "表單下載－繳費服務（僅搜尋到）",
+   "t": "繳費表單下載",
    "u": "https://my.tcb-life.com.tw/download/payment",
    "upd": "",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
+  },
+  {
+   "t": "契約變更",
+   "u": "https://my.tcb-life.com.tw/insurance-change",
+   "upd": "",
+   "checked": "2027-01-02"
   }
  ],
  "forms": [
   {
    "t": "表單下載－契約變更",
    "u": "https://my.tcb-life.com.tw/download/insurance-change"
+  },
+  {
+   "t": "契約變更頁",
+   "u": "https://my.tcb-life.com.tw/insurance-change"
   }
  ],
  "topics": {
   "受益人變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
-    "需用瀏覽器開 https://my.tcb-life.com.tw/download/insurance-change 與 https://my.tcb-life.com.tw/services/insuranceChange/112 人工補。"
+   "st": "完成",
+   "docs": [
+    "保險契約內容變更申請書",
+    "受益人身分證明文件（例如身分證影本）",
+    "受益人是法人或團體：洗錢防制辨識客戶聲明書"
    ],
-   "src": 0
+   "notes": [
+    "新受益人一定要寫身分證字號。",
+    "要保人和被保險人親自簽名；郵寄要用正本，並附身分證正反面影本。"
+   ],
+   "src": 3
   },
   "基本資料變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
-    "需用瀏覽器開 https://my.tcb-life.com.tw/download/insurance-change 與 https://my.tcb-life.com.tw/services/insuranceChange/112 人工補。"
+   "st": "完成",
+   "docs": [
+    "地址、電話、電子信箱：保險契約內容變更申請書",
+    "改姓名、生日、身分證字號：申請書＋身分證明文件"
    ],
-   "src": 0
+   "notes": [
+    "地址不能寫分行或業務員的地址。",
+    "改姓名要同時簽新舊簽名。",
+    "保戶專區可以線上改。"
+   ],
+   "src": 3
   },
   "復效": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
-    "需用瀏覽器開 https://my.tcb-life.com.tw/download/insurance-change 與 https://my.tcb-life.com.tw/services/insuranceChange/112 人工補。"
+   "st": "完成",
+   "docs": [
+    "保險契約內容變更申請書",
+    "停效 6 個月以上：健康告知暨聲明書",
+    "109/06/30 前生效的保單：風險預告書",
+    "投資型：投資風險屬性評估結果（超過一年要重做）"
    ],
-   "src": 0
+   "notes": [
+    "停效日起 2 年內申請。",
+    "投資型躉繳保單復效，保費最低 2 萬元或等值外幣。"
+   ],
+   "src": 3
   },
   "解約": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
-    "需用瀏覽器開 https://my.tcb-life.com.tw/download/insurance-change 與 https://my.tcb-life.com.tw/services/insuranceChange/112 人工補。"
+   "st": "完成",
+   "docs": [
+    "終止契約申請書",
+    "保險單",
+    "要保人身分證影本",
+    "存摺面頁影本"
    ],
-   "src": 0
+   "notes": [
+    "隨時可以辦理。"
+   ],
+   "src": 3
   },
   "補發保單": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
-    "需用瀏覽器開 https://my.tcb-life.com.tw/download/insurance-change 與 https://my.tcb-life.com.tw/services/insuranceChange/112 人工補。"
+   "st": "完成",
+   "docs": [
+    "保險契約內容變更申請書",
+    "工本費匯款憑證"
    ],
-   "src": 0
+   "notes": [
+    "工本費：保障型 100 元、投資型 200 元。",
+    "匯到合庫銀行東台北分行 0796871000688，戶名合作金庫人壽保險股份有限公司。"
+   ],
+   "src": 3
   },
   "繳費": {
-   "st": "待補",
-   "docs": [],
+   "st": "完成",
+   "docs": [
+    "自動轉帳或信用卡：保險費自動轉帳暨信用卡代扣授權書",
+    "外幣保單：外幣保險費自動轉帳代扣授權書"
+   ],
    "notes": [
-    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
-    "需用瀏覽器開 https://my.tcb-life.com.tw/download/payment 及授權書人工補。"
+    "想延後繳費可以填保險費緩繳申請書。",
+    "其他繳費方式請問客服 0800-033-133。"
    ],
    "src": 2
   },
   "保單借款": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
-    "需用瀏覽器開借款合約書 https://my.tcb-life.com.tw/api/assets/1b59b285-2d77-4109-bb9f-2309b3f9d62e 人工補。"
+   "st": "完成",
+   "docs": [
+    "保險單借款合約書",
+    "要保人、被保險人身分證影本",
+    "存摺面頁影本"
    ],
-   "src": 0
+   "notes": [
+    "隨時可以辦理，保戶專區也可以線上辦。"
+   ],
+   "src": 3
   },
   "投保體檢": {
    "st": "待補",
    "docs": [],
    "notes": [
-    "my.tcb-life.com.tw 的頁面與表單檔案本次全部抓取失敗，內容未讀取。",
-    "沒有搜尋到體檢額度規定頁。"
+    "官網沒有公開體檢或免體檢額度。"
    ],
-   "src": 0
+   "src": 3
   }
  }
 }

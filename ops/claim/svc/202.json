@@ -1,19 +1,19 @@
 {
  "co": "202",
  "name": "台灣人壽",
- "checked": "2026-12-30",
+ "checked": "2027-01-02",
  "src": [
   {
-   "t": "保服保單資料變更",
+   "t": "保單資料變更（表單下載）",
    "u": "https://www.taiwanlife.com/service-changing",
    "upd": "",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   },
   {
-   "t": "保單變更問答",
+   "t": "保戶問答：保單變更",
    "u": "https://www.taiwanlife.com/service-hotkey-QA-changing",
    "upd": "",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   },
   {
    "t": "保單終止（解約）問答",
@@ -32,6 +32,24 @@
    "u": "https://www.taiwanlife.com/service-insurance-loan-insurance-loan-location",
    "upd": "",
    "checked": "2026-12-30"
+  },
+  {
+   "t": "保戶問答：保單借還款",
+   "u": "https://www.taiwanlife.com/service-hotkey-QA-insurance-loan-insurance-loan",
+   "upd": "",
+   "checked": "2027-01-02"
+  },
+  {
+   "t": "自動扣款",
+   "u": "https://www.taiwanlife.com/service-payment-auto-deduction-service",
+   "upd": "",
+   "checked": "2027-01-02"
+  },
+  {
+   "t": "保戶問答：繳費",
+   "u": "https://www.taiwanlife.com/service-hotkey-QA-insurance-premium-transfer",
+   "upd": "",
+   "checked": "2027-01-02"
   }
  ],
  "forms": [
@@ -46,33 +64,43 @@
   {
    "t": "保險契約內容變更申請書（C式）",
    "u": "https://www.taiwanlife.com/portal-api/File/918"
+  },
+  {
+   "t": "保單變更表單下載頁",
+   "u": "https://www.taiwanlife.com/service-changing"
   }
  ],
  "topics": {
   "受益人變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
-    "請用瀏覽器人工補：https://www.taiwanlife.com/service-changing-policy/ 與 https://www.taiwanlife.com/portal-api/File/895"
+   "st": "完成",
+   "docs": [
+    "保險契約內容變更申請書（繁式，受益人變更）"
    ],
-   "src": 0
+   "notes": [
+    "由要保人提出，要被保險人簽名同意。"
+   ],
+   "src": 1
   },
   "基本資料變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
-    "請用瀏覽器人工補：https://www.taiwanlife.com/service-changing-information/"
+   "st": "完成",
+   "docs": [
+    "改地址：保險契約內容變更申請書"
    ],
-   "src": 0
+   "notes": [
+    "可以找服務人員、帶雙證件臨櫃，或郵寄辦理。",
+    "改姓名、身分證字號要附什麼，官網問答沒寫，請問客服 0800-099-850。"
+   ],
+   "src": 1
   },
   "復效": {
-   "st": "待補",
-   "docs": [],
+   "st": "完成",
+   "docs": [
+    "停效 6 個月內：保險契約內容變更申請書",
+    "停效超過 6 個月：再加健康告知書"
+   ],
    "notes": [
-    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
-    "請用瀏覽器人工補：https://www.taiwanlife.com/service-hotkey-QA-changing"
+    "停效日起 2 年內，由要保人書面申請。",
+    "要公司同意，並繳清欠繳保費（扣掉停效期間的危險保費）。"
    ],
    "src": 1
   },
@@ -80,43 +108,52 @@
    "st": "待補",
    "docs": [],
    "notes": [
-    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
-    "請用瀏覽器人工補：https://www.taiwanlife.com/service-hotkey-QA-other-cancel"
+    "官網有「終止保險契約申請書（傳統型及投資型通用）」可下載，但沒有列要一起附的文件，請問客服 0800-099-850。"
    ],
-   "src": 2
+   "src": 0
   },
   "補發保單": {
    "st": "待補",
    "docs": [],
    "notes": [
-    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
-    "請用瀏覽器人工補：https://www.taiwanlife.com/service-changing 與 https://www.taiwanlife.com/portal-api/File/895"
+    "官網沒有列補發保單的文件和費用，請問客服 0800-099-850。"
    ],
    "src": 0
   },
   "繳費": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
-    "請用瀏覽器人工補：https://www.taiwanlife.com/service-hotkey-QA-insurance-premium/ 與 https://www.taiwanlife.com/service-payment-cash-transfer-NTD"
+   "st": "完成",
+   "docs": [
+    "金融機構轉帳（銀行、郵局、農漁會、信合社三百多家）",
+    "信用卡扣款",
+    "線上多元繳費專區"
    ],
-   "src": 3
+   "notes": [
+    "外幣保單只能用公司指定銀行的外幣帳戶。",
+    "扣款沒成功，寬限期內會繼續扣；過了寬限期要自行繳費。"
+   ],
+   "src": 7
   },
   "保單借款": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "官網抓取失敗（讀不到網站的爬蟲規則檔，多次重試都一樣），內容完全沒讀到。",
-    "請用瀏覽器人工補：https://www.taiwanlife.com/service-insurance-loan-insurance-loan-location 與 https://www.taiwanlife.com/service-insurance-loan-insurance-loan-online"
+   "st": "完成",
+   "docs": [
+    "臨櫃：身分證＋有照片的第二證件正本",
+    "郵寄：申請文件＋身分證正反面影本",
+    "傳真（限台幣保單、最高 3 萬元）：申請文件＋身分證正反面影本",
+    "委託他人：借款約定書暨重要事項告知書、委託書、雙方雙證件正本"
    ],
-   "src": 4
+   "notes": [
+    "被保險人也要在借款約定書上簽名。",
+    "只能匯到要保人帳戶，或開要保人抬頭的支票。",
+    "線上借款限要保人和被保險人是同一人，而且要先約定；ATM 借款也要先約定。",
+    "年金開始給付後不能借款。"
+   ],
+   "src": 5
   },
   "投保體檢": {
    "st": "待補",
    "docs": [],
    "notes": [
-    "沒搜尋到可讀的官網體檢或健康告知頁面，且官網目前抓取失敗。"
+    "官網沒有公開體檢或免體檢額度。"
    ],
    "src": 0
   }

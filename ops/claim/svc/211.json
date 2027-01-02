@@ -1,7 +1,7 @@
 {
  "co": "211",
  "name": "玉山人壽",
- "checked": "2026-12-30",
+ "checked": "2027-01-02",
  "src": [
   {
    "t": "各地服務中心",
@@ -10,10 +10,10 @@
    "checked": "2026-12-30"
   },
   {
-   "t": "保單變更表單下載",
+   "t": "契約變更表單下載",
    "u": "https://www.esunlife.com.tw/sites/portal/service/pdf-policy-change",
    "upd": "115/12/30",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   },
   {
    "t": "自行繳費",
@@ -38,6 +38,24 @@
    "u": "https://www.esunlife.com.tw/sites/portal/investment/products-loan-rate",
    "upd": "",
    "checked": "2026-12-30"
+  },
+  {
+   "t": "變更受益人",
+   "u": "https://www.esunlife.com.tw/sites/portal/service/policychangecontent&actionType=noneed&articleId=1510719412446&pageId=1510719408972",
+   "upd": "",
+   "checked": "2027-01-02"
+  },
+  {
+   "t": "更正姓名、出生日期",
+   "u": "https://www.esunlife.com.tw/sites/portal/service/policychangecontent&actionType=noneed&articleId=1510719413161&pageId=1510719408972",
+   "upd": "",
+   "checked": "2027-01-02"
+  },
+  {
+   "t": "復效申請",
+   "u": "https://www.esunlife.com.tw/sites/portal/service/policychangecontent&actionType=noneed&articleId=1510719413497&pageId=1510719408972",
+   "upd": "",
+   "checked": "2027-01-02"
   }
  ],
  "forms": [
@@ -60,57 +78,65 @@
  ],
  "topics": {
   "受益人變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "臨櫃辦保全給付作業要帶身分證正本加第二身分證件正本（健保卡、護照或駕照）。",
-    "表單下載頁有「契約內容變更暨補發保單申請書」，應附文件與簽名規定未讀到。",
-    "保單變更說明頁與表單檔案本次工具打不開。",
-    "請用瀏覽器人工補：https://www.esunlife.com.tw/sites/portal/service/policy-change 、 https://www.esunlife.com.tw/sites/portal/service/faq-policy-change"
+   "st": "完成",
+   "docs": [
+    "契約內容變更申請書",
+    "找人代辦：代辦人身分證影本",
+    "受益人是法人：客戶身分確認聲明書"
    ],
-   "src": 0
+   "notes": [
+    "要在保險事故發生前申請。",
+    "指定本人（生存、滿期金）、配偶、直系親屬、兄弟姊妹、法定繼承人以外的人，要本人親自臨櫃，不能郵寄或代辦。",
+    "不是配偶、父母、子女或法定繼承人的，要寫變更原因。",
+    "多人沒寫比例或順位，就平均分配。"
+   ],
+   "src": 6
   },
   "基本資料變更": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "臨櫃辦保全給付作業要帶身分證正本加第二身分證件正本（健保卡、護照或駕照）。",
-    "保單變更說明頁與表單檔案本次工具打不開。",
-    "請用瀏覽器人工補：https://www.esunlife.com.tw/sites/portal/service/policy-change 、 https://www.esunlife.com.tw/sites/portal/service/faq-policy-change"
+   "st": "完成",
+   "docs": [
+    "地址電話：契約內容變更申請書（本人也可以打 0800-28-1313 辦）",
+    "改姓名、生日：申請書＋身分證或戶口名簿影本",
+    "找人代辦：代辦人身分證影本"
    ],
-   "src": 0
+   "notes": [
+    "改姓名時，新舊簽名都要簽在申請書上。"
+   ],
+   "src": 7
   },
   "復效": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "期限、文件、體檢告知規定都沒讀到。",
-    "保單變更說明頁與表單檔案本次工具打不開。",
-    "請用瀏覽器人工補：https://www.esunlife.com.tw/sites/portal/service/policy-change 、 https://www.esunlife.com.tw/sites/portal/service/faq-policy-change"
+   "st": "完成",
+   "docs": [
+    "停效 6 個月內：復效申請書",
+    "停效 6 個月以上到 2 年：再加健康聲明書、復效體檢查詢單、保戶告知事項（業務員代辦免附）",
+    "找人代辦：代辦人身分證影本"
    ],
-   "src": 1
+   "notes": [
+    "停效超過 2 年不受理。",
+    "6 個月內免核保，但要繳清保費、利息和其他費用。",
+    "6 個月以上要體檢並通過核保，加做的體檢自費。"
+   ],
+   "src": 8
   },
   "解約": {
    "st": "待補",
    "docs": [],
    "notes": [
-    "臨櫃辦保全給付作業要帶身分證正本加第二身分證件正本（健保卡、護照或駕照）。",
-    "表單為「保險契約終止申請書」，應附文件與簽名規定未讀到：https://www.esunlife.com.tw/sites/portal/SAMPLE2",
-    "保單變更說明頁與表單檔案本次工具打不開。",
-    "請用瀏覽器人工補：https://www.esunlife.com.tw/sites/portal/service/policy-change 、 https://www.esunlife.com.tw/sites/portal/service/faq-policy-change"
+    "官網有「保險契約終止申請書」（115/12/01 版），但沒有列要一起附的文件，請問客服 0800-28-1313。",
+    "臨櫃要帶身分證和第二證件正本。"
    ],
    "src": 1
   },
   "補發保單": {
-   "st": "待補",
-   "docs": [],
-   "notes": [
-    "官網有寫：要補發電子保單，保單形式須先是（或先改成）電子保單，再申請補發。",
-    "紙本補發文件與費用未讀到。",
-    "保單變更說明頁與表單檔案本次工具打不開。",
-    "請用瀏覽器人工補：https://www.esunlife.com.tw/sites/portal/service/policy-change 、 https://www.esunlife.com.tw/sites/portal/service/faq-policy-change"
+   "st": "完成",
+   "docs": [
+    "契約內容變更暨補發保單申請書"
    ],
-   "src": 4
+   "notes": [
+    "工本費官網沒寫，請問客服 0800-28-1313。",
+    "臨櫃要帶身分證和第二證件正本。"
+   ],
+   "src": 1
   },
   "繳費": {
    "st": "完成",
@@ -148,9 +174,9 @@
    "st": "待補",
    "docs": [],
    "notes": [
-    "沒找到投保體檢、免體檢額度或健康告知的官網頁面。"
+    "官網沒有公開免體檢額度；只寫懷孕 7 個月內投保要體檢，超過 7 個月暫不承保，產後一個月恢復健康才能投保。"
    ],
-   "src": 0
+   "src": 1
   }
  }
 }
